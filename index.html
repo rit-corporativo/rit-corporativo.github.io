@@ -133,6 +133,7 @@ button.div:hover{border-color:var(--borde2);box-shadow:0 4px 18px rgba(0,0,0,.06
 .mix{height:6px;border-radius:99px;background:var(--borde2);overflow:hidden;display:flex}
 .mix b{background:var(--teal);display:block}
 .div .pie{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.div .pie .falta{color:var(--warn);font-weight:500}
 .div .ver{font-size:12px;color:var(--teal-2);font-weight:500}
 .div.pendiente{background:var(--bg);border-style:dashed;border-color:var(--borde2)}
 .div.pendiente .vacio{font-size:13px;color:var(--muted);padding:14px 0 6px}
@@ -356,6 +357,7 @@ const corto = s => { const f = aF(s); return f.getUTCDate()+' '+MESES[f.getUTCMo
 const ddmm = s => s.slice(8,10)+'-'+s.slice(5,7);
 const ddmmaa = s => ddmm(s)+'-'+s.slice(2,4);
 const rangoTxt = (a,b) => a===b ? corto(a) : (a.slice(0,7)===b.slice(0,7) ? aF(a).getUTCDate()+' al '+corto(b) : corto(a)+' al '+corto(b));
+const fechasY = xs => xs.every(x => x.slice(0,7)===xs[0].slice(0,7)) ? listaY(xs.map(x => aF(x).getUTCDate()))+' '+MESES[aF(xs[0]).getUTCMonth()] : listaY(xs.map(corto));
 const listaY = xs => xs.length<2 ? xs.join('') : xs.slice(0,-1).join(', ')+' y '+xs.at(-1);
 
 let DATA = null, DS = [], periodo = 'finde', rango = null, vista = null;
@@ -427,11 +429,20 @@ function variacion(k, p, idx, actual){
 }
 
 /* ---------- estado de cada división ---------- */
+function huecos(d){
+  if (d.e!=='c' || !d.desde) return [];
+  const idx = idxDiv(d.c), ayer = mas(DATA.hoy,-1);
+  let x = mas(DATA.hoy,-7); if (x < d.desde) x = d.desde;
+  const con = new Set(filas(x, ayer, idx).map(r => r[0])), out = [];
+  for (; x <= ayer; x = mas(x,1)) if (!con.has(entre(DATA.ini,x))) out.push(x);
+  return out;
+}
 function estado(d){
   if (d.e!=='c') return {txt:'Pendiente', cls:'pend'};
   const horas = d.leido ? (Date.parse(DATA.act) - Date.parse(d.leido)) / 36e5 : 0;
   if (d.caida || horas > 6) return {txt:'Fuente sin respuesta', cls:'viejo', caida:true};
   if (d.ult && d.ult < mas(DATA.hoy,-2)) return {txt:'Sin datos nuevos', cls:'viejo'};
+  if (huecos(d).length) return {txt:'Carga incompleta', cls:'viejo'};
   return {txt:'Conectada', cls:'ok'};
 }
 
@@ -509,7 +520,7 @@ function tarjetas(p){
     el.innerHTML = `<div class="foto" style="background-image:url(img/${d.c}.jpg)"></div><div class="top"><span class="cod">${d.c}</span><span class="nom">${esc(d.n)}</span><span class="pill ${est.cls}">${est.txt}</span></div>
       <div class="cifras"><div><div class="v">${fmt(t.rit)}</div><div class="l">RIT</div></div><div class="p"><div class="v">${fmt(t.per)}</div><div class="l">personas</div></div><div class="spark" aria-hidden="true">${spark}</div></div>
       <div class="mix" title="Codelco ${pc}% · Empresas colaboradoras ${100-pc}%"><b style="width:${pc}%"></b></div>
-      <div class="pie"><span>Codelco ${t.rit?pc+'%':'—'} · EECC ${t.rit?(100-pc)+'%':'—'}</span><span>${est.caida && d.leido ? 'Lectura del '+ddmm(d.leido)+' '+d.leido.slice(11,16) : (d.ult?'Último dato '+ddmm(d.ult):'Sin datos')}</span></div>
+      <div class="pie"><span>Codelco ${t.rit?pc+'%':'—'} · EECC ${t.rit?(100-pc)+'%':'—'}</span>${(() => { const h = huecos(d); return est.caida && d.leido ? `<span>Lectura del ${ddmm(d.leido)} ${d.leido.slice(11,16)}</span>` : (h.length ? `<span class="falta">Sin RIT: ${fechasY(h)}</span>` : `<span>RIT más reciente: ${d.ult?ddmm(d.ult):'—'}</span>`); })()}</div>
       <div class="ver">Ver detalle →</div>`;
     cont.append(el);
   }
@@ -563,7 +574,7 @@ function calidad(d, p, rs){
   const con = new Set(rs.map(r => r[0]));
   const vacios = [];
   for (let x = desde; x <= p.b; x = mas(x,1)) if (!con.has(entre(DATA.ini,x))) vacios.push(x);
-  if (vacios.length) li.push(['aviso', `${vacios.length===1?'Un día':vacios.length+' días'} sin RIT registradas en la fuente: ${vacios.length>12 ? listaY(vacios.slice(0,12).map(corto))+'…' : listaY(vacios.map(corto))}. Puede ser carga pendiente de la división.`]);
+  if (vacios.length) li.push(['aviso', `${vacios.length===1?'Un día':vacios.length+' días'} sin RIT registradas en la fuente: ${vacios.length>12 ? listaY(vacios.slice(0,12).map(corto))+'…' : fechasY(vacios)}. Puede ser carga pendiente de la división.`]);
   if (d.fut) li.push(['aviso', `${fmt(d.fut)} RIT con fecha posterior a hoy en la fuente (probable error de digitación); no se cuentan.`]);
   if (d.desde && d.desde > p.a) li.push(['', `La fuente de ${esc(d.n)} tiene registros desde el ${corto(d.desde)}; el período se cuenta desde esa fecha.`]);
   li.push(['', 'Codelco y empresas colaboradoras se separan según lo que registra cada RIT en la fuente de la división.']);
