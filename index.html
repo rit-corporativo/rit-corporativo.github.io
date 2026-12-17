@@ -313,16 +313,19 @@ function pintar(){
       el.innerHTML = `<div class="foto" style="background-image:url(img/${d.c}.jpg)"></div><div class="top"><span class="cod">${d.c}</span><span class="nom">${d.n}</span><span class="pill pend">Pendiente</span></div><div class="vacio">Pendiente de conexión</div>`;
       cont.append(el); continue;
     }
-    const viejo = d.ult && d.ult < mas(DATA.hoy,-2);
+    const horas = d.leido ? (Date.parse(DATA.act) - Date.parse(d.leido)) / 36e5 : 0;
+    const caida = d.caida || horas > 6;
+    const viejo = caida || (d.ult && d.ult < mas(DATA.hoy,-2));
+    const etiqueta = caida ? 'Fuente sin respuesta' : (viejo ? 'Sin datos nuevos' : 'Conectada');
     const max = Math.max(1, ...dias14.map(x => (d.d[x]||[0,0])[0]+(d.d[x]||[0,0])[1]));
     const spark = dias14.map(x => { const v=(d.d[x]||[0,0]); const n=v[0]+v[1]; return `<i class="${x===DATA.hoy?'hoy':''}" style="height:${Math.round(n*100/max)}%" title="${ddmm(x)}: ${n} RIT"></i>`; }).join('');
     const pc = s.rit ? Math.round(s.rc*100/s.rit) : 0;
     const el = document.createElement('button');
     el.className = 'div'; el.type='button'; el.setAttribute('aria-pressed', foco===d.c);
-    el.innerHTML = `<div class="foto" style="background-image:url(img/${d.c}.jpg)"></div><div class="top"><span class="cod">${d.c}</span><span class="nom">${d.n}</span><span class="pill ${viejo?'viejo':'ok'}">${viejo?'Sin datos nuevos':'Conectada'}</span></div>
+    el.innerHTML = `<div class="foto" style="background-image:url(img/${d.c}.jpg)"></div><div class="top"><span class="cod">${d.c}</span><span class="nom">${d.n}</span><span class="pill ${viejo?'viejo':'ok'}">${etiqueta}</span></div>
       <div class="cifras"><div><div class="v">${fmt(s.rit)}</div><div class="l">RIT</div></div><div class="p"><div class="v">${fmt(s.per)}</div><div class="l">personas</div></div><div class="spark" aria-hidden="true">${spark}</div></div>
       <div class="mix" title="Codelco ${pc}% · Empresas colaboradoras ${100-pc}%"><b style="width:${pc}%"></b></div>
-      <div class="pie"><span>Codelco ${s.rit?pc+'%':'—'} · EECC ${s.rit?(100-pc)+'%':'—'}</span><span>${d.ult?'Último dato '+ddmm(d.ult):'Sin datos'}</span></div>`;
+      <div class="pie"><span>Codelco ${s.rit?pc+'%':'—'} · EECC ${s.rit?(100-pc)+'%':'—'}</span><span>${caida && d.leido ? 'Lectura del '+ddmm(d.leido.slice(0,10))+' '+d.leido.slice(11,16) : (d.ult?'Último dato '+ddmm(d.ult):'Sin datos')}</span></div>`;
     el.onclick = () => { foco = foco===d.c ? null : d.c; pintar(); };
     cont.append(el);
   }
