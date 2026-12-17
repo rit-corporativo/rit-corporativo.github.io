@@ -88,7 +88,8 @@ main{max-width:1180px;margin:0 auto;padding:28px 24px 56px;display:grid;grid-tem
 .secc{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .secc h3{font-size:18px;font-weight:600}
 .secc span,.secc .ayuda{font-size:12px;color:var(--muted)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+#vCierre>*,#vGeneral>*,#vDivision>*{min-width:0}
 .leyenda{display:flex;gap:16px;font-size:12px;color:var(--muted)}
 .leyenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 
@@ -171,24 +172,94 @@ button.div:hover{border-color:var(--borde2);box-shadow:0 4px 18px rgba(0,0,0,.06
 .eje span{text-align:center;white-space:nowrap;overflow:visible}
 .tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;padding:8px 10px;border-radius:8px;z-index:9;font-family:var(--dato)}
 
-/* ---------- tabla ---------- */
-.tabla{width:100%;border-collapse:collapse;font-size:13px}
-.tabla th{font-size:11px;font-weight:500;color:var(--muted);text-align:right;padding:8px 10px;border-bottom:1px solid var(--borde)}
+/* ---------- pestañas ---------- */
+.tabs{display:flex;gap:28px;border-bottom:1px solid var(--borde2)}
+.tabs button{border:0;background:none;padding:4px 0 12px;font-size:14px;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .2s,border-color .2s}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--naranja)}
+
+/* ---------- tablas ---------- */
+.tabla{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+.tabla th{font-size:12px;font-weight:600;color:var(--ink2);text-align:right;padding:10px 14px 12px;border-bottom:1px solid var(--borde2);vertical-align:bottom;white-space:nowrap}
+.tabla th small{display:block;font-size:11px;font-weight:400;color:var(--muted);margin-top:2px}
 .tabla th:first-child,.tabla td:first-child{text-align:left}
-.tabla td{white-space:nowrap;padding:10px;border-bottom:1px solid var(--borde);text-align:right;font-family:var(--dato);font-variant-numeric:tabular-nums}
+.tabla td{white-space:nowrap;padding:12px 14px;border-bottom:1px solid var(--borde);text-align:right;font-family:var(--dato);font-variant-numeric:tabular-nums;vertical-align:middle}
 .tabla td.t{font-family:var(--voz)}
-.tabla td .s{color:var(--muted);font-size:11px;display:block}
-.tabla tr.total td{font-weight:600;border-bottom:0}
+.tabla td.t b{font-family:var(--dato);font-weight:600}
+.tabla .gris{color:var(--muted)}
 .tabla tr[data-d]{cursor:pointer}
 .tabla tr[data-d]:hover td{background:var(--bg2)}
-.tabla .gris{color:var(--muted)}
-.scroll{overflow-x:auto;margin-top:8px}
+.tabla th.act,.tabla td.act{background:var(--teal-suave)}
+.tabla tr[data-d]:hover td.act{background:color-mix(in srgb,var(--teal-suave) 70%,var(--borde))}
+.tabla th.act{color:var(--teal-2)}
+.punto{display:inline-block;width:8px;height:8px;border-radius:99px;background:var(--teal);margin-right:10px;vertical-align:1px}
+.punto.viejo{background:var(--warn)}
+.cel{display:inline-grid;justify-items:end;gap:4px;min-width:84px}
+.cel b{font-size:15px;font-weight:600}
+.cel i{display:block;width:84px;height:3px;border-radius:2px;background:var(--borde);position:relative;overflow:hidden}
+.cel i::after{content:'';position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--teal);border-radius:2px}
+.cel span{font-size:11px;color:var(--muted)}
+.fu{display:inline-grid;justify-items:end;gap:3px}
+.fu small{font-size:11px;color:var(--muted);font-family:var(--dato)}
+.fu .pill{margin-left:0}
+.tabla tr.total td{border-bottom:0;border-top:1px solid var(--ink);background:var(--bg2);font-weight:600}
+.tabla tr.total .cel i{display:none}
+.tabla tr.pendientes td{font-family:var(--voz);font-size:12px;color:var(--muted);border-bottom:0;padding-top:14px;text-align:left}
+.scroll{overflow-x:auto;margin-top:10px}
+
+/* ---------- cierre de turno ---------- */
+.ccab{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.ccab h2{font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.15;margin-top:4px}
+.ccab .intro{color:var(--muted);font-size:13px;margin-top:6px;max-width:640px}
+.cctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fnav{display:inline-flex;align-items:center;background:var(--bg);border:1px solid var(--borde2);border-radius:10px;height:36px}
+.fnav button{border:0;background:none;width:34px;height:100%;font-size:16px;color:var(--ink2)}
+.fnav button[disabled]{color:var(--borde2);cursor:default}
+.fnav span{font-size:13px;font-weight:500;padding:0 6px;min-width:104px;text-align:center;font-family:var(--dato)}
+.cols{display:grid;gap:10px;margin-top:16px;align-items:end}
+.cc{border:0;background:none;padding:0;display:grid;justify-items:center;gap:6px;text-align:center;min-width:0}
+.cc>*{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.cc .ba{height:196px;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;border-bottom:1px solid var(--borde2)}
+.cc .lab{display:grid;gap:1px;justify-items:center}
+.cc .lab em{font-style:normal;font-family:var(--dato);font-variant-numeric:tabular-nums;font-size:12px;font-weight:600;color:var(--ink)}
+.cc .lab small{font-size:10px;font-family:var(--dato);white-space:nowrap}
+.cc .ba b{display:block;width:min(46px,72%);border-radius:5px 5px 0 0;min-height:2px;transition:opacity .2s}
+.cols.rit .ba b{background:var(--naranja)}
+.cols.per .ba b{background:var(--teal)}
+.cc:not(.sel) .ba b{opacity:.32}
+.cc:hover .ba b{opacity:.75}
+.cc.sel .ba b{opacity:1}
+.cc .x{font-size:11px;color:var(--ink2);font-family:var(--dato);white-space:nowrap}
+.cc.sel .x{font-weight:600;color:var(--ink)}
+.cc .n{font-size:10px;color:var(--muted);margin-top:-4px}
+.sube{color:var(--teal-2)}
+.kpi.principal .sube{color:color-mix(in srgb,var(--teal) 55%,white)}
+.kpi.principal .baja{color:color-mix(in srgb,var(--naranja) 55%,white)}
+.baja{color:var(--naranja-tx)}
+.tabla.cierre th.grupo{text-align:center;border-bottom:1px solid var(--borde);padding-bottom:6px;color:var(--muted);font-weight:500}
+.tabla.cierre td .falta{display:block;font-size:11px;color:var(--warn);font-weight:500;margin-top:2px}
+.pbar{display:inline-flex;align-items:center;gap:10px}
+.pbar i{display:block;width:120px;height:8px;border-radius:4px;background:var(--bg2);position:relative;overflow:hidden}
+.pbar i::after{content:'';position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--naranja);border-radius:4px}
+.pbar span{min-width:46px;text-align:right}
+.tabla.cierre .mini{width:84px;height:4px;margin:5px 0 0 auto}
+.tabla.cierre tr.total td{background:var(--ink);color:#fff;border-top:0}
+.tabla.cierre tr.total td:first-child{border-radius:10px 0 0 10px}
+.tabla.cierre tr.total td:last-child{border-radius:0 10px 10px 0}
+.tabla.cierre tr.total .sube,.tabla.cierre tr.total .baja{color:#fff}
+.tabla.cierre tr.total .pbar i{background:none}
+.tabla.cierre tr.total .mini{background:rgba(255,255,255,.3)}
+.tabla.cierre tr.vacia td{color:var(--muted);font-family:var(--voz);font-size:12px}
 .nota{font-size:12px;color:var(--muted)}
 footer{max-width:1180px;margin:0 auto;padding:0 24px 40px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer button{border:0;background:none;color:var(--muted);text-decoration:underline;font-size:12px;padding:0}
 
-@media (max-width:980px){.divs{grid-template-columns:repeat(2,1fr)}.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+@media (max-width:980px){.divs{grid-template-columns:repeat(2,1fr)}.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){
+  .ccab h2{font-size:24px}.cols{gap:4px}.cc .ba{height:170px}.cc .lab small,.cc .n{display:none}.cc .x{font-size:9px}
+  .tabs{gap:20px}
+  .tabla td.t .gris{display:none}.tabla td,.tabla th{padding-left:10px;padding-right:10px}.punto{margin-right:6px}
+  .tabla td:first-child,.tabla th:first-child{position:sticky;left:0;background:var(--bg);z-index:1}.tabla tr.total td:first-child{background:var(--bg2)}.tabla.cierre tr.total td:first-child{background:var(--ink)}
   .divs,.kpis{grid-template-columns:1fr}
   .barra{padding:10px 16px}.barra .sub,.barra .sep{display:none}
   main{padding:20px 16px 40px}
@@ -249,6 +320,10 @@ footer button{border:0;background:none;color:var(--muted);text-decoration:underl
   </header>
 
   <main>
+    <div class="tabs" id="tabs" role="tablist">
+      <button type="button" role="tab" data-s="panorama" aria-selected="true">Panorama</button>
+      <button type="button" role="tab" data-s="cierre" aria-selected="false">Cierre de turno</button>
+    </div>
     <!-- navegación entre divisiones (solo en la vista de una división) -->
     <div class="nav" id="nav" hidden>
       <button class="volver" id="volver" type="button">← Todas las divisiones</button>
@@ -262,7 +337,7 @@ footer button{border:0;background:none;color:var(--muted);text-decoration:underl
       <p class="intro">RIT registradas por cada división en su propio sistema y reunidas aquí cada 2 horas. Elige el período arriba y abre una división para ver su detalle.</p>
     </div>
 
-    <div class="periodo">
+    <div class="periodo" id="periodo">
       <div class="seg" role="group" aria-label="Período">
         <button data-p="finde" aria-pressed="true">Fin de semana</button>
         <button data-p="semana" aria-pressed="false">Semana</button>
@@ -310,7 +385,7 @@ footer button{border:0;background:none;color:var(--muted);text-decoration:underl
       </div>
     </section>
 
-    <div class="panel">
+    <div class="panel" id="pGraf">
       <div class="secc">
         <h3 id="gTit"></h3>
         <div class="leyenda"><span><i style="background:var(--teal)"></i>Codelco</span><span><i style="background:var(--borde2)"></i>Empresas colaboradoras</span></div>
@@ -326,10 +401,43 @@ footer button{border:0;background:none;color:var(--muted);text-decoration:underl
     </div>
 
     <div class="panel" id="pTabla">
-      <div class="secc"><h3>Resumen por período</h3><span>RIT · personas</span></div>
+      <div class="secc"><h3>Resumen por período</h3><span>RIT y personas por división · toca una fila para ver la división</span></div>
       <div class="scroll"><table class="tabla" id="tabla"></table></div>
     </div>
-    <p class="nota">Las cifras dependen de cuándo cada división carga su sistema: un día que aún no se carga aparece vacío y se completa en las actualizaciones siguientes. «Datos desde» es el primer día con registros en la fuente de cada división; si es posterior al 1 de enero, el total del año cubre solo desde esa fecha.</p>
+
+    <!-- cierre de turno: mismo contenido de la lámina RIT del informe de turno -->
+    <section id="vCierre" style="display:grid;gap:22px" hidden>
+      <div class="ccab">
+        <div>
+          <div class="eyebrow">Cierre de turno · viernes a domingo</div>
+          <h2 id="cTit"></h2>
+          <p class="intro" id="cIntro"></p>
+        </div>
+        <div class="cctrl">
+          <div class="fnav"><button type="button" id="cPrev" aria-label="Fin de semana anterior">‹</button><span id="cSel"></span><button type="button" id="cNext" aria-label="Fin de semana siguiente">›</button></div>
+          <div class="seg" id="cModo" role="group" aria-label="Cifras" hidden>
+            <button type="button" data-m="corte" aria-pressed="true">Al corte</button>
+            <button type="button" data-m="hoy" aria-pressed="false">Actualizado hoy</button>
+          </div>
+          <button class="btn" id="cBajar" type="button" title="Descarga la tabla por división en un archivo que abre Excel">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v8m0 0 3-3m-3 3L5 7M3 12.5h10"/></svg>
+            <span>Descargar tabla</span>
+          </button>
+        </div>
+      </div>
+      <div class="kpis" id="cKpis"></div>
+      <div class="grid2">
+        <div class="panel"><div class="secc"><h3>RIT por fin de semana</h3><span>variación vs fin de semana anterior</span></div><div class="cols rit" id="cSerieR"></div></div>
+        <div class="panel"><div class="secc"><h3>Personas por fin de semana</h3><span>variación vs fin de semana anterior</span></div><div class="cols per" id="cSerieP"></div></div>
+      </div>
+      <p class="nota" id="cSerieNota" style="margin-top:-12px"></p>
+      <div class="panel">
+        <div class="secc"><h3>RIT por división</h3><span id="cTabSub"></span></div>
+        <div class="scroll"><table class="tabla cierre" id="cTabla"></table></div>
+      </div>
+      <p class="nota">Codelco y EECC: personas según la empresa que registra cada RIT en el sistema de la división. La variación por división se muestra solo si la división tenía datos todo el fin de semana anterior y al menos 10 RIT.</p>
+    </section>
+    <p class="nota" id="notaG">Las cifras dependen de cuándo cada división carga su sistema: un día que aún no se carga aparece vacío y se completa en las actualizaciones siguientes. Si una fuente tiene datos desde después del 1 de enero, el total del año cubre solo desde esa fecha.</p>
   </main>
   <footer><span>Dirección Corporativa de Seguridad · Codelco · Fotografías: Codelco</span><button id="salir">Cerrar sesión en este equipo</button></footer>
 </div>
@@ -340,6 +448,7 @@ footer button{border:0;background:none;color:var(--muted);text-decoration:underl
 const ITER_DEF = 310000;
 const MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const DIAS = ['dom','lun','mar','mié','jue','vie','sáb'];
+const MESES_L = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const $ = id => document.getElementById(id);
 const fmt = n => Math.round(n).toLocaleString('es-CL');
 const dec = n => n.toLocaleString('es-CL',{maximumFractionDigits:1});
@@ -360,7 +469,7 @@ const rangoTxt = (a,b) => a===b ? corto(a) : (a.slice(0,7)===b.slice(0,7) ? aF(a
 const fechasY = xs => xs.every(x => x.slice(0,7)===xs[0].slice(0,7)) ? listaY(xs.map(x => aF(x).getUTCDate()))+' '+MESES[aF(xs[0]).getUTCMonth()] : listaY(xs.map(corto));
 const listaY = xs => xs.length<2 ? xs.join('') : xs.slice(0,-1).join(', ')+' y '+xs.at(-1);
 
-let DATA = null, DS = [], periodo = 'finde', rango = null, vista = null;
+let DATA = null, DS = [], periodo = 'finde', rango = null, vista = null, seccion = 'panorama', fdsSel = null, modoC = 'corte';
 
 async function abrir(clave){
   const r = await fetch('datos.json', {cache:'no-store'});
@@ -451,7 +560,16 @@ function pintar(){
   const P = periodos(), p = P[periodo];
   const idx = vista ? idxDiv(vista) : null;
   const d = vista ? DATA.divs[idx] : null;
-  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p===periodo));
+  const enCierre = seccion==='cierre' && !vista;
+  $('tabs').hidden = !!vista;
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.s===(enCierre?'cierre':'panorama')));
+  $('vCierre').hidden = !enCierre;
+  for (const id of ['periodo','kpis','pGraf','notaG']) $(id).hidden = enCierre;
+  if (enCierre){
+    for (const id of ['nav','heroe','cab','vGeneral','vDivision','pTabla','pCalidad']) $(id).hidden = true;
+    cierre(); return;
+  }
+  document.querySelectorAll('#periodo .seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p===periodo));
   $('fechas').hidden = periodo!=='rango';
   $('fDesde').value = rango.a; $('fHasta').value = rango.b;
   $('rango').textContent = p.t+' · '+rangoTxt(p.a,p.b);
@@ -528,15 +646,181 @@ function tarjetas(p){
 
 function tabla(P){
   const cols = ['finde','semana','mes','anio'];
-  let h = '<thead><tr><th>División</th>'+cols.map(k => `<th>${P[k].t}<br><span style="font-weight:400">${rangoTxt(P[k].a,P[k].b)}</span></th>`).join('')+'<th>Datos desde</th><th>Último dato</th></tr></thead><tbody>';
-  const tot = cols.map(() => ({rit:0, per:0}));
-  DATA.divs.forEach((d,i) => {
-    if (d.e!=='c'){ h += `<tr><td class="t">${d.c} <span class="gris">${esc(d.n)}</span></td>${cols.map(() => '<td class="gris">—</td>').join('')}<td class="gris" colspan="2" style="text-align:right">Pendiente de conexión</td></tr>`; return; }
-    h += `<tr data-d="${d.c}"><td class="t">${d.c} <span class="gris">${esc(d.n)}</span></td>`+cols.map((k,j) => { const s = total(filas(P[k].a,P[k].b,i)); tot[j].rit+=s.rit; tot[j].per+=s.per; return `<td>${fmt(s.rit)}<span class="s">${fmt(s.per)} pers.</span></td>`; }).join('')+`<td>${d.desde?ddmmaa(d.desde):'—'}</td><td>${d.ult?ddmm(d.ult):'—'}</td></tr>`;
-  });
-  h += '<tr class="total"><td class="t">Total conectadas</td>'+tot.map(t => `<td>${fmt(t.rit)}<span class="s">${fmt(t.per)} pers.</span></td>`).join('')+'<td></td><td></td></tr></tbody>';
-  $('tabla').innerHTML = h;
+  const orden = cols.includes(periodo) ? cols.indexOf(periodo) : 0;
+  const filasT = DATA.divs.map((d,i) => d.e==='c' ? {d, s: cols.map(k => total(filas(P[k].a,P[k].b,i)))} : null).filter(Boolean);
+  filasT.sort((x,y) => y.s[orden].rit - x.s[orden].rit);
+  const max = cols.map((_,j) => Math.max(1, ...filasT.map(f => f.s[j].rit)));
+  const tot = cols.map((_,j) => filasT.reduce((t,f) => ({rit:t.rit+f.s[j].rit, per:t.per+f.s[j].per}), {rit:0, per:0}));
+  const act = k => k===periodo ? ' class="act"' : '';
+  const celda = (s, j) => `<td${act(cols[j])}><span class="cel"><b>${fmt(s.rit)}</b><i style="--w:${s.rit*100/max[j]}%"></i><span>${fmt(s.per)} pers.</span></span></td>`;
+  let h = '<thead><tr><th>División</th>'+cols.map(k => `<th${act(k)}>${P[k].t}<small>${rangoTxt(P[k].a,P[k].b)}</small></th>`).join('')+'<th>Fuente</th></tr></thead><tbody>';
+  for (const {d, s} of filasT){
+    const est = estado(d);
+    h += `<tr data-d="${d.c}" title="Ver ${esc(d.n)}"><td class="t"><span class="punto ${est.cls==='ok'?'':'viejo'}"></span><b>${d.c}</b> <span class="gris">${esc(d.n)}</span></td>`
+      + s.map(celda).join('')
+      + `<td><span class="fu"><span class="pill ${est.cls}">${est.txt}</span><small>desde ${d.desde?ddmmaa(d.desde):'—'}</small></span></td></tr>`;
+  }
+  h += '<tr class="total"><td class="t">Total divisiones conectadas</td>'+tot.map(celda).join('')+'<td></td></tr>';
+  const pend = DATA.divs.filter(d => d.e!=='c');
+  if (pend.length) h += `<tr class="pendientes"><td colspan="${cols.length+2}">Pendientes de conexión: ${pend.map(d => `${d.c} ${esc(d.n)}`).join(' · ')}</td></tr>`;
+  $('tabla').innerHTML = h+'</tbody>';
 }
+
+/* ---------- cierre de turno ---------- */
+function findes(){
+  const primero = conectadas().map(d => d.desde).filter(Boolean).sort()[0];
+  const out = [];
+  if (!primero) return out;
+  const dw = aF(DATA.hoy).getUTCDay();
+  for (let v = mas(DATA.hoy, -((dw - 5 + 7) % 7)); mas(v,2) >= primero && mas(v,2) >= DATA.ini; v = mas(v,-7)) out.unshift(v);
+  return out;
+}
+// fines de semana desde que al menos dos divisiones tienen datos (el en curso siempre)
+const findesCon = () => findes().filter((w,j,all) => j===all.length-1 || corteDe(w) || Object.keys(cifrasFinde(w,'hoy').div).length >= 2);
+const finCorto = v => { const a = aF(v), b = aF(mas(v,2)); return a.getUTCMonth()===b.getUTCMonth() ? `${a.getUTCDate()}–${corto(mas(v,2))}` : `${corto(v)}–${corto(mas(v,2))}`; };
+const corteDe = v => DATA.cortes && DATA.cortes[v];
+function cifrasFinde(v, modo, hasta){
+  const k = corteDe(v);
+  if (modo==='corte' && k && !hasta){
+    const div = {};
+    for (const d of DATA.divs) if (k.d[d.c]) div[d.c] = k.d[d.c];
+    return {div, corte: k};
+  }
+  const dom = hasta || mas(v,2), b = dom < DATA.hoy ? dom : DATA.hoy, div = {};
+  DATA.divs.forEach((d,i) => {
+    if (d.e!=='c') return;
+    const rs = filas(v, b, i);
+    if (!rs.length) return;
+    const x = {rit:0, rc:0, pc:0, pe:0}, dias = new Set();
+    for (const r of rs){ x.rit+=r[6]; if (r[2]) x.pe+=r[7]; else { x.rc+=r[6]; x.pc+=r[7]; } dias.add(r[0]); }
+    x.dias = [...dias].sort((p,q) => p-q).map(o => DS[o]);
+    div[d.c] = x;
+  });
+  return {div, corte: null};
+}
+const sumaF = f => Object.values(f.div).reduce((t,x) => ({rit:t.rit+x.rit, rc:t.rc+x.rc, pc:t.pc+x.pc, pe:t.pe+x.pe}), {rit:0, rc:0, pc:0, pe:0});
+const delta = (a,b) => b >= 10 ? (a-b)*100/b : null;   // con menos de 10 de base el % no dice nada
+const flecha = (v, n) => v==null ? '' : `<span class="${v>=0?'sube':'baja'}">${v>=0?'▲ +':'▼ '}${dec(Math.round(v*10)/10)}%${n!=null?` (${n>=0?'+':''}${fmt(n)})`:''}</span>`;
+const largoF = v => { const a = aF(v), b = aF(mas(v,2)); return a.getUTCMonth()===b.getUTCMonth() ? `${a.getUTCDate()} al ${b.getUTCDate()} de ${MESES_L[b.getUTCMonth()]}` : `${a.getUTCDate()} de ${MESES_L[a.getUTCMonth()]} al ${b.getUTCDate()} de ${MESES_L[b.getUTCMonth()]}`; };
+const enCursoF = v => mas(v,2) >= DATA.hoy;
+const mismas = (A, B) => Object.keys(A.div).sort().join() === Object.keys(B.div).sort().join();
+
+function cierre(){
+  const F = findesCon();
+  if (!F.length){ $('cTit').textContent = 'Sin datos'; $('cIntro').textContent = 'Aún no hay fines de semana con registros.'; return; }
+  if (!F.includes(fdsSel)) fdsSel = F.at(-1);
+  const i = F.indexOf(fdsSel), v = fdsSel, dom = mas(v,2), prev = mas(v,-7);
+  const k = corteDe(v), modo = k ? modoC : 'hoy';
+  const enCurso = dom >= DATA.hoy;
+  // en curso: se compara con los mismos días del fin de semana anterior
+  const A = cifrasFinde(v, modo), B = enCurso ? cifrasFinde(prev, 'hoy', mas(prev, entre(v, DATA.hoy))) : cifrasFinde(prev, modo), ta = sumaF(A), tb = sumaF(B);
+  const hayPrev = Object.keys(B.div).length > 0, igual = mismas(A, B);
+  const finPrev = enCurso ? mas(prev, entre(v, DATA.hoy)) : mas(prev,2);
+
+  $('cTit').textContent = largoF(v);
+  $('cSel').textContent = finCorto(v);
+  $('cPrev').disabled = i===0; $('cNext').disabled = i===F.length-1;
+  $('cModo').hidden = !k;
+  document.querySelectorAll('#cModo button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m===modo));
+  const act = `${ddmm(DATA.act)} a las ${DATA.act.slice(11,16)}`;
+  $('cIntro').textContent = modo==='corte'
+    ? `Cifras al corte del lunes ${ddmm(k.hora)} a las ${k.hora.slice(11,16)}, las que van al informe de turno. Lo que las divisiones cargaron después se ve en «Actualizado hoy».`
+    : enCurso
+      ? `Fin de semana en curso. Cifras actualizadas al ${act}; el lunes a las 08:00 se guarda el corte para el informe de turno.`
+      : k ? `Cifras actualizadas al ${act}; incluyen lo que las divisiones cargaron después del corte del lunes.`
+          : `Cifras actualizadas al ${act}. Este fin de semana no tiene corte guardado, así que incluye lo que las divisiones cargaron después.`;
+
+  const per = ta.pc+ta.pe, perB = tb.pc+tb.pe;
+  const vs = `vs ${rangoTxt(prev, finPrev)}${enCurso?', mismos días':''}`;
+  const sinDatos = DATA.divs.filter(d => !A.div[d.c]).map(d => d.c);
+  $('cKpis').innerHTML = [
+    `<div class="kpi principal"><div class="k">RIT del fin de semana</div><div class="v">${fmt(ta.rit)}</div><div class="d">${ta.rit?`${pct(ta.rc,ta.rit)}% Codelco · ${100-pct(ta.rc,ta.rit)}% EECC`:'sin registros'}</div>${hayPrev?`<div class="dl">${flecha(delta(ta.rit,tb.rit))} ${vs} (${fmt(tb.rit)})${igual?'':' *'}</div>`:''}</div>`,
+    `<div class="kpi"><div class="k">Personas en RIT</div><div class="v">${fmt(per)}</div><div class="d">Codelco ${fmt(ta.pc)} · EECC ${fmt(ta.pe)}</div>${hayPrev?`<div class="dl">${flecha(delta(per,perB))} ${vs}${igual?'':' *'}</div>`:''}</div>`,
+    `<div class="kpi"><div class="k">Personas por RIT</div><div class="v">${ta.rit?(per/ta.rit).toLocaleString('es-CL',{minimumFractionDigits:1,maximumFractionDigits:1}):'—'}</div><div class="d">asistentes promedio por reunión</div></div>`,
+    `<div class="kpi"><div class="k">Divisiones con datos</div><div class="v">${DATA.divs.length-sinDatos.length}<small> de ${DATA.divs.length}</small></div><div class="d">${sinDatos.length?'Sin datos: '+sinDatos.join(', '):'todas con datos'}</div></div>`,
+  ].join('');
+
+  // series: hasta 8 fines de semana (6 en celular), siempre con el elegido adentro
+  const nVer = innerWidth < 640 ? 6 : 8;
+  let fin = F.length-1, ini = Math.max(0, fin-nVer+1);
+  if (i < ini){ ini = i; fin = Math.min(F.length-1, ini+nVer-1); }
+  const resumen = w => { const C = cifrasFinde(w, modo), t = sumaF(C); return {w, C, rit:t.rit, per:t.pc+t.pe, n:Object.keys(C.div).length}; };
+  const S = F.slice(ini, fin+1).map(resumen);
+  const antes = ini > 0 ? resumen(F[ini-1]) : null;
+  let asterisco = false;
+  const serie = (el, key) => {
+    const max = Math.max(1, ...S.map(s => s[key]));
+    el.style.gridTemplateColumns = `repeat(${S.length},1fr)`;
+    el.innerHTML = S.map((s,j) => {
+      const p = j ? S[j-1] : antes;
+      let dv = '';
+      if (s.w===F.at(-1) && enCursoF(s.w)) dv = '<span class="gris">en curso</span>';
+      else if (p && p[key]){ const cambia = !mismas(s.C, p.C); const f = flecha(delta(s[key], p[key])); if (f){ if (cambia) asterisco = true; dv = f + (cambia?' *':''); } }
+      const rot = finCorto(s.w);
+      return `<button type="button" class="cc${s.w===v?' sel':''}" data-f="${s.w}" title="${rot}: ${fmt(s[key])}${key==='rit'?' RIT':' personas'} · ${s.n} divisiones con datos"><span class="ba"><span class="lab"><em>${fmt(s[key])}</em><small>${dv||'&nbsp;'}</small></span><b style="height:${Math.round(s[key]*130/max)}px"></b></span><span class="x">${rot}</span><span class="n">${s.n} div.</span></button>`;
+    }).join('');
+  };
+  serie($('cSerieR'), 'rit'); serie($('cSerieP'), 'per');
+  $('cSerieNota').textContent = (asterisco || (hayPrev && !igual) ? '* Cambia el número de divisiones con datos respecto al fin de semana anterior (se suman fuentes nuevas), así que esa variación no es del todo comparable. ' : '')
+    + (modo==='corte' ? 'Los fines de semana con corte guardado muestran la cifra del lunes 08:00; el resto, la cifra de hoy.' : '');
+  $('cSerieNota').hidden = !$('cSerieNota').textContent;
+
+  tablaCierre(A, B, v, prev, ta, tb, hayPrev, finPrev);
+}
+
+function faltan(x, v){
+  if (!x.dias) return [];
+  const out = [];
+  for (let d = v, j = 0; j < 3; j++, d = mas(d,1)) if (d < DATA.hoy && !x.dias.includes(d)) out.push(`${DIAS[aF(d).getUTCDay()]} ${aF(d).getUTCDate()}`);
+  return out;
+}
+function tablaCierre(A, B, v, prev, ta, tb, hayPrev, finPrev){
+  const conD = DATA.divs.filter(d => A.div[d.c]).map(d => ({d, x:A.div[d.c], y:B.div[d.c]})).sort((p,q) => q.x.rit-p.x.rit);
+  const sinD = DATA.divs.filter(d => !A.div[d.c]);
+  const maxS = Math.max(1, ...conD.map(f => f.x.rit));
+  $('cTabSub').textContent = `${conD.length} divisiones con datos · toca una fila para ver la división`;
+  let h = `<thead><tr><th rowspan="2">División</th><th rowspan="2">RIT</th><th rowspan="2">% del total</th><th rowspan="2">Var. vs ${rangoTxt(prev,finPrev)}</th><th colspan="3" class="grupo">Personas en la RIT</th></tr><tr><th>Codelco</th><th>EECC</th><th>Total</th></tr></thead><tbody>`;
+  for (const {d, x, y} of conD){
+    const comparable = y && y.rit >= 10 && d.desde && d.desde <= prev;
+    const f = faltan(x, v), tot = x.pc+x.pe;
+    h += `<tr data-d="${d.c}" title="Ver ${esc(d.n)}"><td class="t"><b>${d.c}</b> <span class="gris">${esc(d.n)}</span>${f.length?`<span class="falta">Sin RIT: ${listaY(f)}</span>`:''}</td>`
+      + `<td><b>${fmt(x.rit)}</b></td>`
+      + `<td><span class="pbar"><i style="--w:${x.rit*100/maxS}%"></i><span>${ta.rit?dec(Math.round(x.rit*1000/ta.rit)/10):0}%</span></span></td>`
+      + `<td>${comparable ? flecha(delta(x.rit,y.rit)) : '<span class="gris" title="Sin datos suficientes del fin de semana anterior">—</span>'}</td>`
+      + `<td>${fmt(x.pc)}</td><td>${fmt(x.pe)}</td><td><b>${fmt(tot)}</b><div class="mix mini" title="Codelco ${pct(x.pc,tot)}%"><b style="width:${pct(x.pc,tot)}%"></b></div></td></tr>`;
+  }
+  for (const d of sinD){
+    const motivo = d.e!=='c' ? 'Pendiente de conexión'
+      : (A.corte && (A.corte.sin||[]).includes(d.c)) ? 'Fuente sin respuesta al momento del corte'
+      : d.desde && d.desde > mas(v,2) ? `La fuente tiene datos desde el ${corto(d.desde)}`
+      : 'Sin RIT registradas en la fuente';
+    h += `<tr class="vacia"><td class="t"><b>${d.c}</b> <span class="gris">${esc(d.n)}</span></td><td colspan="6" style="text-align:left">${motivo}</td></tr>`;
+  }
+  const per = ta.pc+ta.pe;
+  h += `<tr class="total"><td class="t">Total corporativo</td><td>${fmt(ta.rit)}</td><td><span class="pbar"><i></i><span>100%</span></span></td><td>${hayPrev?flecha(delta(ta.rit,tb.rit))+(mismas(A,B)?'':' *'):''}</td><td>${fmt(ta.pc)}</td><td>${fmt(ta.pe)}</td><td>${fmt(per)}<div class="mix mini"><b style="width:${pct(ta.pc,per)}%"></b></div></td></tr>`;
+  $('cTabla').innerHTML = h+'</tbody>';
+}
+
+$('cBajar').onclick = () => {
+  const v = fdsSel, prev = mas(v,-7), k = corteDe(v), modo = k ? modoC : 'hoy';
+  const enCurso = enCursoF(v);
+  const A = cifrasFinde(v, modo), B = enCurso ? cifrasFinde(prev, 'hoy', mas(prev, entre(v, DATA.hoy))) : cifrasFinde(prev, modo), ta = sumaF(A), tb = sumaF(B);
+  const n1 = x => x==null ? '' : (Math.round(x*10)/10).toLocaleString('es-CL');
+  const L = [`RIT fin de semana ${largoF(v)} ${mas(v,2).slice(0,4)}`,
+             modo==='corte' ? `Cifras al corte del ${ddmm(k.hora)} a las ${k.hora.slice(11,16)}` : `Cifras actualizadas al ${ddmm(DATA.act)} a las ${DATA.act.slice(11,16)}`, '',
+             'División;RIT;% del total;Var. % vs fin de semana anterior;Personas Codelco;Personas EECC;Total personas'];
+  for (const d of DATA.divs.filter(d => A.div[d.c]).sort((p,q) => A.div[q.c].rit - A.div[p.c].rit)){
+    const x = A.div[d.c], y = B.div[d.c], comparable = y && y.rit >= 10 && d.desde && d.desde <= prev;
+    L.push([d.c, x.rit, n1(ta.rit?x.rit*100/ta.rit:0), comparable?n1(delta(x.rit,y.rit)):'', x.pc, x.pe, x.pc+x.pe].join(';'));
+  }
+  for (const d of DATA.divs.filter(d => !A.div[d.c])) L.push([d.c, d.e!=='c'?'Pendiente de conexión':'Sin datos', '', '', '', '', ''].join(';'));
+  L.push(['Total', ta.rit, '100', Object.keys(B.div).length?n1(delta(ta.rit,tb.rit)):'', ta.pc, ta.pe, ta.pc+ta.pe].join(';'));
+  const blob = new Blob(['\ufeff'+L.join('\r\n')], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `RIT cierre de turno ${ddmm(v)} al ${ddmm(mas(v,2))}-${mas(v,2).slice(0,4)}.csv`;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
 
 /* ---------- vista de una división ---------- */
 function cabDivision(d, p){
@@ -641,16 +925,24 @@ function irA(c){ location.hash = c ? c : ''; }
 function leerHash(){
   const c = decodeURIComponent(location.hash.slice(1));
   const d = DATA && DATA.divs.find(x => x.c===c && x.e==='c');
-  const antes = vista; vista = d ? d.c : null;
-  if (DATA){ pintar(); if (antes!==vista) scrollTo({top:0}); }
+  const antes = vista+'|'+seccion;
+  vista = d ? d.c : null;
+  seccion = c==='cierre' ? 'cierre' : 'panorama';
+  if (DATA){ pintar(); if (antes!==vista+'|'+seccion) scrollTo({top:0}); }
 }
 addEventListener('hashchange', leerHash);
 document.addEventListener('click', ev => {
   const b = ev.target.closest('[data-d]');
   if (b && !b.disabled) irA(b.dataset.d);
+  const f = ev.target.closest('[data-f]');
+  if (f){ fdsSel = f.dataset.f; pintar(); }
 });
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => irA(b.dataset.s==='cierre' ? 'cierre' : null));
+$('cPrev').onclick = () => { const F = findesCon(), i = F.indexOf(fdsSel); if (i>0){ fdsSel = F[i-1]; pintar(); } };
+$('cNext').onclick = () => { const F = findesCon(), i = F.indexOf(fdsSel); if (i<F.length-1){ fdsSel = F[i+1]; pintar(); } };
+document.querySelectorAll('#cModo button').forEach(b => b.onclick = () => { modoC = b.dataset.m; pintar(); });
 $('volver').onclick = () => irA(null);
-document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { periodo = b.dataset.p; pintar(); });
+document.querySelectorAll('#periodo .seg button').forEach(b => b.onclick = () => { periodo = b.dataset.p; pintar(); });
 const cambiaFechas = () => {
   let a = $('fDesde').value || rango.a, b = $('fHasta').value || rango.b;
   if (a < DATA.ini) a = DATA.ini; if (b > DATA.hoy) b = DATA.hoy; if (a > b) [a,b] = [b,a];
