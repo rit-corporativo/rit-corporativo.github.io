@@ -14,10 +14,10 @@
 
 :root{
   --bg:#FFFFFF; --bg2:#F5F5F7; --borde:#E8E8ED; --borde2:#D2D2D7;
-  --ink:#1D1D1F; --ink2:#424245; --muted:#6E6E73;
+  --ink:#1D1D1F; --ink2:#424245; --muted:#6E6E73; --barra:#86868B;
   --naranja:#E55302; --naranja-tx:#B74202; --naranja-suave:#FDF1EA;
   --teal:#0098AA; --teal-2:#008392; --teal-suave:#EBF7F9;
-  --warn:#8A6508; --crit:#C0392B;
+  --warn:#8A6508; --warn-suave:#FBF5E6; --crit:#C0392B;
   --r:18px; --r2:12px;
   --voz:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
   --dato:'Plex','Segoe UI',system-ui,sans-serif;
@@ -57,12 +57,19 @@ header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg2) 8
 main{max-width:1180px;margin:0 auto;padding:28px 24px 56px;display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
 .eyebrow{color:var(--naranja-tx);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 
-/* ---------- control de período ---------- */
-.cab{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
+/* ---------- título y período ---------- */
 .cab h2{font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.15;margin-top:4px}
+.cab .intro{color:var(--muted);font-size:13px;margin-top:6px;max-width:720px}
+.periodo{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .seg{display:inline-flex;background:#E8E8ED;border-radius:12px;padding:3px;gap:2px}
-.seg button{border:0;background:transparent;border-radius:9px;padding:0 16px;height:38px;font-size:13px;font-weight:500;color:var(--ink2);transition:background .2s,color .2s}
+.seg button{border:0;background:transparent;border-radius:9px;padding:0 16px;height:36px;font-size:13px;font-weight:500;color:var(--ink2);transition:background .2s,color .2s}
 .seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.fechas{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.fechas input{height:36px;border:1px solid var(--borde2);border-radius:10px;padding:0 10px;font:inherit;font-size:13px;color:var(--ink);background:var(--bg)}
+.btn{height:36px;border:1px solid var(--borde2);background:var(--bg);border-radius:10px;padding:0 14px;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--ink2)}
+.btn svg{width:15px;height:15px}
+.periodo .btn{margin-left:auto}
 
 /* ---------- KPIs ---------- */
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
@@ -71,52 +78,96 @@ main{max-width:1180px;margin:0 auto;padding:28px 24px 56px;display:grid;grid-tem
 .kpi .v{font-family:var(--dato);font-variant-numeric:tabular-nums;font-size:38px;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin-top:6px}
 .kpi .v small{font-size:18px;color:var(--muted);font-weight:400}
 .kpi .d{font-size:12px;color:var(--muted);margin-top:6px}
+.kpi .dl{font-size:12px;color:var(--ink2);margin-top:2px;font-family:var(--dato)}
 .kpi.principal{background:var(--ink);border-color:var(--ink);color:#fff}
 .kpi.principal .k,.kpi.principal .d{color:#C7C7CC}
+.kpi.principal .dl{color:#F2F2F7}
 
-/* ---------- divisiones ---------- */
-.secc{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:8px}
+/* ---------- paneles ---------- */
+.panel{background:var(--bg);border:1px solid var(--borde);border-radius:var(--r);padding:20px 22px}
+.secc{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .secc h3{font-size:18px;font-weight:600}
-.secc span{font-size:12px;color:var(--muted)}
+.secc span,.secc .ayuda{font-size:12px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.leyenda{display:flex;gap:16px;font-size:12px;color:var(--muted)}
+.leyenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* ---------- barras horizontales ---------- */
+.hbars{display:grid;gap:4px;margin-top:14px}
+.hb{display:grid;grid-template-columns:minmax(120px,230px) 1fr 170px;align-items:center;gap:14px;padding:7px 8px;border-radius:10px;text-align:left;border:0;background:none;width:100%}
+button.hb:hover{background:var(--bg2)}
+.grid2 .hb{grid-template-columns:minmax(80px,42%) 1fr 84px;gap:10px}
+.hb .hl{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb .hl small{color:var(--muted);font-size:11px;margin-left:6px}
+.hb .ht{height:12px;display:flex;background:var(--bg2);border-radius:4px;overflow:hidden}
+.hb .ht b{display:block;height:100%}
+.hb .ht .c{background:var(--teal)}
+.hb .ht .e{background:var(--borde2)}
+.hb .ht .u{background:var(--barra)}
+.hb .hv{text-align:right;font-family:var(--dato);font-variant-numeric:tabular-nums;font-weight:600;font-size:14px}
+.hb .hv small{display:block;font-weight:400;font-size:11px;color:var(--muted);white-space:nowrap}
+.hb.pend .hl{color:var(--muted)}
+.hb.pend .hv{font-weight:400;font-size:12px;color:var(--muted);font-family:var(--voz)}
+.mas{font-size:12px;color:var(--muted);padding:6px 8px 0}
+
+/* ---------- tarjetas de división ---------- */
 .divs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.div{background:var(--bg);border:1px solid var(--borde);border-radius:var(--r);padding:0 20px 16px;display:grid;gap:12px;text-align:left;width:100%;overflow:hidden;align-content:start;transition:border-color .2s}
+.div{background:var(--bg);border:1px solid var(--borde);border-radius:var(--r);padding:0 20px 16px;display:grid;gap:12px;text-align:left;width:100%;overflow:hidden;align-content:start;transition:border-color .2s,box-shadow .2s}
 .foto{height:104px;margin:0 -20px 2px;background:var(--borde) center/cover no-repeat}
 .div.pendiente .foto{filter:grayscale(1);opacity:.45}
-button.div:hover{border-color:var(--borde2)}
-.div[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+button.div:hover{border-color:var(--borde2);box-shadow:0 4px 18px rgba(0,0,0,.06)}
 .div .top{display:flex;align-items:center;gap:10px}
 .div .cod{font-family:var(--dato);font-weight:600;font-size:15px}
 .div .nom{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pill{margin-left:auto;font-size:11px;font-weight:500;padding:3px 9px;border-radius:99px;white-space:nowrap}
 .pill.ok{background:var(--teal-suave);color:var(--teal-2)}
 .pill.pend{background:var(--bg2);color:var(--muted)}
-.pill.viejo{background:#FBF5E6;color:var(--warn)}
+.pill.viejo{background:var(--warn-suave);color:var(--warn)}
 .div .cifras{display:flex;align-items:flex-end;gap:22px}
 .div .cifras .v{font-family:var(--dato);font-variant-numeric:tabular-nums;font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1}
 .div .cifras .l{font-size:11px;color:var(--muted);margin-top:4px}
 .div .cifras .p .v{font-size:20px;color:var(--ink2)}
 .spark{margin-left:auto;display:flex;align-items:flex-end;gap:2px;height:34px}
 .spark i{display:block;width:5px;background:var(--borde2);border-radius:2px 2px 0 0;min-height:2px}
-.spark i.hoy{background:var(--teal)}
+.spark i.en{background:var(--teal)}
 .mix{height:6px;border-radius:99px;background:var(--borde2);overflow:hidden;display:flex}
 .mix b{background:var(--teal);display:block}
 .div .pie{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.div .ver{font-size:12px;color:var(--teal-2);font-weight:500}
 .div.pendiente{background:var(--bg);border-style:dashed;border-color:var(--borde2)}
 .div.pendiente .vacio{font-size:13px;color:var(--muted);padding:14px 0 6px}
 
+/* ---------- vista de una división ---------- */
+.nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border:1px solid var(--borde2);background:var(--bg);border-radius:99px;height:32px;padding:0 12px;font-size:12px;font-weight:500;font-family:var(--dato)}
+.chips button[aria-current=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips button[disabled]{color:var(--borde2);border-style:dashed;cursor:default}
+.volver{border:0;background:none;font-size:13px;font-weight:500;color:var(--teal-2);padding:6px 0;margin-right:6px}
+.heroe{position:relative;height:200px;border-radius:var(--r);overflow:hidden;background:var(--ink) center/cover no-repeat;color:#fff;display:flex;align-items:flex-end}
+.heroe::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,.05) 65%)}
+.heroe .tx{position:relative;z-index:1;padding:20px 24px;display:flex;align-items:flex-end;gap:16px;width:100%;flex-wrap:wrap}
+.heroe h2{font-size:32px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.heroe .cod{font-family:var(--dato);font-size:13px;font-weight:600;letter-spacing:.06em;opacity:.85}
+.heroe .meta{margin-left:auto;font-size:12px;opacity:.85;text-align:right}
+.heroe .pill{margin-left:0}
+.calidad{display:grid;gap:8px;margin-top:12px;font-size:13px}
+.calidad li{list-style:none;padding-left:16px;position:relative;color:var(--ink2)}
+.calidad li::before{content:'';position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:99px;background:var(--borde2)}
+.calidad li.aviso::before{background:var(--warn)}
+
 /* ---------- gráfico diario ---------- */
-.panel{background:var(--bg);border:1px solid var(--borde);border-radius:var(--r);padding:20px 22px}
-.leyenda{display:flex;gap:16px;font-size:12px;color:var(--muted)}
-.leyenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.graf{display:grid;grid-template-columns:repeat(30,1fr);gap:4px;align-items:end;height:190px;margin-top:18px;border-bottom:1px solid var(--borde)}
-.graf .col{display:flex;flex-direction:column-reverse;height:100%;justify-content:flex-start;position:relative}
+.graf{display:grid;gap:4px;align-items:end;height:200px;margin-top:18px;border-bottom:1px solid var(--borde)}
+.graf.denso{gap:2px}
+.graf .col{display:flex;flex-direction:column-reverse;height:100%;justify-content:flex-start;position:relative;cursor:default}
 .graf .col b{display:block;width:100%}
 .graf .col .c{background:var(--teal)}
 .graf .col .e{background:var(--borde2)}
-.graf .col .c:last-child,.graf .col .e:last-child{border-radius:3px 3px 0 0}
-.graf .col[data-fds] {background:linear-gradient(to top,transparent,transparent)}
-.eje{display:grid;grid-template-columns:repeat(30,1fr);gap:4px;margin-top:6px;font-size:10px;color:var(--muted);font-family:var(--dato)}
-.eje span{text-align:center;white-space:nowrap}
+.graf .col b:last-child{border-radius:3px 3px 0 0}
+.graf .col.fuera{opacity:.35}
+.eje{display:grid;gap:4px;margin-top:6px;font-size:10px;color:var(--muted);font-family:var(--dato)}
+.graf.denso + .eje{gap:2px}
+.eje span{text-align:center;white-space:nowrap;overflow:visible}
 .tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;padding:8px 10px;border-radius:8px;z-index:9;font-family:var(--dato)}
 
 /* ---------- tabla ---------- */
@@ -127,21 +178,25 @@ button.div:hover{border-color:var(--borde2)}
 .tabla td.t{font-family:var(--voz)}
 .tabla td .s{color:var(--muted);font-size:11px;display:block}
 .tabla tr.total td{font-weight:600;border-bottom:0}
+.tabla tr[data-d]{cursor:pointer}
+.tabla tr[data-d]:hover td{background:var(--bg2)}
 .tabla .gris{color:var(--muted)}
-.scroll{overflow-x:auto}
+.scroll{overflow-x:auto;margin-top:8px}
 .nota{font-size:12px;color:var(--muted)}
 footer{max-width:1180px;margin:0 auto;padding:0 24px 40px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer button{border:0;background:none;color:var(--muted);text-decoration:underline;font-size:12px;padding:0}
 
-@media (max-width:980px){.divs{grid-template-columns:repeat(2,1fr)}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:980px){.divs{grid-template-columns:repeat(2,1fr)}.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
 @media (max-width:640px){
   .divs,.kpis{grid-template-columns:1fr}
   .barra{padding:10px 16px}.barra .sub,.barra .sep{display:none}
   main{padding:20px 16px 40px}
   .cab h2{font-size:24px}
-  .seg{width:100%}.seg button{flex:1;padding:0 4px;font-size:12px;white-space:nowrap}
-  .graf,.eje{grid-template-columns:repeat(14,1fr)}
-  .graf .col:nth-child(-n+16),.eje span:nth-child(-n+16){display:none}
+  .seg{width:100%}.seg button{flex:1;padding:0 2px;font-size:12px;white-space:nowrap}
+  .periodo .btn{margin-left:0}
+  .hb{grid-template-columns:84px 1fr 118px;gap:8px}.hb .hl small{display:none}
+  .heroe{height:170px}.heroe h2{font-size:24px}.heroe .meta{margin-left:0;text-align:left}
+  .graf,.graf.denso{gap:1px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -193,43 +248,87 @@ footer button{border:0;background:none;color:var(--muted);text-decoration:underl
   </header>
 
   <main>
-    <div class="cab">
-      <div>
-        <div class="eyebrow" id="rango"></div>
-        <h2 id="titulo"></h2>
-      </div>
+    <!-- navegación entre divisiones (solo en la vista de una división) -->
+    <div class="nav" id="nav" hidden>
+      <button class="volver" id="volver" type="button">← Todas las divisiones</button>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="heroe" id="heroe" hidden></div>
+
+    <div class="cab" id="cab">
+      <div class="eyebrow" id="rango"></div>
+      <h2 id="titulo">Reuniones de Inicio de Turno</h2>
+      <p class="intro">RIT registradas por cada división en su propio sistema y reunidas aquí cada 2 horas. Elige el período arriba y abre una división para ver su detalle.</p>
+    </div>
+
+    <div class="periodo">
       <div class="seg" role="group" aria-label="Período">
         <button data-p="finde" aria-pressed="true">Fin de semana</button>
         <button data-p="semana" aria-pressed="false">Semana</button>
         <button data-p="mes" aria-pressed="false">Mes</button>
         <button data-p="anio" aria-pressed="false">Año</button>
+        <button data-p="rango" aria-pressed="false">Rango</button>
       </div>
+      <div class="fechas" id="fechas" hidden>
+        <label for="fDesde">Desde</label><input type="date" id="fDesde">
+        <label for="fHasta">hasta</label><input type="date" id="fHasta">
+      </div>
+      <button class="btn" id="bajar" type="button" title="Descarga el detalle del período en un archivo que abre Excel">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v8m0 0 3-3m-3 3L5 7M3 12.5h10"/></svg>
+        <span>Descargar Excel</span>
+      </button>
     </div>
 
-    <div class="kpis">
-      <div class="kpi principal"><div class="k">RIT realizados</div><div class="v" id="kRit"></div><div class="d" id="kRitD"></div></div>
-      <div class="kpi"><div class="k">Personas en RIT</div><div class="v" id="kPer"></div><div class="d" id="kPerD"></div></div>
-      <div class="kpi"><div class="k">Personas por RIT</div><div class="v" id="kProm"></div><div class="d">promedio de asistentes</div></div>
-      <div class="kpi"><div class="k">Divisiones conectadas</div><div class="v" id="kDiv"></div><div class="d" id="kDivD"></div></div>
-    </div>
+    <div class="kpis" id="kpis"></div>
 
-    <div class="secc"><h3>Divisiones</h3><span>Toca una división para ver su detalle diario</span></div>
-    <div class="divs" id="divs"></div>
+    <!-- vista general -->
+    <section id="vGeneral" style="display:grid;gap:22px">
+      <div class="panel">
+        <div class="secc">
+          <h3>Comparativo por división</h3>
+          <div class="leyenda"><span><i style="background:var(--teal)"></i>Codelco</span><span><i style="background:var(--borde2)"></i>Empresas colaboradoras</span></div>
+        </div>
+        <div class="hbars" id="comparativo"></div>
+      </div>
+
+      <div class="secc"><h3>Divisiones</h3><span>Abre una división para ver su detalle</span></div>
+      <div class="divs" id="divs"></div>
+    </section>
+
+    <!-- vista de una división -->
+    <section id="vDivision" style="display:grid;gap:22px" hidden>
+      <div class="grid2">
+        <div class="panel">
+          <div class="secc"><h3>Por gerencia</h3><span id="gerSub"></span></div>
+          <div class="hbars" id="gerencias"></div>
+        </div>
+        <div class="panel">
+          <div class="secc"><h3>Empresas colaboradoras con más RIT</h3><span id="empSub"></span></div>
+          <div class="hbars" id="empresas"></div>
+        </div>
+      </div>
+    </section>
 
     <div class="panel">
-      <div class="secc" style="margin-top:0">
-        <h3 id="gTit">RIT por día · últimos 30 días</h3>
+      <div class="secc">
+        <h3 id="gTit"></h3>
         <div class="leyenda"><span><i style="background:var(--teal)"></i>Codelco</span><span><i style="background:var(--borde2)"></i>Empresas colaboradoras</span></div>
       </div>
       <div class="graf" id="graf"></div>
       <div class="eje" id="eje"></div>
+      <p class="nota" id="gNota" style="margin-top:10px"></p>
     </div>
 
-    <div class="panel">
-      <div class="secc" style="margin-top:0"><h3>Resumen por período</h3><span>RIT · personas</span></div>
+    <div class="panel" id="pCalidad" hidden>
+      <div class="secc"><h3>Sobre estos datos</h3></div>
+      <ul class="calidad" id="calidad"></ul>
+    </div>
+
+    <div class="panel" id="pTabla">
+      <div class="secc"><h3>Resumen por período</h3><span>RIT · personas</span></div>
       <div class="scroll"><table class="tabla" id="tabla"></table></div>
     </div>
-    <p class="nota">Las cifras se actualizan cada 2 horas y dependen de cuándo cada división carga su sistema. «Datos desde» es el primer día con registros en la fuente de cada división: si es posterior al 1 de enero, el total del año cubre solo desde esa fecha.</p>
+    <p class="nota">Las cifras dependen de cuándo cada división carga su sistema: un día que aún no se carga aparece vacío y se completa en las actualizaciones siguientes. «Datos desde» es el primer día con registros en la fuente de cada división; si es posterior al 1 de enero, el total del año cubre solo desde esa fecha.</p>
   </main>
   <footer><span>Dirección Corporativa de Seguridad · Codelco · Fotografías: Codelco</span><button id="salir">Cerrar sesión en este equipo</button></footer>
 </div>
@@ -241,7 +340,10 @@ const ITER_DEF = 310000;
 const MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const DIAS = ['dom','lun','mar','mié','jue','vie','sáb'];
 const $ = id => document.getElementById(id);
-const fmt = n => n.toLocaleString('es-CL');
+const fmt = n => Math.round(n).toLocaleString('es-CL');
+const dec = n => n.toLocaleString('es-CL',{maximumFractionDigits:1});
+const pct = (a,b) => b ? Math.round(a*100/b) : 0;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const normalizar = s => (s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[\s\-_.]/g,'');
 
@@ -249,10 +351,14 @@ const normalizar = s => (s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCa
 const aF = s => { const [y,m,d] = s.split('-').map(Number); return new Date(Date.UTC(y,m-1,d)); };
 const aS = f => f.toISOString().slice(0,10);
 const mas = (s,n) => { const f = aF(s); f.setUTCDate(f.getUTCDate()+n); return aS(f); };
+const entre = (a,b) => Math.round((aF(b)-aF(a))/864e5);
 const corto = s => { const f = aF(s); return f.getUTCDate()+' '+MESES[f.getUTCMonth()]; };
 const ddmm = s => s.slice(8,10)+'-'+s.slice(5,7);
+const ddmmaa = s => ddmm(s)+'-'+s.slice(2,4);
+const rangoTxt = (a,b) => a===b ? corto(a) : (a.slice(0,7)===b.slice(0,7) ? aF(a).getUTCDate()+' al '+corto(b) : corto(a)+' al '+corto(b));
+const listaY = xs => xs.length<2 ? xs.join('') : xs.slice(0,-1).join(', ')+' y '+xs.at(-1);
 
-let DATA = null, periodo = 'finde', foco = null;
+let DATA = null, DS = [], periodo = 'finde', rango = null, vista = null;
 
 async function abrir(clave){
   const r = await fetch('datos.json', {cache:'no-store'});
@@ -261,122 +367,304 @@ async function abrir(clave){
   const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(normalizar(clave)), 'PBKDF2', false, ['deriveKey']);
   const llave = await crypto.subtle.deriveKey({name:'PBKDF2', salt:b64(c.sal), iterations:c.iter||ITER_DEF, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, ['decrypt']);
   const plano = await crypto.subtle.decrypt({name:'AES-GCM', iv:b64(c.iv)}, llave, b64(c.ct));
-  return JSON.parse(new TextDecoder().decode(plano));
+  const flujo = new Blob([plano]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return JSON.parse(await new Response(flujo).text());
 }
 
-function periodos(hoy){
-  const dw = aF(hoy).getUTCDay();
+/* ---------- períodos ---------- */
+function periodos(){
+  const hoy = DATA.hoy, dw = aF(hoy).getUTCDay();
   const vie = mas(hoy, -((dw - 5 + 7) % 7));
-  const finde_fin = mas(vie, 2) < hoy ? mas(vie, 2) : hoy;
   return {
-    finde:  {t:'Fin de semana', a:vie, b:finde_fin},
+    finde:  {t:'Fin de semana', a:vie, b: mas(vie,2) < hoy ? mas(vie,2) : hoy},
     semana: {t:'Semana', a:mas(hoy, -((dw + 6) % 7)), b:hoy},
     mes:    {t:'Mes', a:hoy.slice(0,8)+'01', b:hoy},
-    anio:   {t:'Año', a:hoy.slice(0,5)+'01-01', b:hoy},
+    anio:   {t:'Año', a:DATA.ini, b:hoy},
+    rango:  {t:'Rango', a:rango.a, b:rango.b},
   };
 }
-const rangoTxt = (a,b) => a===b ? corto(a) : (a.slice(5,7)===b.slice(5,7) ? aF(a).getUTCDate()+' al '+corto(b) : corto(a)+' al '+corto(b));
-
-function suma(div, a, b){
-  let rc=0, re=0, pc=0, pe=0;
-  for (const [d,v] of Object.entries(div.d)) if (d>=a && d<=b){ rc+=v[0]; re+=v[1]; pc+=v[2]; pe+=v[3]; }
-  return {rit:rc+re, per:pc+pe, rc, re};
+/* período anterior del mismo largo, para comparar */
+function anterior(k, p){
+  if (k==='anio') return null;
+  let a, b;
+  if (k==='finde' || k==='semana'){ a = mas(p.a,-7); b = mas(p.b,-7); }
+  else if (k==='mes'){
+    const f = aF(p.a); f.setUTCMonth(f.getUTCMonth()-1); a = aS(f);
+    const fin = aF(p.a); fin.setUTCDate(0);
+    const dia = Math.min(aF(p.b).getUTCDate(), fin.getUTCDate());
+    b = a.slice(0,8)+String(dia).padStart(2,'0');
+  } else { const n = entre(p.a,p.b)+1; a = mas(p.a,-n); b = mas(p.a,-1); }
+  return a < DATA.ini ? null : {a,b};
 }
 
-function pintar(){
-  DATA.divs.sort((a,b) => (a.e==='c'?0:1) - (b.e==='c'?0:1));
-  const P = periodos(DATA.hoy), p = P[periodo];
-  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p===periodo));
-  $('rango').textContent = p.t+' · '+rangoTxt(p.a,p.b);
-  $('titulo').textContent = 'Reuniones de Inicio de Turno';
-  const con = DATA.divs.filter(d => d.e==='c');
-  let rit=0, per=0, rc=0;
-  const porDiv = {};
-  for (const d of DATA.divs){ const s = suma(d,p.a,p.b); porDiv[d.c]=s; if (d.e==='c'){ rit+=s.rit; per+=s.per; rc+=s.rc; } }
-  $('kRit').textContent = fmt(rit);
-  $('kRitD').textContent = rit ? Math.round(rc*100/rit)+'% Codelco · '+(100-Math.round(rc*100/rit))+'% empresas colaboradoras' : 'sin registros en el período';
-  $('kPer').textContent = fmt(per);
-  $('kPerD').textContent = 'asistentes registrados';
-  $('kProm').textContent = rit ? (per/rit).toLocaleString('es-CL',{maximumFractionDigits:1}) : '—';
-  $('kDiv').innerHTML = con.length+'<small> de '+DATA.divs.length+'</small>';
-  const pend = DATA.divs.filter(d => d.e!=='c').map(d=>d.c);
-  $('kDivD').textContent = pend.length ? 'Pendientes: '+pend.join(', ') : 'todas conectadas';
+/* ---------- agregados ---------- */
+function filas(a, b, idx){
+  const oa = entre(DATA.ini,a), ob = entre(DATA.ini,b);
+  return DATA.r.filter(r => r[0]>=oa && r[0]<=ob && (idx==null || r[1]===idx));
+}
+function total(rs){
+  const t = {rit:0, per:0, rc:0, pc:0};
+  for (const r of rs){ t.rit+=r[6]; t.per+=r[7]; if (!r[2]){ t.rc+=r[6]; t.pc+=r[7]; } }
+  return t;
+}
+function porDia(rs){
+  const m = new Map();
+  for (const r of rs){ const v = m.get(r[0]) || [0,0,0]; v[r[2]] += r[6]; v[2] += r[7]; m.set(r[0], v); }
+  return m;
+}
+const conectadas = () => DATA.divs.filter(d => d.e==='c');
+const idxDiv = c => DATA.divs.findIndex(d => d.c===c);
 
-  /* tarjetas */
+function variacion(k, p, idx, actual){
+  const q = anterior(k, p);
+  if (!q) return '';
+  const divs = idx==null ? conectadas() : [DATA.divs[idx]];
+  if (divs.some(d => !d.desde || d.desde > q.a)) return '';
+  const prev = total(filas(q.a, q.b, idx));
+  if (!prev.rit) return '';
+  const v = pct(actual - prev.rit, prev.rit);
+  return `${v>0?'+':''}${v}% vs ${rangoTxt(q.a,q.b)} (${fmt(prev.rit)})`;
+}
+
+/* ---------- estado de cada división ---------- */
+function estado(d){
+  if (d.e!=='c') return {txt:'Pendiente', cls:'pend'};
+  const horas = d.leido ? (Date.parse(DATA.act) - Date.parse(d.leido)) / 36e5 : 0;
+  if (d.caida || horas > 6) return {txt:'Fuente sin respuesta', cls:'viejo', caida:true};
+  if (d.ult && d.ult < mas(DATA.hoy,-2)) return {txt:'Sin datos nuevos', cls:'viejo'};
+  return {txt:'Conectada', cls:'ok'};
+}
+
+/* ---------- pintar ---------- */
+function pintar(){
+  const P = periodos(), p = P[periodo];
+  const idx = vista ? idxDiv(vista) : null;
+  const d = vista ? DATA.divs[idx] : null;
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p===periodo));
+  $('fechas').hidden = periodo!=='rango';
+  $('fDesde').value = rango.a; $('fHasta').value = rango.b;
+  $('rango').textContent = p.t+' · '+rangoTxt(p.a,p.b);
+
+  $('nav').hidden = $('heroe').hidden = !vista;
+  $('cab').hidden = !!vista;
+  $('vGeneral').hidden = !!vista; $('vDivision').hidden = !vista;
+  $('pTabla').hidden = !!vista; $('pCalidad').hidden = !vista;
+
+  const rs = filas(p.a, p.b, idx), t = total(rs);
+  kpis(p, idx, d, t, rs);
+  if (vista){ cabDivision(d, p); detalleDivision(rs); calidad(d, p, rs); }
+  else { comparativo(p); tarjetas(p); tabla(P); }
+  grafico(p, idx);
+}
+
+function kpis(p, idx, d, t, rs){
+  const varRit = variacion(periodo, p, idx, t.rit);
+  const mix = t.rit ? `${pct(t.rc,t.rit)}% Codelco · ${100-pct(t.rc,t.rit)}% empresas colaboradoras` : 'sin registros en el período';
+  const k = [
+    `<div class="kpi principal"><div class="k">RIT realizados</div><div class="v">${fmt(t.rit)}</div><div class="d">${mix}</div>${varRit?`<div class="dl">${varRit}</div>`:''}</div>`,
+    `<div class="kpi"><div class="k">Personas en RIT</div><div class="v">${fmt(t.per)}</div><div class="d">asistentes registrados en las reuniones</div></div>`,
+    `<div class="kpi"><div class="k">Personas por RIT</div><div class="v">${t.rit?dec(t.per/t.rit):'—'}</div><div class="d">asistentes promedio por reunión</div></div>`,
+  ];
+  if (d){
+    const desde = d.desde && d.desde > p.a ? d.desde : p.a;
+    const total_dias = desde <= p.b ? entre(desde,p.b)+1 : 0;
+    const con = new Set(rs.map(r => r[0])).size;
+    k.push(`<div class="kpi"><div class="k">Días con RIT</div><div class="v">${con}<small> de ${total_dias}</small></div><div class="d">${con?'promedio '+fmt(t.rit/con)+' RIT por día con registros':'sin registros en el período'}</div></div>`);
+  } else {
+    const pend = DATA.divs.filter(x => x.e!=='c').map(x => x.c);
+    k.push(`<div class="kpi"><div class="k">Divisiones conectadas</div><div class="v">${conectadas().length}<small> de ${DATA.divs.length}</small></div><div class="d">${pend.length?'Pendientes: '+pend.join(', '):'todas conectadas'}</div></div>`);
+  }
+  $('kpis').innerHTML = k.join('');
+}
+
+function comparativo(p){
+  const filasDiv = DATA.divs.map((d,i) => ({d, t: d.e==='c' ? total(filas(p.a,p.b,i)) : null}));
+  const max = Math.max(1, ...filasDiv.filter(x => x.t).map(x => x.t.rit));
+  filasDiv.sort((x,y) => (y.t?y.t.rit:-1) - (x.t?x.t.rit:-1));
+  $('comparativo').innerHTML = filasDiv.map(({d,t}) => !t
+    ? `<div class="hb pend"><div class="hl">${d.c}<small>${esc(d.n)}</small></div><div class="ht"></div><div class="hv">pendiente</div></div>`
+    : `<button class="hb" type="button" data-d="${d.c}" title="Ver ${esc(d.n)}"><div class="hl">${d.c}<small>${esc(d.n)}</small></div><div class="ht"><b class="c" style="width:${t.rc*100/max}%"></b><b class="e" style="width:${(t.rit-t.rc)*100/max}%"></b></div><div class="hv">${fmt(t.rit)}<small>${fmt(t.per)} pers. · ${t.rit?dec(t.per/t.rit):'—'} por RIT</small></div></button>`).join('');
+}
+
+function tarjetas(p){
   const cont = $('divs'); cont.innerHTML = '';
-  const dias14 = [...Array(14)].map((_,i) => mas(DATA.hoy, i-13));
-  for (const d of DATA.divs){
-    const s = porDiv[d.c];
+  const dias14 = [...Array(14)].map((_,i) => mas(p.b, i-13));
+  const orden = [...DATA.divs].sort((a,b) => (a.e==='c'?0:1) - (b.e==='c'?0:1));
+  for (const d of orden){
+    const est = estado(d);
     if (d.e!=='c'){
       const el = document.createElement('div');
       el.className = 'div pendiente';
-      el.innerHTML = `<div class="foto" style="background-image:url(img/${d.c}.jpg)"></div><div class="top"><span class="cod">${d.c}</span><span class="nom">${d.n}</span><span class="pill pend">Pendiente</span></div><div class="vacio">Pendiente de conexión</div>`;
+      el.innerHTML = `<div class="foto" style="background-image:url(img/${d.c}.jpg)"></div><div class="top"><span class="cod">${d.c}</span><span class="nom">${esc(d.n)}</span><span class="pill pend">Pendiente</span></div><div class="vacio">Pendiente de conexión</div>`;
       cont.append(el); continue;
     }
-    const horas = d.leido ? (Date.parse(DATA.act) - Date.parse(d.leido)) / 36e5 : 0;
-    const caida = d.caida || horas > 6;
-    const viejo = caida || (d.ult && d.ult < mas(DATA.hoy,-2));
-    const etiqueta = caida ? 'Fuente sin respuesta' : (viejo ? 'Sin datos nuevos' : 'Conectada');
-    const max = Math.max(1, ...dias14.map(x => (d.d[x]||[0,0])[0]+(d.d[x]||[0,0])[1]));
-    const spark = dias14.map(x => { const v=(d.d[x]||[0,0]); const n=v[0]+v[1]; return `<i class="${x===DATA.hoy?'hoy':''}" style="height:${Math.round(n*100/max)}%" title="${ddmm(x)}: ${n} RIT"></i>`; }).join('');
-    const pc = s.rit ? Math.round(s.rc*100/s.rit) : 0;
+    const i = idxDiv(d.c), t = total(filas(p.a,p.b,i));
+    const m = porDia(filas(dias14[0], dias14[13], i)), o = entre(DATA.ini, dias14[0]);
+    const serie = dias14.map((x,j) => { const v = m.get(o+j); return v ? v[0]+v[1] : 0; });
+    const max = Math.max(1, ...serie);
+    const spark = serie.map((n,j) => `<i class="${dias14[j]>=p.a?'en':''}" style="height:${Math.round(n*100/max)}%" title="${ddmm(dias14[j])}: ${n} RIT"></i>`).join('');
+    const pc = pct(t.rc, t.rit);
     const el = document.createElement('button');
-    el.className = 'div'; el.type='button'; el.setAttribute('aria-pressed', foco===d.c);
-    el.innerHTML = `<div class="foto" style="background-image:url(img/${d.c}.jpg)"></div><div class="top"><span class="cod">${d.c}</span><span class="nom">${d.n}</span><span class="pill ${viejo?'viejo':'ok'}">${etiqueta}</span></div>
-      <div class="cifras"><div><div class="v">${fmt(s.rit)}</div><div class="l">RIT</div></div><div class="p"><div class="v">${fmt(s.per)}</div><div class="l">personas</div></div><div class="spark" aria-hidden="true">${spark}</div></div>
+    el.className = 'div'; el.type = 'button'; el.dataset.d = d.c;
+    el.innerHTML = `<div class="foto" style="background-image:url(img/${d.c}.jpg)"></div><div class="top"><span class="cod">${d.c}</span><span class="nom">${esc(d.n)}</span><span class="pill ${est.cls}">${est.txt}</span></div>
+      <div class="cifras"><div><div class="v">${fmt(t.rit)}</div><div class="l">RIT</div></div><div class="p"><div class="v">${fmt(t.per)}</div><div class="l">personas</div></div><div class="spark" aria-hidden="true">${spark}</div></div>
       <div class="mix" title="Codelco ${pc}% · Empresas colaboradoras ${100-pc}%"><b style="width:${pc}%"></b></div>
-      <div class="pie"><span>Codelco ${s.rit?pc+'%':'—'} · EECC ${s.rit?(100-pc)+'%':'—'}</span><span>${caida && d.leido ? 'Lectura del '+ddmm(d.leido.slice(0,10))+' '+d.leido.slice(11,16) : (d.ult?'Último dato '+ddmm(d.ult):'Sin datos')}</span></div>`;
-    el.onclick = () => { foco = foco===d.c ? null : d.c; pintar(); };
+      <div class="pie"><span>Codelco ${t.rit?pc+'%':'—'} · EECC ${t.rit?(100-pc)+'%':'—'}</span><span>${est.caida && d.leido ? 'Lectura del '+ddmm(d.leido)+' '+d.leido.slice(11,16) : (d.ult?'Último dato '+ddmm(d.ult):'Sin datos')}</span></div>
+      <div class="ver">Ver detalle →</div>`;
     cont.append(el);
   }
+}
 
-  /* gráfico diario */
-  const dias30 = [...Array(30)].map((_,i) => mas(DATA.hoy, i-29));
-  const fuente = foco ? DATA.divs.filter(d => d.c===foco) : con;
-  const serie = dias30.map(x => { let c=0,e=0; for (const d of fuente){ const v=d.d[x]; if (v){ c+=v[0]; e+=v[1]; } } return {x,c,e}; });
-  const tope = Math.max(1, ...serie.map(s => s.c+s.e));
-  $('gTit').textContent = 'RIT por día · últimos 30 días · '+(foco ? foco+' '+DATA.divs.find(d=>d.c===foco).n : 'divisiones conectadas');
-  $('graf').innerHTML = serie.map(s => `<div class="col" data-x="${s.x}" data-c="${s.c}" data-e="${s.e}"><b class="c" style="height:${s.c*100/tope}%"></b><b class="e" style="height:${s.e*100/tope}%"></b></div>`).join('');
-  $('eje').innerHTML = dias30.map((x,i) => { const dw = aF(x).getUTCDay(); return `<span>${(i%3===2 || x===DATA.hoy) ? ddmm(x) : ''}</span>`; }).join('');
-
-  /* tabla */
+function tabla(P){
   const cols = ['finde','semana','mes','anio'];
   let h = '<thead><tr><th>División</th>'+cols.map(k => `<th>${P[k].t}<br><span style="font-weight:400">${rangoTxt(P[k].a,P[k].b)}</span></th>`).join('')+'<th>Datos desde</th><th>Último dato</th></tr></thead><tbody>';
-  const tot = cols.map(()=>({rit:0,per:0}));
-  for (const d of DATA.divs){
-    if (d.e!=='c'){ h += `<tr><td class="t">${d.c} <span class="gris">${d.n}</span></td>${cols.map(()=>'<td class="gris">—</td>').join('')}<td class="gris" colspan="2" style="text-align:right">Pendiente de conexión</td></tr>`; continue; }
-    h += `<tr><td class="t">${d.c} <span class="gris">${d.n}</span></td>`+cols.map((k,i) => { const s = suma(d,P[k].a,P[k].b); tot[i].rit+=s.rit; tot[i].per+=s.per; return `<td>${fmt(s.rit)}<span class="s">${fmt(s.per)} pers.</span></td>`; }).join('')+`<td>${d.desde?ddmm(d.desde)+'-'+d.desde.slice(2,4):'—'}</td><td>${d.ult?ddmm(d.ult):'—'}</td></tr>`;
-  }
+  const tot = cols.map(() => ({rit:0, per:0}));
+  DATA.divs.forEach((d,i) => {
+    if (d.e!=='c'){ h += `<tr><td class="t">${d.c} <span class="gris">${esc(d.n)}</span></td>${cols.map(() => '<td class="gris">—</td>').join('')}<td class="gris" colspan="2" style="text-align:right">Pendiente de conexión</td></tr>`; return; }
+    h += `<tr data-d="${d.c}"><td class="t">${d.c} <span class="gris">${esc(d.n)}</span></td>`+cols.map((k,j) => { const s = total(filas(P[k].a,P[k].b,i)); tot[j].rit+=s.rit; tot[j].per+=s.per; return `<td>${fmt(s.rit)}<span class="s">${fmt(s.per)} pers.</span></td>`; }).join('')+`<td>${d.desde?ddmmaa(d.desde):'—'}</td><td>${d.ult?ddmm(d.ult):'—'}</td></tr>`;
+  });
   h += '<tr class="total"><td class="t">Total conectadas</td>'+tot.map(t => `<td>${fmt(t.rit)}<span class="s">${fmt(t.per)} pers.</span></td>`).join('')+'<td></td><td></td></tr></tbody>';
   $('tabla').innerHTML = h;
 }
 
-/* tooltip del gráfico */
+/* ---------- vista de una división ---------- */
+function cabDivision(d, p){
+  $('chips').innerHTML = DATA.divs.map(x => `<button type="button" data-d="${x.c}" ${x.e!=='c'?'disabled title="Pendiente de conexión"':''} aria-current="${x.c===d.c}">${x.c}</button>`).join('');
+  const est = estado(d);
+  $('heroe').style.backgroundImage = `url(img/${d.c}.jpg)`;
+  $('heroe').innerHTML = `<div class="tx"><div><div class="cod">${d.c} · ${p.t.toUpperCase()} · ${rangoTxt(p.a,p.b).toUpperCase()}</div><h2>${esc(d.n)}</h2></div><span class="pill ${est.cls}">${est.txt}</span>
+    <div class="meta">${d.desde?'Datos desde '+ddmmaa(d.desde):''}${d.ult?' · Último dato '+ddmm(d.ult):''}${d.leido?'<br>Fuente leída el '+ddmm(d.leido)+' a las '+d.leido.slice(11,16):''}</div></div>`;
+}
+
+function barras(el, grupos, max, n, unico){
+  const top = grupos.slice(0, n);
+  el.innerHTML = top.map(g => `<div class="hb"><div class="hl" title="${esc(g.nom)}">${esc(g.nom)}${g.sub?`<small>${g.sub}</small>`:''}</div><div class="ht">${unico?`<b class="u" style="width:${g.rit*100/max}%"></b>`:`<b class="c" style="width:${g.rc*100/max}%"></b><b class="e" style="width:${(g.rit-g.rc)*100/max}%"></b>`}</div><div class="hv">${fmt(g.rit)}<small>${fmt(g.per)} pers.</small></div></div>`).join('')
+    + (grupos.length>n ? `<div class="mas">y ${grupos.length-n} más · ${fmt(grupos.slice(n).reduce((a,g)=>a+g.rit,0))} RIT en total</div>` : '')
+    + (grupos.length ? '' : '<div class="mas">Sin registros en el período.</div>');
+}
+
+function detalleDivision(rs){
+  const ger = new Map(), emp = new Map();
+  for (const r of rs){
+    const g = ger.get(r[3]) || {nom:DATA.g[r[3]], rit:0, rc:0, per:0}; g.rit+=r[6]; g.per+=r[7]; if (!r[2]) g.rc+=r[6]; ger.set(r[3], g);
+    if (r[2]){ const e = emp.get(r[4]) || {nom:DATA.em[r[4]] || 'Sin nombre', rit:0, rc:0, per:0, con:new Set()}; e.rit+=r[6]; e.per+=r[7]; if (DATA.co[r[5]]) e.con.add(r[5]); emp.set(r[4], e); }
+  }
+  const G = [...ger.values()].sort((a,b) => b.rit-a.rit);
+  const E = [...emp.values()].sort((a,b) => b.rit-a.rit).map(e => ({...e, sub: e.con.size>1 ? e.con.size+' contratos' : ''}));
+  $('gerSub').textContent = G.length ? G.length+(G.length===1?' gerencia':' gerencias') : '';
+  $('empSub').textContent = E.length ? E.length+(E.length===1?' empresa':' empresas') : '';
+  barras($('gerencias'), G, Math.max(1, ...G.map(g => g.rit)), 10, false);
+  barras($('empresas'), E, Math.max(1, ...E.map(g => g.rit)), 10, true);
+}
+
+function calidad(d, p, rs){
+  const li = [];
+  const desde = d.desde && d.desde > p.a ? d.desde : p.a;
+  const con = new Set(rs.map(r => r[0]));
+  const vacios = [];
+  for (let x = desde; x <= p.b; x = mas(x,1)) if (!con.has(entre(DATA.ini,x))) vacios.push(x);
+  if (vacios.length) li.push(['aviso', `${vacios.length===1?'Un día':vacios.length+' días'} sin RIT registradas en la fuente: ${vacios.length>12 ? listaY(vacios.slice(0,12).map(corto))+'…' : listaY(vacios.map(corto))}. Puede ser carga pendiente de la división.`]);
+  if (d.fut) li.push(['aviso', `${fmt(d.fut)} RIT con fecha posterior a hoy en la fuente (probable error de digitación); no se cuentan.`]);
+  if (d.desde && d.desde > p.a) li.push(['', `La fuente de ${esc(d.n)} tiene registros desde el ${corto(d.desde)}; el período se cuenta desde esa fecha.`]);
+  li.push(['', 'Codelco y empresas colaboradoras se separan según lo que registra cada RIT en la fuente de la división.']);
+  $('calidad').innerHTML = li.map(([c,t]) => `<li class="${c}">${t}</li>`).join('');
+}
+
+/* ---------- gráfico ---------- */
+function grafico(p, idx){
+  const largo = entre(p.a,p.b)+1;
+  let a = p.a, b = p.b, semanal = false;
+  if (largo < 14){ a = mas(b,-29); } else if (largo > 62) semanal = true;
+  if (a < DATA.ini) a = DATA.ini;
+  const primeros = (idx==null ? conectadas() : [DATA.divs[idx]]).map(d => d.desde).filter(Boolean).sort();
+  if (semanal && primeros.length && primeros[0] > a){ a = primeros[0]; if (entre(a,b)+1 <= 62) semanal = false; }
+  const m = porDia(filas(a, b, idx));
+  let cols = [];
+  if (!semanal){
+    for (let x = a; x <= b; x = mas(x,1)){ const v = m.get(entre(DATA.ini,x)) || [0,0,0]; cols.push({x, c:v[0], e:v[1], fuera: x<p.a}); }
+  } else {
+    const sem = new Map();
+    for (let x = a; x <= b; x = mas(x,1)){
+      const lun = mas(x, -((aF(x).getUTCDay()+6)%7)); const v = m.get(entre(DATA.ini,x)) || [0,0,0];
+      const s = sem.get(lun) || {x:lun, c:0, e:0, sem:true}; s.c+=v[0]; s.e+=v[1]; sem.set(lun, s);
+    }
+    cols = [...sem.values()];
+  }
+  const n = cols.length, tope = Math.max(1, ...cols.map(c => c.c+c.e));
+  const quien = idx==null ? 'divisiones conectadas' : DATA.divs[idx].c;
+  $('gTit').textContent = (semanal ? 'RIT por semana' : 'RIT por día')+' · '+quien;
+  $('gNota').textContent = largo < 14 ? `Se muestran los 30 días hasta el ${corto(b)} para dar contexto; el período elegido va resaltado.` : (semanal ? 'Cada barra es una semana de lunes a domingo (la primera y la última pueden estar incompletas).' : '') + (a > p.a && largo >= 14 ? ` El gráfico parte el ${corto(a)}, primer día con registros.` : '');
+  const g = $('graf'), eje = $('eje');
+  g.className = 'graf'+(n>40?' denso':''); g.style.gridTemplateColumns = eje.style.gridTemplateColumns = `repeat(${n},1fr)`;
+  g.innerHTML = cols.map(c => `<div class="col${c.fuera?' fuera':''}" data-x="${c.x}" data-c="${c.c}" data-e="${c.e}" data-s="${c.sem?1:''}"><b class="c" style="height:${c.c*100/tope}%"></b><b class="e" style="height:${c.e*100/tope}%"></b></div>`).join('');
+  const paso = Math.max(1, Math.ceil(n/(innerWidth<640?5:10)));
+  eje.innerHTML = cols.map((c,i) => `<span>${(i%paso===0 || i===n-1) && (i===n-1 || n-1-i>=paso/2) ? ddmm(c.x) : ''}</span>`).join('');
+}
+
 $('graf').addEventListener('mousemove', ev => {
-  const col = ev.target.closest('.col'); const tip = $('tip');
+  const col = ev.target.closest('.col'), tip = $('tip');
   if (!col){ tip.hidden = true; return; }
   const x = col.dataset.x, c = +col.dataset.c, e = +col.dataset.e;
-  tip.innerHTML = `${DIAS[aF(x).getUTCDay()]} ${ddmm(x)}<br>${fmt(c+e)} RIT · Codelco ${fmt(c)} · EECC ${fmt(e)}`;
-  tip.hidden = false; tip.style.left = Math.min(ev.clientX+12, innerWidth-220)+'px'; tip.style.top = (ev.clientY-56)+'px';
+  const cuando = col.dataset.s ? 'Semana del '+ddmm(x) : DIAS[aF(x).getUTCDay()]+' '+ddmm(x);
+  tip.innerHTML = `${cuando}<br>${fmt(c+e)} RIT · Codelco ${fmt(c)} · EECC ${fmt(e)}`;
+  tip.hidden = false; tip.style.left = Math.min(ev.clientX+12, innerWidth-240)+'px'; tip.style.top = (ev.clientY-56)+'px';
 });
 $('graf').addEventListener('mouseleave', () => $('tip').hidden = true);
 
+/* ---------- descarga ---------- */
+$('bajar').onclick = () => {
+  const p = periodos()[periodo], idx = vista ? idxDiv(vista) : null;
+  const rs = filas(p.a, p.b, idx).slice().sort((x,y) => x[0]-y[0] || x[1]-y[1] || x[2]-y[2]);
+  const campo = v => /[;"\n]/.test(v) ? '"'+String(v).replace(/"/g,'""')+'"' : v;
+  const lineas = ['Fecha;División;Codelco / EECC;Gerencia;Empresa;N° contrato;N° RIT;Personas'];
+  for (const r of rs) lineas.push([ddmm(DS[r[0]])+'-'+DS[r[0]].slice(0,4), DATA.divs[r[1]].c, r[2]?'EECC':'Codelco', DATA.g[r[3]], r[2]?DATA.em[r[4]]:'NA', r[2]?DATA.co[r[5]]:'NA', r[6], r[7]].map(campo).join(';'));
+  const blob = new Blob(['﻿'+lineas.join('\r\n')], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `RIT ${vista||'corporativo'} ${ddmm(p.a)} al ${ddmm(p.b)}-${p.b.slice(0,4)}.csv`;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+
+/* ---------- navegación ---------- */
+function irA(c){ location.hash = c ? c : ''; }
+function leerHash(){
+  const c = decodeURIComponent(location.hash.slice(1));
+  const d = DATA && DATA.divs.find(x => x.c===c && x.e==='c');
+  const antes = vista; vista = d ? d.c : null;
+  if (DATA){ pintar(); if (antes!==vista) scrollTo({top:0}); }
+}
+addEventListener('hashchange', leerHash);
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-d]');
+  if (b && !b.disabled) irA(b.dataset.d);
+});
+$('volver').onclick = () => irA(null);
 document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { periodo = b.dataset.p; pintar(); });
+const cambiaFechas = () => {
+  let a = $('fDesde').value || rango.a, b = $('fHasta').value || rango.b;
+  if (a < DATA.ini) a = DATA.ini; if (b > DATA.hoy) b = DATA.hoy; if (a > b) [a,b] = [b,a];
+  rango = {a,b}; pintar();
+};
+$('fDesde').onchange = $('fHasta').onchange = cambiaFechas;
+let redim; addEventListener('resize', () => { clearTimeout(redim); redim = setTimeout(() => DATA && pintar(), 150); });
 
 async function entrar(clave, guardar){
   const bt = $('bEntrar'); bt.disabled = true; bt.textContent = 'Abriendo…'; $('error').textContent = '';
   try {
     DATA = await abrir(clave);
     if (guardar) localStorage.setItem('rit_clave', clave);
+    DS = [...Array(entre(DATA.ini, DATA.hoy)+1)].map((_,i) => mas(DATA.ini, i));
+    rango = {a: mas(DATA.hoy,-29) < DATA.ini ? DATA.ini : mas(DATA.hoy,-29), b: DATA.hoy};
+    for (const id of ['fDesde','fHasta']){ $(id).min = DATA.ini; $(id).max = DATA.hoy; }
     const f = DATA.act; $('actualizado').textContent = f.slice(8,10)+'-'+f.slice(5,7)+' · '+f.slice(11,16);
-    $('acceso').hidden = true; $('app').hidden = false; pintar();
+    $('acceso').hidden = true; $('app').hidden = false; leerHash();
   } catch (e) {
     localStorage.removeItem('rit_clave');
     $('error').textContent = e.message==='red' ? 'No se pudieron cargar los datos. Revisa la conexión.' : 'La clave no coincide.';
   } finally { bt.disabled = false; bt.textContent = 'Entrar'; }
 }
 $('fAcceso').addEventListener('submit', ev => { ev.preventDefault(); entrar($('clave').value, true); });
-$('salir').onclick = () => { localStorage.removeItem('rit_clave'); location.reload(); };
+$('salir').onclick = () => { localStorage.removeItem('rit_clave'); location.hash = ''; location.reload(); };
 const guardada = localStorage.getItem('rit_clave');
 if (guardada) entrar(guardada, false);
 </script>
