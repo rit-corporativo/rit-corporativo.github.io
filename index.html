@@ -254,6 +254,56 @@ button.div:hover{border-color:var(--borde2);box-shadow:0 4px 18px rgba(0,0,0,.06
 footer{max-width:1180px;margin:0 auto;padding:0 24px 40px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer button{border:0;background:none;color:var(--muted);text-decoration:underline;font-size:12px;padding:0}
 
+/* ---------- secciones del portal: RIT y Eventos ---------- */
+.prod{margin-left:10px}
+.prod button{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px}
+.obra{font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--warn);background:var(--warn-suave);border-radius:99px;padding:2px 8px;white-space:nowrap}
+#vEventos>*{min-width:0}
+.cab .linea{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.busca{height:36px;border:1px solid var(--borde2);border-radius:10px;padding:0 12px;font:inherit;font-size:13px;background:var(--bg);color:var(--ink);width:min(280px,100%)}
+.busca:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-suave)}
+.filtros{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.filtros .cuenta{margin-left:auto;font-size:12px;color:var(--muted);font-family:var(--dato)}
+.evs{display:grid;margin-top:12px}
+.ev{border:0;border-top:1px solid var(--borde);background:none;display:grid;grid-template-columns:96px 92px minmax(0,1fr) auto;gap:16px;align-items:start;padding:14px 8px;text-align:left;width:100%}
+.ev:hover,.ev[aria-expanded=true]{background:var(--bg2)}
+.ev span{display:block;min-width:0}
+.ev .cu{font-family:var(--dato);font-variant-numeric:tabular-nums;font-size:13px;font-weight:600}
+.ev .cu small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
+.ev .amb{justify-self:start}
+.amb{font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.amb.P{background:var(--naranja-suave);color:var(--naranja-tx)}
+.amb.R{background:var(--teal-suave);color:var(--teal-2)}
+.amb.A,.amb.N{background:var(--bg2);color:var(--ink2)}
+.ev[aria-expanded=true] .amb.A,.ev:hover .amb.A{background:var(--borde)}
+.ev .ti{font-size:14px;font-weight:500;line-height:1.35}
+.ev .me{font-size:12px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev .nu{font-family:var(--dato);font-size:12px;color:var(--muted);white-space:nowrap;padding-top:2px}
+.evd{background:var(--bg2);padding:4px 8px 20px 228px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;font-size:13px;color:var(--ink2)}
+.evd h4{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+.evd p{white-space:pre-line;overflow-wrap:anywhere}
+.evd .pieev{grid-column:1/-1;font-size:12px;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap;border-top:1px solid var(--borde);padding-top:12px}
+.evd a{color:var(--teal-2);font-weight:500;text-decoration:none}
+.evd a:hover{text-decoration:underline}
+.graf .col .p{background:var(--naranja)}
+.graf .col .r{background:var(--teal)}
+.graf .col .a{background:var(--borde2)}
+.vacioev{padding:30px 8px;color:var(--muted);font-size:13px;text-align:center;border-top:1px solid var(--borde)}
+.masbtn{margin:16px auto 0;display:flex}
+.fuentes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fte{background:var(--bg);border:1px solid var(--borde);border-radius:var(--r2);padding:12px 14px;display:flex;align-items:center;gap:10px;min-width:0}
+.fte.pend{border-style:dashed;border-color:var(--borde2);background:none}
+.fte b{font-family:var(--dato);font-weight:600;font-size:14px}
+.fte span{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fte .pill{margin-left:auto;color:inherit}
+.fte .pill.ok{color:var(--teal-2)}.fte .pill.viejo{color:var(--warn)}.fte .pill.pend{color:var(--muted)}
+@media (max-width:980px){.fuentes{grid-template-columns:repeat(2,1fr)}.evd{padding-left:8px}}
+@media (max-width:640px){
+  .barra{flex-wrap:wrap}.prod{margin-left:0;order:3;width:100%}.prod button{flex:1;justify-content:center}
+  .ev{grid-template-columns:70px minmax(0,1fr);gap:6px 10px}.ev .amb{grid-column:2;grid-row:1}.ev .cu{grid-row:1/3}.ev .nu{display:none}.ev .me{white-space:normal}
+  .evd{grid-template-columns:1fr;gap:14px}.fuentes{grid-template-columns:1fr}.busca{width:100%}.filtros .cuenta{margin-left:0}
+}
+
 @media (max-width:980px){.divs{grid-template-columns:repeat(2,1fr)}.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){
   .ccab h2{font-size:24px}.cols{gap:4px}.cc .ba{height:170px}.cc .lab small,.cc .n{display:none}.cc .x{font-size:9px}
@@ -314,7 +364,11 @@ footer button{border:0;background:none;color:var(--muted);text-decoration:underl
 <path d="M209.68 22.5662C209.68 25.4401 208.656 27.9323 206.608 30.0402C204.383 32.2924 201.529 33.4213 198.052 33.4213C194.513 33.4213 191.638 32.2838 189.432 30.0102C187.406 27.9423 186.39 25.4615 186.39 22.5662C186.39 19.7553 187.374 17.3059 189.342 15.2181C191.552 12.8801 194.454 11.7126 198.052 11.7126C201.649 11.7126 204.541 12.8801 206.729 15.2181C208.696 17.3274 209.68 19.7767 209.68 22.5662ZM204.46 22.5662C204.46 20.6242 203.876 19.0622 202.7 17.8833C201.529 16.7057 199.978 16.1184 198.052 16.1184C196.123 16.1184 194.566 16.7057 193.383 17.8833C192.202 19.0622 191.609 20.6242 191.609 22.5662C191.609 24.5112 192.202 26.0717 193.383 27.2507C194.566 28.4296 196.123 29.0184 198.052 29.0184C199.978 29.0184 201.529 28.4296 202.7 27.2507C203.876 26.0717 204.46 24.5112 204.46 22.5662Z" fill="#E55302"/>
 </svg></span>
       <span class="sep"></span>
-      <div><div class="tit">RIT corporativo</div><div class="sub">Reunión de Inicio de Turno · Dirección Corporativa de Seguridad</div></div>
+      <div><div class="tit">RIT corporativo</div><div class="sub">Dirección Corporativa de Seguridad</div></div>
+      <div class="seg prod" id="prod" role="group" aria-label="Sección del portal" hidden>
+        <button type="button" data-prod="rit" aria-pressed="true">RIT</button>
+        <button type="button" data-prod="eventos" aria-pressed="false">Eventos<span class="obra">En construcción</span></button>
+      </div>
       <div class="act">Actualizado<b id="actualizado" class="num"></b></div>
     </div>
   </header>
@@ -436,6 +490,63 @@ footer button{border:0;background:none;color:var(--muted);text-decoration:underl
         <div class="scroll"><table class="tabla cierre" id="cTabla"></table></div>
       </div>
       <p class="nota">Codelco y EECC: personas según la empresa que registra cada RIT en el sistema de la división. La variación por división se muestra solo si la división tenía datos todo el fin de semana anterior y al menos 10 RIT.</p>
+    </section>
+    <!-- eventos reportados por las divisiones -->
+    <section id="vEventos" style="display:grid;gap:22px" hidden>
+      <div class="cab">
+        <div class="linea"><div class="eyebrow" id="eRango"></div><span class="obra">En construcción</span></div>
+        <h2>Eventos reportados</h2>
+        <p class="intro" id="eIntro"></p>
+      </div>
+      <div class="periodo">
+        <div class="seg" id="ePer" role="group" aria-label="Período">
+          <button type="button" data-e="hoy" aria-pressed="false">Hoy</button>
+          <button type="button" data-e="ayer" aria-pressed="false">Ayer</button>
+          <button type="button" data-e="7d" aria-pressed="true">7 días</button>
+          <button type="button" data-e="mes" aria-pressed="false">Mes</button>
+          <button type="button" data-e="rango" aria-pressed="false">Rango</button>
+        </div>
+        <div class="fechas" id="eFechas" hidden>
+          <label for="eDesde">Desde</label><input type="date" id="eDesde">
+          <label for="eHasta">hasta</label><input type="date" id="eHasta">
+        </div>
+        <button class="btn" id="eBajar" type="button" title="Descarga los eventos del período en un archivo que abre Excel">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v8m0 0 3-3m-3 3L5 7M3 12.5h10"/></svg>
+          <span>Descargar Excel</span>
+        </button>
+      </div>
+      <div class="kpis" id="eKpis"></div>
+      <div class="panel">
+        <div class="secc">
+          <h3 id="eGTit">Eventos por día</h3>
+          <div class="leyenda"><span><i style="background:var(--naranja)"></i>Personas</span><span><i style="background:var(--teal)"></i>Procesos</span><span><i style="background:var(--borde2)"></i>Activos</span></div>
+        </div>
+        <div class="graf" id="eGraf"></div>
+        <div class="eje" id="eEje"></div>
+        <p class="nota" id="eGNota" style="margin-top:10px"></p>
+      </div>
+      <div class="grid2">
+        <div class="panel"><div class="secc"><h3>Por gerencia</h3><span id="eGerSub"></span></div><div class="hbars" id="eGer"></div></div>
+        <div class="panel"><div class="secc"><h3>Por empresa</h3><span id="eEmpSub"></span></div><div class="hbars" id="eEmp"></div></div>
+      </div>
+      <div class="panel">
+        <div class="secc"><h3>Detalle de eventos</h3><span>Toca un evento para leer el reporte</span></div>
+        <div class="filtros">
+          <div class="seg" id="eAmb" role="group" aria-label="Ámbito">
+            <button type="button" data-a="T" aria-pressed="true">Todos</button>
+            <button type="button" data-a="P" aria-pressed="false">Personas</button>
+            <button type="button" data-a="R" aria-pressed="false">Procesos</button>
+            <button type="button" data-a="A" aria-pressed="false">Activos</button>
+          </div>
+          <input class="busca" id="eBusca" type="search" placeholder="Buscar en título, gerencia, empresa o lugar" aria-label="Buscar eventos">
+          <span class="cuenta" id="eCuenta"></span>
+        </div>
+        <div class="evs" id="eLista"></div>
+        <button class="btn masbtn" id="eMas" type="button" hidden>Ver más</button>
+      </div>
+      <div class="secc"><h3>Divisiones</h3><span>Fuente de eventos de cada división</span></div>
+      <div class="fuentes" id="eFuentes"></div>
+      <p class="nota" id="eNota"></p>
     </section>
     <p class="nota" id="notaG">Las cifras dependen de cuándo cada división carga su sistema: un día que aún no se carga aparece vacío y se completa en las actualizaciones siguientes. Si una fuente tiene datos desde después del 1 de enero, el total del año cubre solo desde esa fecha.</p>
   </main>
@@ -560,6 +671,13 @@ function pintar(){
   const P = periodos(), p = P[periodo];
   const idx = vista ? idxDiv(vista) : null;
   const d = vista ? DATA.divs[idx] : null;
+  const enEv = producto==='eventos' && !!EV;
+  $('vEventos').hidden = !enEv;
+  document.querySelectorAll('#prod button').forEach(b => b.setAttribute('aria-pressed', b.dataset.prod===(enEv?'eventos':'rit')));
+  if (enEv){
+    for (const id of ['tabs','nav','heroe','cab','periodo','kpis','vGeneral','vDivision','pGraf','pCalidad','pTabla','vCierre','notaG']) $(id).hidden = true;
+    eventos(); return;
+  }
   const enCierre = seccion==='cierre' && !vista;
   $('tabs').hidden = !!vista;
   document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.s===(enCierre?'cierre':'panorama')));
@@ -920,20 +1038,138 @@ $('bajar').onclick = () => {
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 };
 
+/* ---------- eventos ---------- */
+let EV = null, producto = 'rit', ePer = '7d', eRango = null, eAmb = 'T', eTxt = '', eVer = 40;
+const eAb = new Set();
+const AMB = {P:'Personas', R:'Procesos', A:'Activos', N:'Sin ámbito'};
+const amb1 = e => e.amb.includes('P') ? 'P' : e.amb.includes('R') ? 'R' : e.amb.includes('A') ? 'A' : 'N';
+const sinTilde = s => (s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+function ePeriodos(){
+  const hoy = DATA.hoy, lim = x => x < EV.ini ? EV.ini : x;
+  return {
+    hoy:  {t:'Hoy', a:hoy, b:hoy},
+    ayer: {t:'Ayer', a:mas(hoy,-1), b:mas(hoy,-1)},
+    '7d': {t:'Últimos 7 días', a:lim(mas(hoy,-6)), b:hoy},
+    mes:  {t:'Mes', a:lim(hoy.slice(0,8)+'01'), b:hoy},
+    rango:{t:'Rango', a:eRango.a, b:eRango.b},
+  };
+}
+const eBase = p => EV.r.filter(e => e.f>=p.a && e.f<=p.b);
+function eFiltrados(p){
+  const q = sinTilde(eTxt.trim());
+  return eBase(p).filter(e => (eAmb==='T' || amb1(e)===eAmb) && (!q || e._q.includes(q)))
+    .sort((x,y) => y.f.localeCompare(x.f) || y.h.localeCompare(x.h) || (+y.n - +x.n));
+}
+function eBarras(id, pares, total){
+  const max = Math.max(1, ...pares.map(x => x[1]));
+  $(id).innerHTML = pares.length ? pares.map(([k,n]) => `<div class="hb"><div class="hl" title="${esc(k)}">${esc(k)}</div><div class="ht"><b class="u" style="width:${n*100/max}%"></b></div><div class="hv">${fmt(n)}<small>${pct(n,total)}% de ${fmt(total)}</small></div></div>`).join('') : '<div class="mas">Sin eventos en el período</div>';
+}
+function eventos(){
+  const P = ePeriodos(), p = P[ePer];
+  document.querySelectorAll('#ePer button').forEach(b => b.setAttribute('aria-pressed', b.dataset.e===ePer));
+  document.querySelectorAll('#eAmb button').forEach(b => b.setAttribute('aria-pressed', b.dataset.a===eAmb));
+  $('eFechas').hidden = ePer!=='rango';
+  $('eDesde').value = eRango.a; $('eHasta').value = eRango.b;
+  $('eRango').textContent = p.t+' · '+rangoTxt(p.a,p.b);
+  const con = EV.divs.filter(d => d.e==='c');
+  $('eIntro').textContent = `Eventos que cada división registra en su propio sistema de reporte, reunidos aquí cada 2 horas. Hoy ${con.length===1?'está conectada':'están conectadas'} ${listaY(con.map(d => d.n))}; las demás divisiones se suman a medida que se conecta su registro.`;
+  if (!con.length) $('eIntro').textContent = 'La fuente de eventos no respondió en la última actualización. Los eventos vuelven a mostrarse cuando la fuente responda.';
+
+  const base = eBase(p), n = base.length, c = {P:0, R:0, A:0, N:0};
+  for (const e of base) c[amb1(e)]++;
+  const dias = entre(p.a,p.b)+1;
+  const k = (t, v, d) => `<div class="kpi"><div class="k">${t}</div><div class="v">${fmt(v)}</div><div class="d">${d}</div></div>`;
+  const de = v => n ? `${pct(v,n)}% de ${fmt(n)} eventos` : 'sin eventos en el período';
+  $('eKpis').innerHTML = `<div class="kpi principal"><div class="k">Eventos reportados</div><div class="v">${fmt(n)}</div><div class="d">${dias>1 ? 'promedio '+dec(n/dias)+' por día · '+dias+' días' : DIAS[aF(p.a).getUTCDay()]+' '+corto(p.a)}</div><div class="dl">${con.map(d => d.c).join(' · ')}</div></div>`
+    + k('Personas', c.P, de(c.P)) + k('Procesos', c.R, de(c.R)) + k('Activos', c.A, de(c.A));
+
+  /* gráfico diario: con períodos cortos se muestran 14 días para dar contexto */
+  let a = p.a; const b = p.b;
+  if (dias < 14){ a = mas(b,-13); if (a < EV.ini) a = EV.ini; }
+  const cols = []; for (let x = a; x <= b; x = mas(x,1)) cols.push({x, P:0, R:0, A:0, N:0, fuera: x < p.a});
+  const pos = new Map(cols.map((q,i) => [q.x, i]));
+  for (const e of EV.r){ const i = pos.get(e.f); if (i!=null) cols[i][amb1(e)]++; }
+  const tope = Math.max(1, ...cols.map(q => q.P+q.R+q.A+q.N)), m = cols.length;
+  const g = $('eGraf'), eje = $('eEje');
+  g.className = 'graf'+(m>40?' denso':''); g.style.gridTemplateColumns = eje.style.gridTemplateColumns = `repeat(${m},1fr)`;
+  g.innerHTML = cols.map(q => `<div class="col${q.fuera?' fuera':''}" data-x="${q.x}" data-p="${q.P}" data-r="${q.R}" data-a="${q.A+q.N}"><b class="p" style="height:${q.P*100/tope}%"></b><b class="r" style="height:${q.R*100/tope}%"></b><b class="a" style="height:${(q.A+q.N)*100/tope}%"></b></div>`).join('');
+  const paso = Math.max(1, Math.ceil(m/(innerWidth<640?5:10)));
+  eje.innerHTML = cols.map((q,i) => `<span>${(i%paso===0 || i===m-1) && (i===m-1 || m-1-i>=paso/2) ? ddmm(q.x) : ''}</span>`).join('');
+  $('eGNota').textContent = dias < 14 && cols.some(q => q.fuera) ? `Se muestran los días hasta el ${corto(b)} para dar contexto; el período elegido va resaltado.` : '';
+
+  const cuenta = campo => { const mm = new Map(); for (const e of base) mm.set(e[campo]||'Sin dato', (mm.get(e[campo]||'Sin dato')||0)+1); return [...mm].sort((x,y) => y[1]-x[1]); };
+  const G = cuenta('ger'), E = cuenta('emp');
+  eBarras('eGer', G.slice(0,8), n); $('eGerSub').textContent = G.length>8 ? `8 de ${G.length} gerencias` : '';
+  eBarras('eEmp', E.slice(0,8), n); $('eEmpSub').textContent = E.length>8 ? `8 de ${E.length} empresas` : '';
+
+  $('eFuentes').innerHTML = EV.divs.map(d => {
+    if (d.e!=='c') return `<div class="fte pend"><b>${d.c}</b><span>${esc(d.n)}</span><span class="pill pend">Pendiente</span></div>`;
+    const horas = d.leido ? (Date.parse(DATA.act) - Date.parse(d.leido)) / 36e5 : 0, mal = d.caida || horas > 6;
+    return `<div class="fte"><b>${d.c}</b><span title="${esc(d.fu||'')}">${esc(d.fu||d.n)} · lectura ${d.leido?ddmm(d.leido)+' '+d.leido.slice(11,16):'—'}</span><span class="pill ${mal?'viejo':'ok'}">${mal?'Fuente sin respuesta':'Conectada'}</span></div>`;
+  }).join('');
+  $('eNota').textContent = `Se muestran los eventos desde el ${corto(EV.ini)}. El ámbito (personas, procesos o activos) es el que marca quien reporta. La calificación del evento y su condición de significativo no vienen en esta fuente.`;
+  eLista();
+}
+function eLista(){
+  const p = ePeriodos()[ePer], fs = eFiltrados(p), tot = eBase(p).length;
+  $('eCuenta').textContent = fs.length===tot ? `${fmt(tot)} eventos` : `${fmt(fs.length)} de ${fmt(tot)} eventos`;
+  const bloque = (t, v) => `<div><h4>${t}</h4><p>${v ? esc(v) : '—'}</p></div>`;
+  $('eLista').innerHTML = fs.length ? fs.slice(0, eVer).map(e => {
+    const id = e.d+'-'+e.n, ab = eAb.has(id), a = amb1(e);
+    return `<button type="button" class="ev" data-ev="${esc(id)}" aria-expanded="${ab}"><span class="cu">${ddmm(e.f)} · ${e.h||'—'}<small>${e.d}</small></span><span class="amb ${a}">${AMB[a]}</span><span><span class="ti">${esc(e.tit||'Sin título')}</span><span class="me">${esc([e.ger, e.emp, e.lug].filter(Boolean).join(' · '))}</span></span><span class="nu">N° ${esc(e.n)}</span></button>`
+      + (ab ? `<div class="evd">${bloque('Qué ocurrió', e.que)}${bloque('Consecuencias', e.con)}${bloque('Acciones inmediatas', e.acc)}<div class="pieev">${[e.sup, e.proc, e.sap?'Aviso SAP '+e.sap:'', e.reg?'Registrado el '+ddmm(e.reg)+' a las '+e.reg.slice(11,16):''].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}${e.pdf?`<a href="${esc(e.pdf)}" target="_blank" rel="noopener noreferrer">Abrir reporte en SharePoint</a>`:''}</div></div>` : '');
+  }).join('') : '<div class="vacioev">Sin eventos para este período y filtro.</div>';
+  $('eMas').hidden = fs.length <= eVer;
+  $('eMas').textContent = `Ver más (${fmt(Math.min(40, fs.length-eVer))} de ${fmt(fs.length-eVer)} restantes)`;
+}
+document.querySelectorAll('#prod button').forEach(b => b.onclick = () => irA(b.dataset.prod==='eventos' ? 'eventos' : null));
+document.querySelectorAll('#ePer button').forEach(b => b.onclick = () => { ePer = b.dataset.e; eVer = 40; eventos(); });
+document.querySelectorAll('#eAmb button').forEach(b => b.onclick = () => { eAmb = b.dataset.a; eVer = 40; document.querySelectorAll('#eAmb button').forEach(x => x.setAttribute('aria-pressed', x===b)); eLista(); });
+$('eBusca').oninput = ev => { eTxt = ev.target.value; eVer = 40; eLista(); };
+$('eMas').onclick = () => { eVer += 40; eLista(); };
+$('eDesde').onchange = $('eHasta').onchange = () => {
+  let a = $('eDesde').value || eRango.a, b = $('eHasta').value || eRango.b;
+  if (a < EV.ini) a = EV.ini; if (b > DATA.hoy) b = DATA.hoy; if (a > b) [a,b] = [b,a];
+  eRango = {a,b}; eVer = 40; eventos();
+};
+$('eGraf').addEventListener('mousemove', ev => {
+  const col = ev.target.closest('.col'), tip = $('tip');
+  if (!col){ tip.hidden = true; return; }
+  const x = col.dataset.x, pp = +col.dataset.p, rr = +col.dataset.r, aa = +col.dataset.a;
+  tip.innerHTML = `${DIAS[aF(x).getUTCDay()]} ${ddmm(x)}<br>${fmt(pp+rr+aa)} eventos · Personas ${fmt(pp)} · Procesos ${fmt(rr)} · Activos ${fmt(aa)}`;
+  tip.hidden = false; tip.style.left = Math.min(ev.clientX+12, innerWidth-320)+'px'; tip.style.top = (ev.clientY-56)+'px';
+});
+$('eGraf').addEventListener('mouseleave', () => $('tip').hidden = true);
+$('eBajar').onclick = () => {
+  const p = ePeriodos()[ePer], fs = eFiltrados(p).reverse();
+  /* una celda que parte con = + - @ se abriría en Excel como fórmula: va con apóstrofo delante */
+  const campo = v => { v = String(v==null?'':v).replace(/\r?\n/g,' '); if (/^[=+\-@\t]/.test(v)) v = "'"+v; return /[;"]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; };
+  const lineas = ['Fecha;Hora;División;N°;Ámbito;Gerencia;Superintendencia;Empresa;Proceso;Lugar;Título;Qué ocurrió;Consecuencias;Acciones inmediatas;Aviso SAP;Registrado;Reporte'];
+  for (const e of fs) lineas.push([ddmm(e.f)+'-'+e.f.slice(0,4), e.h, e.d, e.n, AMB[amb1(e)], e.ger, e.sup, e.emp, e.proc, e.lug, e.tit, e.que, e.con, e.acc, e.sap, e.reg.replace('T',' '), e.pdf].map(campo).join(';'));
+  const blob = new Blob(['\ufeff'+lineas.join('\r\n')], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Eventos ${ddmm(p.a)} al ${ddmm(p.b)}-${p.b.slice(0,4)}.csv`;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+
 /* ---------- navegación ---------- */
 function irA(c){ location.hash = c ? c : ''; }
 function leerHash(){
   const c = decodeURIComponent(location.hash.slice(1));
   const d = DATA && DATA.divs.find(x => x.c===c && x.e==='c');
-  const antes = vista+'|'+seccion;
+  const antes = vista+'|'+seccion+'|'+producto;
   vista = d ? d.c : null;
   seccion = c==='cierre' ? 'cierre' : 'panorama';
-  if (DATA){ pintar(); if (antes!==vista+'|'+seccion) scrollTo({top:0}); }
+  producto = c==='eventos' && EV ? 'eventos' : 'rit';
+  if (DATA){ pintar(); if (antes!==vista+'|'+seccion+'|'+producto) scrollTo({top:0}); }
 }
 addEventListener('hashchange', leerHash);
 document.addEventListener('click', ev => {
   const b = ev.target.closest('[data-d]');
   if (b && !b.disabled) irA(b.dataset.d);
+  const v = ev.target.closest('[data-ev]');
+  if (v){ eAb.has(v.dataset.ev) ? eAb.delete(v.dataset.ev) : eAb.add(v.dataset.ev); eLista(); }
   const f = ev.target.closest('[data-f]');
   if (f){ fdsSel = f.dataset.f; pintar(); }
 });
@@ -959,6 +1195,14 @@ async function entrar(clave, guardar){
     DS = [...Array(entre(DATA.ini, DATA.hoy)+1)].map((_,i) => mas(DATA.ini, i));
     rango = {a: mas(DATA.hoy,-29) < DATA.ini ? DATA.ini : mas(DATA.hoy,-29), b: DATA.hoy};
     for (const id of ['fDesde','fHasta']){ $(id).min = DATA.ini; $(id).max = DATA.hoy; }
+    EV = DATA.ev && DATA.ev.r ? DATA.ev : null;
+    if (EV){
+      EV.ini = EV.divs.map(x => x.desde).filter(Boolean).sort()[0] || mas(DATA.hoy,-119);
+      for (const e of EV.r) e._q = sinTilde([e.tit, e.ger, e.sup, e.emp, e.lug, e.proc, e.n].join(' '));
+      eRango = {a: mas(DATA.hoy,-29) < EV.ini ? EV.ini : mas(DATA.hoy,-29), b: DATA.hoy};
+      for (const id of ['eDesde','eHasta']){ $(id).min = EV.ini; $(id).max = DATA.hoy; }
+    }
+    $('prod').hidden = !EV;
     const f = DATA.act; $('actualizado').textContent = f.slice(8,10)+'-'+f.slice(5,7)+' · '+f.slice(11,16);
     $('acceso').hidden = true; $('app').hidden = false; leerHash();
   } catch (e) {
