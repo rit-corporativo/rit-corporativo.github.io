@@ -431,6 +431,50 @@ body.pdf #gerencias .hb:nth-child(n+7),body.pdf #empresas .hb:nth-child(n+7){dis
 body.pdf .fuentes{grid-template-columns:repeat(9,minmax(0,1fr))!important;gap:6px}
 body.pdf .fte{padding:8px 10px;gap:4px 6px}
 body.pdf .fte .tx{display:none}
+/* eventos significativos según el registro de cada división */
+.es4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+.es4 div{background:var(--bg2);border-radius:10px;padding:10px 14px}
+.es4 i{display:block;font-style:normal;font-size:11px;color:var(--muted)}
+.es4 b{display:block;font-family:var(--dato);font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.15;margin-top:2px}
+.es4 small{display:block;font-size:11px;color:var(--muted);font-family:var(--dato)}
+.esg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;margin-top:14px}
+.esg h4,.esl h4{font-size:13px;font-weight:600}
+.esg h4 small,.esl h4 small{font-weight:400;color:var(--muted);margin-left:6px}
+.esg .acum td,.esg .acum th{padding-left:10px}
+.esg .acum td:first-child,.esg .acum th:first-child{padding-left:0}
+.esg .acum td.z{color:var(--barra)}
+.esg .acum tr.tot td{font-weight:600;border-top:1px solid var(--ink)}
+.esg .acum tr.sr td+td{text-align:left;color:var(--muted);font-size:12px}
+.esf .tx small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.esl{margin-top:18px}
+.esf{display:grid;grid-template-columns:96px 132px 98px minmax(0,1fr) auto;gap:16px;align-items:start;padding:11px 8px;border-top:1px solid var(--borde)}
+.esl h4+.esf,.esl h4+.vacioev{margin-top:8px}
+.esf.dia{background:var(--bg2)}
+.esf .cu{font-family:var(--dato);font-variant-numeric:tabular-nums;font-size:13px;font-weight:600}
+.esf .cu small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
+.esf .un{font-size:13px;font-weight:500}
+.esf .un small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px;font-family:var(--dato)}
+.esf .cl{justify-self:start;font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap;background:var(--bg2);color:var(--ink2)}
+.esf.dia .cl{background:var(--bg)}
+.esf .cl.CL,.esf .cl.FG{background:var(--naranja-suave);color:var(--naranja-tx)}
+.esf .tx{font-size:13px;line-height:1.4}
+.esf .nu{font-family:var(--dato);font-size:12px;color:var(--muted);white-space:nowrap;padding-top:2px}
+#esNota{margin-top:12px}
+@media (max-width:980px){.esg{grid-template-columns:minmax(0,1fr)}.es4{grid-template-columns:repeat(2,minmax(0,1fr))}.esf{grid-template-columns:84px minmax(0,1fr) auto}.esf .tx{grid-column:1/-1}.esf .nu{display:none}}
+/* con la sección de eventos significativos el informe ocupa más de una hoja: en flujo de bloque los saltos caen entre filas */
+body.pdfes main{display:block!important}
+body.pdfes main>*{margin-bottom:14px}
+body.pdf #pES{break-inside:auto}
+body.pdf .es4{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+body.pdf .esg{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)!important}
+body.pdf .esf{grid-template-columns:96px 132px 98px minmax(0,1fr) auto!important}
+body.pdf .esf .tx{grid-column:auto!important}
+body.pdf .esf .nu{display:block!important}
+body.pdf #pES.salto{break-after:page}
+body.pdf .esf{padding:7px 8px;break-inside:avoid}
+body.pdf .es4{margin-top:8px}
+body.pdf .esg{margin-top:10px}
+body.pdf .esl{margin-top:12px}
 @page{size:A4 landscape;margin:8mm}
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.panel,.kpi,.dcard,.div,.fte{break-inside:avoid}}
 </style>
@@ -641,6 +685,16 @@ body.pdf .fte .tx{display:none}
         </button>
       </div>
       <div class="foco" id="eFoco"></div>
+      <div class="panel" id="pES" hidden>
+        <div class="secc"><h3>Eventos significativos</h3><span id="esSub"></span></div>
+        <div class="es4" id="esKpi"></div>
+        <div class="esg">
+          <div><h4 id="esDiasT"></h4><table class="acum" id="esDias"></table></div>
+          <div><h4>Acumulado por división<small id="esUniS"></small></h4><table class="acum" id="esUni"></table></div>
+        </div>
+        <div class="esl"><h4 id="esListaT"></h4><div id="esLista"></div></div>
+        <p class="nota" id="esNota"></p>
+      </div>
       <div class="secc"><h3>Divisiones</h3><span id="eDivSub"></span></div>
       <div class="dcards" id="eDivs"></div>
       <div class="panel" id="pCal">
@@ -1235,13 +1289,27 @@ function pdfPreparar(){
   /* se busca el ancho con que la vista cabe en una hoja A4 apaisada; si no cabe ni al mínimo legible, sigue en más hojas */
   const main = document.querySelector('#app main'), PW = 1056, PH = 700;
   let W = 1320, cabe = false;
-  for (; W <= 1870; W += 110){ main.style.zoom = 1; main.style.width = W+'px'; if (main.offsetHeight <= W*PH/PW){ cabe = true; break; } }
+  const es = enEv && !$('pES').hidden ? $('pES') : null;
+  if (es) es.classList.remove('salto');
+  document.body.classList.toggle('pdfes', !!es);
+  const alto = () => es && es.classList.contains('salto') ? main.getBoundingClientRect().bottom - es.getBoundingClientRect().bottom : main.offsetHeight;
+  for (; W <= 1870; W += 110){ main.style.zoom = 1; main.style.width = W+'px'; if (alto() <= W*PH/PW){ cabe = true; break; } }
+  /* si no cabe en una hoja: la sección cierra la primera y el resto va en la segunda; se busca el ancho con que ambas partes caben */
+  if (!cabe && es){
+    es.classList.add('salto');
+    const arriba = () => es.getBoundingClientRect().bottom - main.getBoundingClientRect().top;
+    for (const exige of [true, false]){
+      for (W = 1320; W <= 1870; W += 110){ main.style.width = W+'px'; if (alto() <= W*PH/PW && (!exige || arriba() <= W*PH/PW)){ cabe = true; break; } }
+      if (cabe) break;
+    }
+  }
   if (!cabe){ W = 1540; main.style.width = W+'px'; }
   main.style.zoom = PW/W;
 }
 function pdfLimpiar(){
   if (!document.body.classList.contains('pdf')) return;
-  document.body.classList.remove('pdf');
+  document.body.classList.remove('pdf', 'pdfes');
+  $('pES').classList.remove('salto');
   const main = document.querySelector('#app main'); main.style.zoom = ''; main.style.width = '';
   if (pdfTitulo!=null){ document.title = pdfTitulo; pdfTitulo = null; }
 }
@@ -1325,7 +1393,7 @@ function eventos(){
   const grupo = x => {
     const c = sinTilde(x.c).trim(), es = sinTilde(x.es||''), g = [];
     if (c==='escl' || c==='fatal' || c.startsWith('es con lesion') || es.startsWith('es con lesion')) g.push('ESCL');
-    else if (c==='essl' || c.startsWith('es sin lesion') || es.startsWith('es sin lesion')) g.push('ESSL');
+    else if (c==='essl' || c.startsWith('es ') || es.startsWith('es ')) g.push('ESSL');
     if (c==='ctp' || c==='con tiempo perdido') g.push('CTP'); else if (c==='stp' || c==='sin tiempo perdido') g.push('STP');
     return g;
   };
@@ -1385,6 +1453,7 @@ function eventos(){
   }).join('');
   const pel = EV.fu.filter(f => f.peligros).map(f => `En ${f.d} no se cuentan como eventos los ${fmt(f.peligros)} reportes de peligro que trae su registro desde el ${corto(EV.ini)}.`);
   $('eNota').textContent = [`Se muestran los eventos desde el ${corto(EV.ini)}.`, 'El ámbito (personas, procesos o activos) es el que marca quien reporta; donde el registro no lo trae, se indica sin dato.', 'Evento significativo y tiempo perdido se cuentan según la categoría que registra cada división; las demás categorías se muestran tal como vienen en su registro.', ...pel].join(' ');
+  esPintar(p);
   eLista();
 }
 function eLista(){
@@ -1432,6 +1501,65 @@ $('eBajar').onclick = () => {
   a.download = `Eventos ${ddmm(p.a)} al ${ddmm(p.b)}-${p.b.slice(0,4)}.csv`;
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 };
+
+/* ---------- eventos significativos: lo que cada división califica así en su propio registro ---------- */
+const ES_CL = {SL:'Sin lesión', CL:'Con lesión', FG:'Fatal'};
+function esPintar(p){
+  const S = EV.es, el = $('pES');
+  if (!S || !S.r || !S.fu){ el.hidden = true; return; }
+  el.hidden = false;
+  /* día de referencia: el último del período elegido; los acumulados se llevan hasta ese día */
+  const ref = p.b, lun = lunesDe(ref), m1 = ref.slice(0,8)+'01', a1 = ref.slice(0,5)+'01-01', sem = semISO(ref);
+  const mes = MESES_L[+ref.slice(5,7)-1], Mes = mes[0].toUpperCase()+mes.slice(1), ano = ref.slice(0,4);
+  const nomb = c => (EV.divs.find(d => d.c===c) || {}).n || c;
+  const conReg = EV.divs.filter(d => S.fu[d.c]);
+  const R = S.r.filter(e => S.fu[e.d] && (!eDiv || e.d===eDiv));
+  const con = e => e.cl!=='SL';
+  const tramo = (a,b) => R.filter(e => e.f>=a && e.f<=b);
+  const T = {dia: tramo(ref,ref), sem: tramo(lun,ref), mes: tramo(m1,ref), ano: tramo(a1,ref)};
+  const tile = (k, t) => `<div><i>${k}</i><b>${fmt(t.length)}</b><small>Con lesión ${fmt(t.filter(con).length)} · sin lesión ${fmt(t.length - t.filter(con).length)}</small></div>`;
+  $('esSub').textContent = `Según el registro de cada división · ${fmt(conReg.length)} de ${fmt(EV.divs.length)} con registro conectado${conReg.some(d => S.fu[d.c].caida) ? ' · hay registros con su última copia' : ''}`;
+  $('esKpi').innerHTML = tile(`${ref===DATA.hoy?'Hoy':'Día'} · ${DIAS[aF(ref).getUTCDay()]} ${ddmm(ref)}`, T.dia)
+    + tile(`Semana ${sem} · ${rangoTxt(lun,ref)}`, T.sem) + tile(`${Mes} · ${rangoTxt(m1,ref)}`, T.mes) + tile(`Año ${ano} · al ${corto(ref)}`, T.ano);
+
+  /* acumulado por día de la semana de referencia: mes y año parten de lo acumulado antes del lunes;
+     un día de la semana que cae en el mes o el año anterior va con raya */
+  let acS = 0, acM = tramo(m1, mas(lun,-1)).length, acA = tramo(a1, mas(lun,-1)).length, tr = '';
+  for (let x = lun; x <= ref; x = mas(x,1)){
+    const v = tramo(x,x).length; acS += v; if (x >= m1) acM += v; if (x >= a1) acA += v;
+    tr += `<tr${x===ref?' class="hoy"':''}><td>${DIAS[aF(x).getUTCDay()]} ${ddmm(x)}</td><td>${fmt(v)}</td><td>${fmt(acS)}</td><td>${x>=m1?fmt(acM):'—'}</td><td>${x>=a1?fmt(acA):'—'}</td></tr>`;
+  }
+  $('esDiasT').innerHTML = `Acumulado por día<small>semana ${sem}</small>`;
+  $('esDias').innerHTML = `<tr><th>Día</th><th>Del día</th><th>Acumulado semana</th><th>Acumulado mes</th><th>Acumulado año</th></tr>${tr}`;
+
+  /* acumulado por división: las que tienen registro conectado llevan cifras; las demás, su estado, sin rellenar */
+  const z = n => `<td${n?'':' class="z"'}>${fmt(n)}</td>`;
+  const filaU = (t, f, cls) => `<tr${cls?` class="${cls}"`:''}><td>${esc(t)}</td>${z(T.dia.filter(f).length)}${z(T.sem.filter(f).length)}${z(T.mes.filter(f).length)}${z(T.ano.filter(f).length)}${z(T.ano.filter(e => f(e) && con(e)).length)}</tr>`;
+  const sinReg = d => `<tr class="sr"><td>${esc(d.n)}</td><td colspan="5">${esc(d.st==='c' ? 'Registro sin lectura' : (EST[d.st]||EST.s)[1])}</td></tr>`;
+  $('esUniS').textContent = `al ${corto(ref)}`;
+  $('esUni').innerHTML = `<tr><th>División</th><th>Día</th><th>Semana ${sem}</th><th>${Mes}</th><th>Año ${ano}</th><th>Con lesión, año</th></tr>`
+    + EV.divs.filter(d => !eDiv || d.c===eDiv).map(d => S.fu[d.c] ? filaU(d.n, e => e.d===d.c) : sinReg(d)).join('')
+    + (eDiv ? '' : filaU('Total con registro conectado', () => true, 'tot'));
+
+  /* lista: con Hoy o Ayer se muestra la semana hasta ese día, como en el estatus diario; el día va resaltado */
+  const unDia = p.a===p.b, a = unDia ? lun : p.a;
+  const L = tramo(a, ref).sort((x,y) => y.f.localeCompare(x.f) || y.h.localeCompare(x.h));
+  $('esListaT').innerHTML = `${unDia?`Eventos significativos de la semana ${sem}`:'Eventos significativos del período'}<small>${rangoTxt(a,ref)} · ${fmt(L.length)} ${L.length===1?'evento':'eventos'}${unDia?` · ${fmt(T.dia.length)} del día`:''}</small>`;
+  $('esLista').innerHTML = L.length ? L.map(e =>
+    `<div class="esf${unDia && e.f===ref?' dia':''}"><span class="cu">${DIAS[aF(e.f).getUTCDay()]} ${ddmm(e.f)}${e.h?' · '+e.h:''}</span><span class="un">${esc(nomb(e.d))}<small>${esc([e.rf || 'Sin RF', e.g].filter(Boolean).join(' · '))}</small></span><span class="cl ${e.cl}">${esc(e.et || ES_CL[e.cl])}</span><span class="tx">${esc(e.t || 'Sin descripción en el registro')}${e.lug?`<small>${esc(e.lug)}</small>`:''}</span><span class="nu">${esc(e.n||'')}</span></div>`
+  ).join('') : `<div class="vacioev">${conReg.length ? `Las divisiones con registro conectado no informan eventos significativos ${unDia?`en la semana ${sem}`:'en el período'}.` : 'Ninguna división tiene su registro conectado.'}</div>`;
+
+  /* nota: de dónde sale cada cifra, hasta qué fecha llega cada registro y quiénes no suman */
+  const fg = T.ano.filter(e => e.cl==='FG').length;
+  const fuentes = conReg.filter(d => !eDiv || d.c===eDiv).map(d => { const f = S.fu[d.c]; return `${d.n}, ${f.n} (leído el ${ddmm(f.leido)} a las ${f.leido.slice(11,16)}${f.caida?', última copia':''}; último registro del ${f.ult?corto(f.ult):'—'})`; });
+  const faltan = EV.divs.length - conReg.length;
+  $('esNota').textContent = [
+    'Esta sección muestra los eventos que cada división califica como significativos en su propio registro, que cada una mantiene al día.',
+    fuentes.length ? `Registros conectados: ${fuentes.join('; ')}.` : '',
+    !eDiv && faltan ? `Las otras ${fmt(faltan)} divisiones no tienen registro conectado y no suman a los totales.` : '',
+    'Se cuenta por la fecha del evento, con semanas de lunes a domingo; un evento con personas en más de una categoría se cuenta una vez, con la más grave.',
+    fg ? `Con lesión incluye ${fmt(fg)} ${fg===1?'evento con resultado fatal':'eventos con resultado fatal'} en el año.` : ''].filter(Boolean).join(' ');
+}
 
 /* ---------- navegación ---------- */
 function irA(c){ location.hash = c ? c : ''; }
