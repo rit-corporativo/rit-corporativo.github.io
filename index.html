@@ -420,10 +420,6 @@ body.pdf .cel{display:inline-flex;align-items:baseline;gap:8px;min-width:0}
 body.pdf .cel i,body.pdf .tabla .mini,body.pdf #heroe,body.pdf .calgrid .hist,body.pdf #vEventos>.secc{display:none!important}
 body.pdf #vEventos{grid-template-columns:repeat(12,minmax(0,1fr))!important}
 body.pdf #vEventos>*{grid-column:1/-1}
-body.pdf .grid2e,body.pdf #gGerEmp{display:contents!important}
-body.pdf #pCal{grid-column:span 8}
-body.pdf #pDona,body.pdf #pDia,body.pdf #gGerEmp>.panel{grid-column:span 4}
-body.pdf #pDona .dona{justify-content:center;margin-top:24px}
 body.pdf .calgrid{gap:18px}
 body.pdf .calgrid h4{margin-top:8px}
 body.pdf .cg4{margin:8px 0 10px}
@@ -475,6 +471,63 @@ body.pdf .esf{padding:7px 8px;break-inside:avoid}
 body.pdf .es4{margin-top:8px}
 body.pdf .esg{margin-top:10px}
 body.pdf .esl{margin-top:12px}
+/* eventos: pestañas; arriba el foco del período, debajo los significativos; después las divisiones y el detalle */
+.etab{display:grid;gap:22px;min-width:0}
+.etab[hidden]{display:none}
+.etab>*{min-width:0}
+.efoco{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.efoco .kpi{padding:24px 28px}
+.efoco .kpi .v{font-size:60px;margin-top:10px}
+.efoco .kpi .v small{font-family:var(--voz);font-size:14px;letter-spacing:0;margin-left:12px}
+.efoco .kpi .d{font-family:var(--dato);font-size:13px;margin-top:10px}
+.efoco .kpi .dl{font-family:var(--voz);margin-top:4px}
+.efoco .kpi:not(.principal) .dl{color:var(--muted)}
+.dcard{grid-template-rows:auto auto auto auto 1fr auto}
+.dcard .db{border-top:1px solid var(--borde);padding-top:9px;display:grid;gap:5px;align-content:start}
+.dcard .db h5{font-size:11px;font-weight:600;color:var(--ink2);margin:0}
+.dcard .db h5 small{font-weight:400;color:var(--muted);margin-left:6px;font-size:11px}
+.dcard .db .dm{border-top:0;padding-top:0;grid-template-columns:repeat(auto-fit,minmax(72px,1fr))}
+.dcard .db .dm i{white-space:nowrap}
+.dcard .db .sd{font-size:12px;color:var(--muted)}
+.dcard .cqs{display:flex;flex-wrap:wrap;gap:4px}
+.dcard .cq{background:var(--bg2);border-radius:99px;padding:2px 9px;font-size:11px;white-space:nowrap}
+.dcard .cq b{font-family:var(--dato);font-weight:600}
+.dcard .cq.es{background:var(--ink);color:#fff}
+.dcard .dp{border-top:1px solid var(--borde);padding-top:8px;font-size:11px}
+.dcard.off{grid-template-rows:none}
+.dcard.off .dp{border-top:0;padding-top:0;font-size:12px}
+body.pdf .dcard .db{padding-top:6px;gap:3px}
+body.pdf .dcard.off .dv{font-size:14px!important;line-height:1.3}
+body.pdf .dcard.off{padding:10px 16px;gap:3px}
+body.pdf #vEventos .dcards{gap:10px;margin-bottom:8px}
+body.pdf .dcard .dp{padding-top:6px}
+.dcard.off .dv.sd{font-size:15px}
+#eDivNota:empty{display:none}
+.graf .col .m{background:var(--muted)}
+.ev .amb.M{background:var(--bg2);color:var(--ink2)}
+@media(max-width:900px){.efoco{grid-template-columns:1fr}.efoco .kpi .v{font-size:44px}}
+body.pdf #vEventos:not([hidden]){display:block!important}
+body.pdf #vEventos .etab{display:block!important}
+body.pdf #vEventos .etab>*{margin-bottom:14px}
+body.pdf #vEventos .efoco,body.pdf #vEventos .dcards{display:grid!important}
+body.pdf #vEventos .dcards .dcard.off{display:grid!important}
+body.pdf #vEventos .etab>.secc{display:flex!important}
+body.pdf #tDiv,body.pdf #tDet{break-before:page}
+/* si el resumen no cabe en una hoja, lo que sigue continúa a renglón seguido en vez de dejar una hoja casi vacía */
+body.pdf #vEventos.largo #tDiv{break-before:auto}
+body.pdf #vEventos .panel,body.pdf #vEventos .esf,body.pdf #vEventos .dcard,body.pdf #vEventos .kpi{break-inside:avoid}
+body.pdf #vEventos.largo #pES{break-inside:auto}
+body.pdf #vEventos #eDetG{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+body.pdf #vEventos #eDetG>*{margin-bottom:0!important}
+body.pdf #eDetG .grid2e,body.pdf #gGerEmp{display:contents!important}
+body.pdf #pDona{grid-column:span 2}
+body.pdf #pDia{grid-column:span 4}
+body.pdf #gGerEmp>.panel{grid-column:span 3}
+body.pdf #pDona .dona{justify-content:center;margin-top:24px}
+body.pdf .efoco{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+body.pdf .efoco .kpi{padding:22px 28px}
+body.pdf .efoco .kpi .v{font-size:60px!important}
+body.pdf .dcard{cursor:default}
 @page{size:A4 landscape;margin:8mm}
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.panel,.kpi,.dcard,.div,.fte{break-inside:avoid}}
 </style>
@@ -664,7 +717,7 @@ body.pdf .esl{margin-top:12px}
       <div class="cab">
         <div class="linea"><div class="eyebrow" id="eRango"></div><span class="obra">En construcción</span></div>
         <h2>Eventos reportados</h2>
-        <p class="intro" id="eIntro"></p>
+        <p class="intro">Eventos que cada división registra en su propio sistema, reunidos aquí cada 2 horas.</p>
       </div>
       <div class="periodo">
         <div class="seg" id="ePer" role="group" aria-label="Período">
@@ -684,61 +737,65 @@ body.pdf .esl{margin-top:12px}
           <span>Descargar Excel</span>
         </button>
       </div>
-      <div class="foco" id="eFoco"></div>
-      <div class="panel" id="pES" hidden>
-        <div class="secc"><h3>Eventos significativos</h3><span id="esSub"></span></div>
-        <div class="es4" id="esKpi"></div>
-        <div class="esg">
-          <div><h4 id="esDiasT"></h4><table class="acum" id="esDias"></table></div>
-          <div><h4>Acumulado por división<small id="esUniS"></small></h4><table class="acum" id="esUni"></table></div>
+      <div class="tabs" id="eTabs" role="tablist">
+        <button type="button" role="tab" data-t="res" aria-selected="true">Resumen</button>
+        <button type="button" role="tab" data-t="div" aria-selected="false">Divisiones</button>
+        <button type="button" role="tab" data-t="det" aria-selected="false">Detalle</button>
+      </div>
+      <div class="etab" id="tRes">
+        <div class="efoco" id="eFoco"></div>
+        <div class="panel" id="pES">
+          <div class="secc"><h3>Eventos significativos</h3><span id="esSub"></span></div>
+          <div class="es4" id="esKpi"></div>
+          <div class="esl"><h4 id="esListaT"></h4><div id="esLista"></div></div>
         </div>
-        <div class="esl"><h4 id="esListaT"></h4><div id="esLista"></div></div>
-        <p class="nota" id="esNota"></p>
+        <p class="nota" id="eNota"></p>
       </div>
-      <div class="secc"><h3>Divisiones</h3><span id="eDivSub"></span></div>
-      <div class="dcards" id="eDivs"></div>
-      <div class="panel" id="pCal">
-        <div class="secc"><h3>Calificación</h3><span>Evento significativo con y sin lesión · con y sin tiempo perdido</span></div>
-        <div class="calgrid" id="eCal"></div>
+      <div class="etab" id="tDiv" hidden>
+        <div class="secc"><h3>Divisiones</h3><span id="eDivSub"></span></div>
+        <div class="dcards" id="eDivs"></div>
+        <p class="nota" id="eDivNota"></p>
       </div>
-      <div class="secc">
-        <h3 id="eDetTit">Detalle</h3>
-        <div class="seg" id="eDivSeg" role="group" aria-label="División"></div>
-      </div>
-      <div class="grid2e">
-        <div class="panel" id="pDona"><div class="secc"><h3>Contratistas y Codelco</h3></div><div class="dona" id="eDona"></div></div>
-        <div class="panel" id="pDia">
-          <div class="secc">
-            <h3 id="eGTit">Eventos por día</h3>
-            <div class="leyenda"><span><i style="background:var(--naranja)"></i>Personas</span><span><i style="background:var(--teal)"></i>Procesos</span><span><i style="background:var(--borde2)"></i>Activos</span><span id="eLeyN"><i style="background:var(--barra)"></i>Sin ámbito informado</span></div>
+      <div class="etab" id="tDet" hidden>
+        <div class="secc">
+          <h3 id="eDetTit">Detalle</h3>
+          <div class="seg" id="eDivSeg" role="group" aria-label="División"></div>
+        </div>
+        <div class="etab" id="eDetG">
+          <div class="grid2e">
+            <div class="panel" id="pDona"><div class="secc"><h3>Contratistas y Codelco</h3></div><div class="dona" id="eDona"></div></div>
+            <div class="panel" id="pDia">
+              <div class="secc">
+                <h3>Eventos por día</h3>
+                <div class="leyenda" id="eLey"></div>
+              </div>
+              <div class="graf" id="eGraf"></div>
+              <div class="eje" id="eEje"></div>
+              <p class="nota" id="eGNota" style="margin-top:10px"></p>
+            </div>
           </div>
-          <div class="graf" id="eGraf"></div>
-          <div class="eje" id="eEje"></div>
-          <p class="nota" id="eGNota" style="margin-top:10px"></p>
-        </div>
-      </div>
-      <div class="grid2" id="gGerEmp">
-        <div class="panel"><div class="secc"><h3 id="eGerTit">Por gerencia</h3><span id="eGerSub"></span></div><div class="hbars" id="eGer"></div></div>
-        <div class="panel"><div class="secc"><h3>Por empresa</h3><span id="eEmpSub"></span></div><div class="hbars" id="eEmp"></div></div>
-      </div>
-      <div class="panel" id="pLista">
-        <div class="secc"><h3>Detalle de eventos</h3><span>Toca un evento para leer el reporte</span></div>
-        <div class="filtros">
-          <div class="seg" id="eAmb" role="group" aria-label="Ámbito">
-            <button type="button" data-a="T" aria-pressed="true">Todos</button>
-            <button type="button" data-a="P" aria-pressed="false">Personas</button>
-            <button type="button" data-a="R" aria-pressed="false">Procesos</button>
-            <button type="button" data-a="A" aria-pressed="false">Activos</button>
+          <div class="grid2" id="gGerEmp">
+            <div class="panel"><div class="secc"><h3 id="eGerTit">Por gerencia</h3><span id="eGerSub"></span></div><div class="hbars" id="eGer"></div></div>
+            <div class="panel"><div class="secc"><h3>Por empresa</h3><span id="eEmpSub"></span></div><div class="hbars" id="eEmp"></div></div>
           </div>
-          <input class="busca" id="eBusca" type="search" placeholder="Buscar en título, gerencia, empresa o lugar" aria-label="Buscar eventos">
-          <span class="cuenta" id="eCuenta"></span>
         </div>
-        <div class="evs" id="eLista"></div>
-        <button class="btn masbtn" id="eMas" type="button" hidden>Ver más</button>
+        <div class="panel" id="pLista">
+          <div class="secc"><h3>Eventos</h3><span>Toca un evento para leer el reporte</span></div>
+          <div class="filtros">
+            <div class="seg" id="eAmb" role="group" aria-label="Ámbito">
+              <button type="button" data-a="T" aria-pressed="true">Todos</button>
+              <button type="button" data-a="P" aria-pressed="false">Personas</button>
+              <button type="button" data-a="R" aria-pressed="false">Procesos</button>
+              <button type="button" data-a="A" aria-pressed="false">Activos</button>
+              <button type="button" data-a="M" aria-pressed="false">Medio ambiente</button>
+            </div>
+            <input class="busca" id="eBusca" type="search" placeholder="Buscar en título, gerencia, empresa o lugar" aria-label="Buscar eventos">
+            <span class="cuenta" id="eCuenta"></span>
+          </div>
+          <div class="evs" id="eLista"></div>
+          <button class="btn masbtn" id="eMas" type="button" hidden>Ver más</button>
+        </div>
       </div>
-      <div class="secc"><h3>Estado por división</h3><span>Registro de eventos recibido de cada división</span></div>
-      <div class="fuentes" id="eFuentes"></div>
-      <p class="nota" id="eNota"></p>
     </section>
     <p class="nota" id="notaG">Las cifras dependen de cuándo cada división carga su sistema: un día que aún no se carga aparece vacío y se completa en las actualizaciones siguientes. Si una fuente tiene datos desde después del 1 de enero, el total del año cubre solo desde esa fecha.</p>
   </main>
@@ -1274,20 +1331,28 @@ let pdfTitulo = null;
 function pdfPreparar(){
   if (!DATA || document.body.classList.contains('pdf')) return;
   const enEv = producto==='eventos' && !!EV, enCierre = !enEv && seccion==='cierre' && !vista;
-  let filtro;
-  if (enEv){ const p = ePeriodos()[ePer], d = eDiv && EV.divs.find(x => x.c===eDiv); filtro = `${p.t} · ${rangoTxt(p.a,p.b)} · ${d ? d.n : 'divisiones conectadas'}`; }
+  let filtro, pS = null;
+  if (enEv){ const p = ePeriodos()[ePer], d = eDiv && EV.divs.find(x => x.c===eDiv); pS = `${p.t} · ${rangoTxt(p.a,p.b)}`; filtro = `${eCon().length} de ${EV.divs.length} divisiones con registro conectado${d ? ' · detalle de '+d.n : ''}`; }
   else if (enCierre) filtro = 'Cierre de turno de fin de semana';
   else { const p = periodos()[periodo], d = vista && DATA.divs[idxDiv(vista)]; filtro = `${p.t} · ${rangoTxt(p.a,p.b)} · ${d ? d.n : 'todas las divisiones'}`; }
   const f = DATA.act, sem = semISO(DATA.hoy);
   $('pdfT').textContent = enEv ? 'Eventos reportados' : 'Reuniones de Inicio de Turno';
-  $('pdfS').textContent = 'Semana '+sem;
+  $('pdfS').textContent = pS || 'Semana '+sem;
   $('pdfF').textContent = filtro;
   $('pdfA').textContent = `Dato actualizado el ${ddmm(f)}-${f.slice(0,4)} a las ${f.slice(11,16)}`;
   pdfTitulo = document.title;
-  document.title = `${enEv?'Eventos':'RIT'} · semana ${sem} · ${ddmm(f)}-${f.slice(0,4)}`;
+  document.title = enEv ? `Eventos · ${pS} · ${ddmm(f)}-${f.slice(0,4)}` : `RIT · semana ${sem} · ${ddmm(f)}-${f.slice(0,4)}`;
   document.body.classList.add('pdf');
   /* se busca el ancho con que la vista cabe en una hoja A4 apaisada; si no cabe ni al mínimo legible, sigue en más hojas */
   const main = document.querySelector('#app main'), PW = 1056, PH = 700;
+  if (enEv){
+    document.body.classList.add('pdfes');
+    let W = 1210; const r = $('tRes');
+    for (; W <= 1650; W += 110){ main.style.zoom = 1; main.style.width = W+'px'; if (r.getBoundingClientRect().bottom - main.getBoundingClientRect().top <= W*PH/PW) break; }
+    const largo = W > 1650; if (largo){ W = 1320; main.style.width = W+'px'; }
+    $('vEventos').classList.toggle('largo', largo);
+    main.style.zoom = PW/W; return;
+  }
   let W = 1320, cabe = false;
   const es = enEv && !$('pES').hidden ? $('pES') : null;
   if (es) es.classList.remove('salto');
@@ -1321,11 +1386,12 @@ addEventListener('keydown', pdfLimpiar, true);
 $('pdf').onclick = () => { pdfPreparar(); requestAnimationFrame(() => setTimeout(() => print(), 60)); };
 
 /* ---------- eventos ---------- */
-let EV = null, producto = 'rit', ePer = '7d', eRango = null, eAmb = 'T', eTxt = '', eVer = 40, eDiv = null;
+let EV = null, producto = 'rit', ePer = '7d', eRango = null, eAmb = 'T', eTxt = '', eVer = 40, eDiv = null, eTab = 'res';
 const eAb = new Set();
-const AMB = {P:'Personas', R:'Procesos', A:'Activos', N:'Sin ámbito informado'};
+const AMB = {P:'Personas', R:'Procesos', A:'Activos', M:'Medio ambiente', N:'Sin ámbito informado'};
 const EST = {c:['ok','Conectada'], h:['viejo','Solo histórico'], x:['viejo','Fuente sin respuesta'], v:['pend','Formato sin registros'], s:['pend','Sin registro recibido'], k:['pend','En conversación']};
-const amb1 = e => e.amb.includes('P') ? 'P' : e.amb.includes('R') ? 'R' : e.amb.includes('A') ? 'A' : 'N';
+const amb1 = e => { const a = e.amb || ''; if (/^[PRA]+$/.test(a)) return a.includes('P') ? 'P' : a.includes('R') ? 'R' : 'A';
+  const s = sinTilde(a); return s.startsWith('persona') ? 'P' : s.startsWith('proces') ? 'R' : s.startsWith('bien') || s.startsWith('activ') ? 'A' : s.includes('ambient') ? 'M' : 'N'; };
 const sinTilde = s => (s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
 const mesAno = f => f.slice(5,7)+'-'+f.slice(0,4);
 function eEstado(d){
@@ -1357,39 +1423,54 @@ const eBarrasHtml = (pares, total, vacio) => {
   return pares.length ? pares.map(([k,n]) => `<div class="hb"><div class="hl" title="${esc(k)}">${esc(k)}</div><div class="ht"><b class="u" style="width:${n*100/max}%"></b></div><div class="hv">${fmt(n)}<small>${pct(n,total)}% de ${fmt(total)}</small></div></div>`).join('') : `<div class="mas">${vacio}</div>`;
 };
 const eContar = (filas, campo) => { const mm = new Map(); for (const e of filas) mm.set(e[campo]||'Sin dato', (mm.get(e[campo]||'Sin dato')||0)+1); return [...mm].sort((x,y) => y[1]-x[1]); };
+/* columnas comunes de las tablas: día de referencia (el último del período), su semana y su mes; con 7 días o rango, además el período */
+function eCols(p){
+  const ref = p.b, lun = lunesDe(ref), m1 = ref.slice(0,8)+'01', a1 = ref.slice(0,5)+'01-01', sem = semISO(ref);
+  const mes = MESES_L[+ref.slice(5,7)-1], Mes = mes[0].toUpperCase()+mes.slice(1), ano = ref.slice(0,4);
+  /* con 7 días o rango, el período elegido ocupa el lugar del día y la semana: así la tabla no se ensancha */
+  const cMes = {t:Mes, s:rangoTxt(m1,ref), a:m1, b:ref};
+  const tr = ePer==='7d' || ePer==='rango' ? [{t:p.t, s:rangoTxt(p.a,p.b), a:p.a, b:p.b}, cMes]
+    : [{t: ref===DATA.hoy ? 'Hoy' : 'Día', s: DIAS[aF(ref).getUTCDay()]+' '+ddmm(ref), a:ref, b:ref}, {t:'Semana '+sem, s:rangoTxt(lun,ref), a:lun, b:ref}, cMes];
+  return {ref, lun, m1, a1, sem, Mes, ano, tr};
+}
+const eTh = c => `<th>${c.t}${c.s?`<small>${c.s}</small>`:''}</th>`;
+const eZ = n => `<td${n?'':' class="z"'}>${fmt(n)}</td>`;
+const eSinReg = (d, n) => {
+  const txt = d.st==='h' && d.hist ? `Solo histórico · ${fmt(d.hist.n)} registros entre ${mesAno(d.hist.desde)} y ${mesAno(d.hist.hasta)}` : d.st==='c' ? 'Registro sin lectura' : (EST[d.st] || EST.s)[1];
+  return `<tr class="sr"><td class="t">${esc(d.n)}</td><td class="t" colspan="${n}">${esc(txt)}</td></tr>`;
+};
 function eventos(){
-  const P = ePeriodos(), p = P[ePer], con = eCon();
+  const P = ePeriodos(), p = P[ePer], con = eCon(), K = eCols(p);
   if (eDiv && !con.some(d => d.c===eDiv)) eDiv = null;
   document.querySelectorAll('#ePer button').forEach(b => b.setAttribute('aria-pressed', b.dataset.e===ePer));
   document.querySelectorAll('#eAmb button').forEach(b => b.setAttribute('aria-pressed', b.dataset.a===eAmb));
+  document.querySelectorAll('#eTabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t===eTab));
+  for (const [t, id] of [['res','tRes'], ['div','tDiv'], ['det','tDet']]) $(id).hidden = eTab!==t;
   $('eFechas').hidden = ePer!=='rango';
   $('eDesde').value = eRango.a; $('eHasta').value = eRango.b;
   $('eRango').textContent = p.t+' · '+rangoTxt(p.a,p.b);
-  $('eIntro').textContent = con.length
-    ? `Eventos que cada división registra en su propio sistema, reunidos aquí cada 2 horas. Hoy ${con.length===1?'está conectada':'están conectadas'} ${listaY(con.map(d => d.n))}; las demás se suman a medida que se recibe su registro.`
-    : 'Las fuentes de eventos no respondieron en la última actualización. Los eventos vuelven a mostrarse cuando respondan.';
-  $('eFoco').innerHTML = focoEv();
 
-  /* 1 · divisiones */
-  const todo = ePeriodo(p), orden = {c:0, h:1, x:2, k:3, v:4, s:5};
-  const celda = (t, v) => `<div><i>${t}</i><b${v==null?' class="sd"':''}>${v==null?'sin dato':fmt(v)}</b></div>`;
-  $('eDivSub').textContent = con.length ? `${fmt(todo.length)} eventos en el período · ${con.length} de ${EV.divs.length} con registro conectado` : '';
-  $('eDivs').innerHTML = EV.divs.map((d,i) => [d,i]).sort((x,y) => orden[x[0].st]-orden[y[0].st] || x[1]-y[1]).map(([d]) => {
-    let [cls, txt] = EST[d.st] || EST.s;
-    if (d.st==='c'){ const e2 = eEstado(d); cls = e2[0]; txt = e2[1]; }
-    const cab = `<div class="dh"><b>${d.c}</b><span>${esc(d.n)}</span><span class="pill ${cls}">${txt}</span></div>`;
-    if (d.st!=='c'){
-      const pie = d.st==='h' && d.hist ? `Registro histórico: ${fmt(d.hist.n)} registros entre ${mesAno(d.hist.desde)} y ${mesAno(d.hist.hasta)}.` : d.st==='x' ? 'La fuente no respondió en la última actualización.' : (d.txt||'');
-      return `<div class="dcard off">${cab}<div class="dv sd">Sin dato</div>${pie?`<div class="dp">${esc(pie)}</div>`:''}</div>`;
-    }
-    const fs = todo.filter(e => e.d===d.c), c = {P:0, R:0, A:0, N:0};
+  const S = EV.es && Array.isArray(EV.es.r) && EV.es.fu ? EV.es : null, esR = S ? S.r.filter(e => S.fu[e.d]) : [];
+  const cuenta = (filas, c, a, b, f) => { let n = 0; for (const e of filas) if ((!c || e.d===c) && e.f>=a && e.f<=b && (!f || f(e))) n++; return n; };
+  const lesion = e => e.cl!=='SL';
+
+  /* 1 · foco: eventos del período elegido y, de los registros que informan ámbito, los relacionados a las personas */
+  const conSet = new Set(con.map(d => d.c)), todo = ePeriodo(p).filter(e => conSet.has(e.d)), porDiv = new Map(), cA = {P:0, R:0, A:0, M:0, N:0}, infAmb = []; let nAmb = 0;
+  for (const d of con){
+    const fs = todo.filter(e => e.d===d.c), inf = fs.length ? fs.some(e => e.amb) : !!d.amb, c = {P:0, R:0, A:0, M:0, N:0};
     for (const e of fs) c[amb1(e)]++;
-    const a = (fs.length ? fs.some(e => e.amb) : d.amb) ? c : {};
-    const fu = EV.fu.filter(f => f.d===d.c && f.cuenta).map(f => f.n).join(' · ');
-    return `<button type="button" class="dcard" data-ed="${d.c}" aria-pressed="${eDiv===d.c}">${cab}<div class="dv">${fmt(fs.length)}<small>eventos</small></div><div class="dm">${celda('Personas', a.P)}${celda('Procesos', a.R)}${celda('Activos', a.A)}${celda('Ambiental', null)}</div><div class="dp">${esc(fu)}</div></button>`;
-  }).join('');
+    porDiv.set(d.c, {fs, inf, c});
+    if (inf){ infAmb.push(d.n); nAmb += fs.length; for (const k in c) cA[k] += c[k]; }
+  }
+  const kp = (cls, k, v, d, dl) => `<div class="kpi${cls}"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div>${dl?`<div class="dl">${dl}</div>`:''}</div>`;
+  const otros = K.tr.filter(k => !(k.a===p.a && k.b===p.b)).map(k => `${k.t} ${fmt(cuenta(EV.r, null, k.a, k.b, e => conSet.has(e.d)))}`);
+  const resto = ['R','A','M','N'].filter(k => cA[k] || k==='R' || k==='A').map(k => `${k==='N'?'Sin ámbito':AMB[k]} ${fmt(cA[k])}`);
+  $('eFoco').innerHTML = kp(' principal', `Eventos reportados · ${p.t} · ${rangoTxt(p.a,p.b)}`, fmt(todo.length), otros.join(' · ') || '&nbsp;', `${con.length} de ${EV.divs.length} divisiones con registro conectado`)
+    + (infAmb.length
+      ? kp('', 'Relacionados a las personas', `${fmt(cA.P)}<small>de ${fmt(nAmb)} con ámbito informado</small>`, resto.join(' · '), `Ámbito informado por ${esc(listaY(infAmb))}`)
+      : kp('', 'Relacionados a las personas', '—', 'Ningún registro conectado informa ámbito', ''));
 
-  /* 2 · calificación: evento significativo y tiempo perdido primero; el resto, con las categorías de cada división */
+  /* 2 · divisiones: una tarjeta por división con sus eventos, sus significativos, el ámbito y la calificación de su registro */
   const grupo = x => {
     const c = sinTilde(x.c).trim(), es = sinTilde(x.es||''), g = [];
     if (c==='escl' || c==='fatal' || c.startsWith('es con lesion') || es.startsWith('es con lesion')) g.push('ESCL');
@@ -1397,63 +1478,80 @@ function eventos(){
     if (c==='ctp' || c==='con tiempo perdido') g.push('CTP'); else if (c==='stp' || c==='sin tiempo perdido') g.push('STP');
     return g;
   };
-  const bloques = [];
-  for (const d of [...EV.divs].sort((x,y) => (x.st==='c'?0:1)-(y.st==='c'?0:1))){
-    if (d.st==='c' && d.calfu){
-      const fs = EV.cal.filter(x => x.d===d.c && x.f>=p.a && x.f<=p.b), k = {ESCL:0, ESSL:0, CTP:0, STP:0}, otras = [];
-      let fatal = 0; const conNp = fs.some(x => x.np), pers = fs.reduce((s,x) => s+(x.np||1), 0), sueltas = fs.filter(x => x.s).length, nEv = conNp ? new Set(fs.map(x => x.e)).size : fs.length;
-      for (const x of fs){ const g = grupo(x); for (const q of g) k[q]++; if (!g.length) otras.push(x); if (sinTilde(x.c).trim()==='fatal') fatal++; }
-      const cel = (t, v) => `<div><i>${t}</i><b>${fmt(v)}</b></div>`;
-      bloques.push(`<div><h4>${esc(d.n)}<small>${esc(d.calfu)} · ${fmt(nEv)} ${conNp?`eventos · ${fmt(pers)} personas`:''} en el período</small></h4><div class="cg4">${cel('Significativo con lesión', k.ESCL)}${cel('Significativo sin lesión', k.ESSL)}${cel('Con tiempo perdido', k.CTP)}${cel('Sin tiempo perdido', k.STP)}</div>${otras.length?`<h5>Otras categorías de su registro</h5><div class="hbars">${eBarrasHtml(eContar(otras,'c'), fs.length, '')}</div>`:''}${fatal||d.calnota||sueltas?`<p class="nota">${fatal?`Significativo con lesión incluye ${fmt(fatal)} con resultado fatal. `:''}${esc(d.calnota||'')}${sueltas?` ${fmt(sueltas)} ${sueltas===1?'fila no se pudo agrupar y se cuenta':'filas no se pudieron agrupar y se cuentan'} por separado.`:''}</p>`:''}</div>`);
-    } else if (d.st==='c'){
-      bloques.push(`<div><h4>${esc(d.n)}</h4><div class="hbars"><div class="mas">Sin dato: su registro no trae calificación.</div></div></div>`);
-    } else if (d.st==='h' && d.hist){
-      bloques.push(`<div class="hist"><h4>${esc(d.n)}<small>Histórico · ${mesAno(d.hist.desde)} a ${mesAno(d.hist.hasta)}</small></h4><div class="hbars">${eBarrasHtml(d.hist.cal, d.hist.n, '')}</div><p class="nota">Fuera del período elegido: el registro recibido termina en ${mesAno(d.hist.hasta)}.</p></div>`);
+  const GR = {ESCL:'Significativo con lesión', ESSL:'Significativo sin lesión', CTP:'Con tiempo perdido', STP:'Sin tiempo perdido'};
+  const orden = {c:0, h:1, x:2, k:3, v:4, s:5}, notasCal = []; let fatales = 0;
+  const celda = (t, v) => `<div><i>${t}</i><b${v==null?' class="sd"':''}>${v==null?'—':v}</b></div>`;
+  $('eDivSub').textContent = `${p.t} · ${rangoTxt(p.a,p.b)}`;
+  $('eDivs').innerHTML = EV.divs.map((d,i) => [d,i]).sort((x,y) => orden[x[0].st]-orden[y[0].st] || x[1]-y[1]).map(([d]) => {
+    let [cls, txt] = EST[d.st] || EST.s;
+    if (d.st==='c'){ const e2 = eEstado(d); cls = e2[0]; txt = e2[1]; }
+    const cab = `<div class="dh"><b>${esc(d.c)}</b><span>${esc(d.n)}</span><span class="pill ${cls}">${txt}</span></div>`;
+    if (d.st!=='c'){
+      const pie = d.st==='h' && d.hist ? `Registro histórico: ${fmt(d.hist.n)} registros entre ${mesAno(d.hist.desde)} y ${mesAno(d.hist.hasta)}.` : d.st==='x' ? 'La fuente no respondió en la última actualización.' : (d.txt||'');
+      return `<div class="dcard off">${cab}<div class="dv sd">Sin dato</div>${pie?`<div class="dp">${esc(pie)}</div>`:''}</div>`;
     }
-  }
-  $('eCal').innerHTML = bloques.join('') || '<div class="mas">Sin dato de calificación.</div>';
+    const fus = EV.fu.filter(f => f.d===d.c && f.cuenta);
+    const cab2 = fus.length ? cab : `<div class="dh"><b>${esc(d.c)}</b><span>${esc(d.n)}</span><span class="pill viejo">Sin lectura</span></div>`;
+    const q = porDiv.get(d.c), ult = fus.map(f => f.ult).filter(Boolean).sort().pop(), fs = S && S.fu[d.c];
+    const amb = q.inf ? `<div class="dm">${['P','R','A','M','N'].filter(k => q.c[k] || 'PRA'.includes(k)).map(k => celda(k==='N'?'Sin ámbito':AMB[k], fmt(q.c[k]))).join('')}</div>` : '<div class="sd">Su registro no informa ámbito</div>';
+    let cal = '<div class="sd">Su registro no trae calificación</div>';
+    if (d.calfu){
+      const cs = EV.cal.filter(x => x.d===d.c && x.f>=p.a && x.f<=p.b), k = {ESCL:0, ESSL:0, CTP:0, STP:0}, otras = [], sueltas = cs.filter(x => x.s).length;
+      for (const x of cs){ const g = grupo(x); for (const z of g) k[z]++; if (!g.length) otras.push(x); if (sinTilde(x.c).trim()==='fatal') fatales++; }
+      const chips = Object.keys(GR).filter(z => k[z]).map(z => `<span class="cq${z.startsWith('ES')?' es':''}">${GR[z]} <b>${fmt(k[z])}</b></span>`).concat(eContar(otras,'c').map(([t,n]) => `<span class="cq">${esc(t)} <b>${fmt(n)}</b></span>`));
+      cal = chips.length ? `<div class="cqs">${chips.join('')}</div>` : '<div class="sd">Sin eventos calificados en el período</div>';
+      if (d.calnota && /se cuenta/.test(d.calnota)) notasCal.push(`${d.n}: ${d.calnota[0].toLowerCase()+d.calnota.slice(1)}`);
+      if (sueltas) notasCal.push(`${d.n}: ${fmt(sueltas)} ${sueltas===1?'fila no se pudo agrupar y se cuenta':'filas no se pudieron agrupar y se cuentan'} por separado.`);
+    }
+    const reg = fus.length ? `${fus.map(f => f.n).join(' · ')}${ult ? ' · último registro '+ddmm(ult) : ''}` : 'Sin lectura de su registro';
+    const regEs = fs && !fus.some(f => f.n===fs.n) ? `<small>${esc(fs.n)}${fs.ult?', al '+ddmm(fs.ult):''}</small>` : '';
+    const sig = fs ? `<div class="dm">${celda(esc(p.t), fmt(cuenta(esR, d.c, p.a, p.b)))}${celda('Año '+K.ano, fmt(cuenta(esR, d.c, K.a1, K.ref)))}${celda('Con lesión, año', fmt(cuenta(esR, d.c, K.a1, K.ref, lesion)))}</div>` : '<div class="sd">Sin registro de significativos</div>';
+    return `<button type="button" class="dcard" data-ed="${esc(d.c)}" aria-pressed="${eDiv===d.c}">${cab2}<div class="dv">${fmt(q.fs.length)}<small>eventos</small></div>`
+      + `<div class="db"><h5>Eventos significativos${regEs}</h5>${sig}</div><div class="db"><h5>Ámbito</h5>${amb}</div><div class="db"><h5>Calificación</h5>${cal}</div><div class="dp">${esc(reg)}</div></button>`;
+  }).join('');
+  $('eDivNota').textContent = ['Ámbito y calificación son los que anota cada división en su registro.', fatales ? `Significativo con lesión incluye ${fmt(fatales)} con resultado fatal.` : '', ...notasCal].filter(Boolean).join(' ');
 
   /* 3 · detalle: todas las conectadas o una división */
   const dSel = eDiv ? EV.divs.find(d => d.c===eDiv) : null;
   $('eDetTit').textContent = dSel ? 'Detalle · '+dSel.n : 'Detalle · divisiones conectadas';
   $('eDivSeg').hidden = con.length < 2;
-  $('eDivSeg').innerHTML = [['', 'Todas'], ...con.map(d => [d.c, d.c])].map(([c,t]) => `<button type="button" data-ed="${c}" aria-pressed="${(eDiv||'')===c}">${t}</button>`).join('');
-  const base = eBase(p), n = base.length, dias = entre(p.a,p.b)+1;
+  $('eDivSeg').innerHTML = [['', 'Todas'], ...con.map(d => [d.c, d.c])].map(([c,t]) => `<button type="button" data-ed="${esc(c)}" aria-pressed="${(eDiv||'')===c}">${esc(t)}</button>`).join('');
+  {
+    const base = eBase(p).filter(e => conSet.has(e.d)), n = base.length, dias = entre(p.a,p.b)+1;
+    /* gráfico diario: con períodos cortos se muestran 14 días para dar contexto */
+    let a = p.a; const b = p.b;
+    if (dias < 14){ a = mas(b,-13); if (a < EV.ini) a = EV.ini; }
+    const cols = []; for (let x = a; x <= b; x = mas(x,1)) cols.push({x, P:0, R:0, A:0, M:0, N:0, fuera: x < p.a});
+    const pos = new Map(cols.map((q,i) => [q.x, i]));
+    for (const e of EV.r){ if (eDiv ? e.d!==eDiv : !conSet.has(e.d)) continue; const i = pos.get(e.f); if (i!=null) cols[i][amb1(e)]++; }
+    const hay = k => cols.some(q => q[k]), soloN = !['P','R','A','M'].some(hay);
+    const tope = Math.max(1, ...cols.map(q => q.P+q.R+q.A+q.M+q.N)), m = cols.length;
+    const g = $('eGraf'), eje = $('eEje');
+    g.className = 'graf'+(m>40?' denso':''); g.style.gridTemplateColumns = eje.style.gridTemplateColumns = `repeat(${m},1fr)`;
+    g.innerHTML = cols.map(q => `<div class="col${q.fuera?' fuera':''}" data-x="${q.x}" data-p="${q.P}" data-r="${q.R}" data-a="${q.A}" data-m="${q.M}" data-n="${q.N}">${['P','R','A','M','N'].map(k => `<b class="${k.toLowerCase()}" style="height:${q[k]*100/tope}%"></b>`).join('')}</div>`).join('');
+    const paso = Math.max(1, Math.ceil(m/(innerWidth<640?5:10)));
+    eje.innerHTML = cols.map((q,i) => `<span>${(i%paso===0 || i===m-1) && (i===m-1 || m-1-i>=paso/2) ? ddmm(q.x) : ''}</span>`).join('');
+    const ley = [['P','var(--naranja)'], ['R','var(--teal)'], ['A','var(--borde2)'], ['M','var(--muted)'], ['N','var(--barra)']];
+    $('eLey').innerHTML = soloN ? '' : ley.filter(([k]) => hay(k)).map(([k,c]) => `<span><i style="background:${c}"></i>${AMB[k]}</span>`).join('');
+    $('eGNota').textContent = dias < 14 && cols.some(q => q.fuera) ? `Se muestran los días hasta el ${corto(b)} para dar contexto; el período elegido va resaltado.` : '';
+    /* por empresa: el personal propio va como Codelco aunque el registro lo anote con la sigla de la división */
+    const G = eContar(base,'ger'), E = eContar(base.map(e => ({emp: e.tip==='C' ? 'Codelco' : e.emp})), 'emp');
+    const t = {E:0, C:0, S:0}; for (const e of base) t[e.tip==='E'?'E':e.tip==='C'?'C':'S']++;
+    $('eGerTit').textContent = eDiv==='VP' ? 'Por proyecto' : eDiv ? 'Por gerencia' : 'Por gerencia o proyecto';
+    $('eGer').innerHTML = eBarrasHtml(G.slice(0,8), n, 'Sin eventos en el período'); $('eGerSub').textContent = G.length>8 ? `8 de ${G.length}` : '';
+    $('eEmp').innerHTML = eBarrasHtml(E.slice(0,8), n, 'Sin eventos en el período'); $('eEmpSub').textContent = E.length>8 ? `8 de ${E.length} empresas` : '';
+    const gE = n ? t.E*100/n : 0, gC = n ? t.C*100/n : 0;
+    const fila = (color, nombre, v) => `<li><i style="background:${color}"></i>${nombre}<b>${fmt(v)}</b><small>${pct(v,n)}%</small></li>`;
+    $('eDona').innerHTML = n ? `<div class="aro" style="background:conic-gradient(var(--borde2) 0 ${gE}%, var(--teal) ${gE}% ${gE+gC}%, var(--bg2) ${gE+gC}% 100%)"><div><span>${fmt(n)}<small>eventos</small></span></div></div><ul>${fila('var(--borde2)','Empresas contratistas',t.E)}${fila('var(--teal)','Codelco',t.C)}${t.S?fila('var(--bg2)','Sin dato',t.S):''}</ul>` : '<div class="mas">Sin eventos en el período</div>';
+  }
 
-  /* gráfico diario: con períodos cortos se muestran 14 días para dar contexto */
-  let a = p.a; const b = p.b;
-  if (dias < 14){ a = mas(b,-13); if (a < EV.ini) a = EV.ini; }
-  const cols = []; for (let x = a; x <= b; x = mas(x,1)) cols.push({x, P:0, R:0, A:0, N:0, fuera: x < p.a});
-  const pos = new Map(cols.map((q,i) => [q.x, i]));
-  for (const e of EV.r){ if (eDiv && e.d!==eDiv) continue; const i = pos.get(e.f); if (i!=null) cols[i][amb1(e)]++; }
-  const tope = Math.max(1, ...cols.map(q => q.P+q.R+q.A+q.N)), m = cols.length;
-  const g = $('eGraf'), eje = $('eEje');
-  g.className = 'graf'+(m>40?' denso':''); g.style.gridTemplateColumns = eje.style.gridTemplateColumns = `repeat(${m},1fr)`;
-  g.innerHTML = cols.map(q => `<div class="col${q.fuera?' fuera':''}" data-x="${q.x}" data-p="${q.P}" data-r="${q.R}" data-a="${q.A}" data-n="${q.N}"><b class="p" style="height:${q.P*100/tope}%"></b><b class="r" style="height:${q.R*100/tope}%"></b><b class="a" style="height:${q.A*100/tope}%"></b><b class="n" style="height:${q.N*100/tope}%"></b></div>`).join('');
-  const paso = Math.max(1, Math.ceil(m/(innerWidth<640?5:10)));
-  eje.innerHTML = cols.map((q,i) => `<span>${(i%paso===0 || i===m-1) && (i===m-1 || m-1-i>=paso/2) ? ddmm(q.x) : ''}</span>`).join('');
-  $('eLeyN').hidden = !cols.some(q => q.N);
-  $('eGNota').textContent = dias < 14 && cols.some(q => q.fuera) ? `Se muestran los días hasta el ${corto(b)} para dar contexto; el período elegido va resaltado.` : '';
-
-  const G = eContar(base,'ger'), E = eContar(base,'emp');
-  $('eGerTit').textContent = eDiv==='VP' ? 'Por proyecto' : eDiv ? 'Por gerencia' : 'Por gerencia o proyecto';
-  $('eGer').innerHTML = eBarrasHtml(G.slice(0,8), n, 'Sin eventos en el período'); $('eGerSub').textContent = G.length>8 ? `8 de ${G.length}` : '';
-  $('eEmp').innerHTML = eBarrasHtml(E.slice(0,8), n, 'Sin eventos en el período'); $('eEmpSub').textContent = E.length>8 ? `8 de ${E.length} empresas` : '';
-  const t = {E:0, C:0, S:0}; for (const e of base) t[e.tip==='E'?'E':e.tip==='C'?'C':'S']++;
-  const gE = n ? t.E*100/n : 0, gC = n ? t.C*100/n : 0;
-  const fila = (color, nombre, v) => `<li><i style="background:${color}"></i>${nombre}<b>${fmt(v)}</b><small>${pct(v,n)}%</small></li>`;
-  $('eDona').innerHTML = n ? `<div class="aro" style="background:conic-gradient(var(--borde2) 0 ${gE}%, var(--teal) ${gE}% ${gE+gC}%, var(--bg2) ${gE+gC}% 100%)"><div><span>${fmt(n)}<small>eventos</small></span></div></div><ul>${fila('var(--borde2)','Empresas contratistas',t.E)}${fila('var(--teal)','Codelco',t.C)}${t.S?fila('var(--bg2)','Sin dato',t.S):''}</ul>` : '<div class="mas">Sin eventos en el período</div>';
-
-  /* 4 · estado por división */
-  $('eFuentes').innerHTML = EV.divs.map(d => {
-    const [cls, txt] = d.st==='c' ? eEstado(d) : (EST[d.st] || EST.s);
-    const fus = EV.fu.filter(f => f.d===d.c);
-    const det = fus.length ? fus.map(f => `${f.n} · lectura ${f.leido?ddmm(f.leido)+' '+f.leido.slice(11,16):'—'}`).join(' · ') : (d.txt||'');
-    return `<div class="fte alto${d.st==='c'?'':' pend'}"><b>${d.c}</b><span>${esc(d.n)}</span><span class="pill ${cls}">${txt}</span>${det?`<span class="tx">${esc(det)}</span>`:''}</div>`;
-  }).join('');
-  const pel = EV.fu.filter(f => f.peligros).map(f => `En ${f.d} no se cuentan como eventos los ${fmt(f.peligros)} reportes de peligro que trae su registro desde el ${corto(EV.ini)}.`);
-  $('eNota').textContent = [`Se muestran los eventos desde el ${corto(EV.ini)}.`, 'El ámbito (personas, procesos o activos) es el que marca quien reporta; donde el registro no lo trae, se indica sin dato.', 'Evento significativo y tiempo perdido se cuentan según la categoría que registra cada división; las demás categorías se muestran tal como vienen en su registro.', ...pel].join(' ');
-  esPintar(p);
+  /* nota del resumen: cómo se cuenta y por qué un evento reciente puede no figurar todavía como significativo */
+  const fg = esR.filter(e => e.cl==='FG' && e.f>=K.a1 && e.f<=K.ref).length;
+  const pel = EV.fu.filter(f => f.peligros).map(f => `En ${(EV.divs.find(d => d.c===f.d)||{n:f.d}).n} no se cuentan como eventos los ${fmt(f.peligros)} reportes de peligro de su registro.`);
+  $('eNota').textContent = ['Se cuenta por fecha del evento, con semanas de lunes a domingo, desde el '+corto(EV.ini)+'.',
+    'Un evento figura como significativo cuando la división lo califica así en su registro; los ocurridos después del último registro de cada división todavía no aparecen.',
+    fg ? `Con lesión incluye ${fmt(fg)} ${fg===1?'evento con resultado fatal':'eventos con resultado fatal'} en el año.` : '', ...pel].filter(Boolean).join(' ');
+  esPintar(p, K);
   eLista();
 }
 function eLista(){
@@ -1474,6 +1572,7 @@ document.querySelectorAll('#eAmb button').forEach(b => b.onclick = () => { eAmb 
 const eElegir = ev => { const b = ev.target.closest('[data-ed]'); if (!b) return; const c = b.dataset.ed || null; eDiv = eDiv===c ? null : c; eVer = 40; eventos(); };
 $('eDivs').addEventListener('click', eElegir);
 $('eDivSeg').addEventListener('click', eElegir);
+document.querySelectorAll('#eTabs button').forEach(b => b.onclick = () => { eTab = b.dataset.t; eventos(); });
 $('eBusca').oninput = ev => { eTxt = ev.target.value; eVer = 40; eLista(); };
 $('eMas').onclick = () => { eVer += 40; eLista(); };
 $('eDesde').onchange = $('eHasta').onchange = () => {
@@ -1484,8 +1583,9 @@ $('eDesde').onchange = $('eHasta').onchange = () => {
 $('eGraf').addEventListener('mousemove', ev => {
   const col = ev.target.closest('.col'), tip = $('tip');
   if (!col){ tip.hidden = true; return; }
-  const x = col.dataset.x, pp = +col.dataset.p, rr = +col.dataset.r, aa = +col.dataset.a, nn = +col.dataset.n;
-  tip.innerHTML = `${DIAS[aF(x).getUTCDay()]} ${ddmm(x)}<br>${fmt(pp+rr+aa+nn)} eventos · Personas ${fmt(pp)} · Procesos ${fmt(rr)} · Activos ${fmt(aa)}${nn?' · Sin ámbito informado '+fmt(nn):''}`;
+  const x = col.dataset.x, v = {P:+col.dataset.p, R:+col.dataset.r, A:+col.dataset.a, M:+col.dataset.m, N:+col.dataset.n};
+  const partes = v.P+v.R+v.A+v.M ? Object.keys(v).filter(k => v[k]).map(k => `${AMB[k]} ${fmt(v[k])}`).join(' · ') : '';
+  tip.innerHTML = `${DIAS[aF(x).getUTCDay()]} ${ddmm(x)}<br>${fmt(v.P+v.R+v.A+v.M+v.N)} eventos${partes?' · '+partes:''}`;
   tip.hidden = false; tip.style.left = Math.min(ev.clientX+12, innerWidth-320)+'px'; tip.style.top = (ev.clientY-56)+'px';
 });
 $('eGraf').addEventListener('mouseleave', () => $('tip').hidden = true);
@@ -1504,61 +1604,27 @@ $('eBajar').onclick = () => {
 
 /* ---------- eventos significativos: lo que cada división califica así en su propio registro ---------- */
 const ES_CL = {SL:'Sin lesión', CL:'Con lesión', FG:'Fatal'};
-function esPintar(p){
+function esPintar(p, K){
   const S = EV.es, el = $('pES');
-  if (!S || !S.r || !S.fu){ el.hidden = true; return; }
+  if (!S || !Array.isArray(S.r) || !S.fu){ el.hidden = true; return; }
   el.hidden = false;
-  /* día de referencia: el último del período elegido; los acumulados se llevan hasta ese día */
-  const ref = p.b, lun = lunesDe(ref), m1 = ref.slice(0,8)+'01', a1 = ref.slice(0,5)+'01-01', sem = semISO(ref);
-  const mes = MESES_L[+ref.slice(5,7)-1], Mes = mes[0].toUpperCase()+mes.slice(1), ano = ref.slice(0,4);
-  const nomb = c => (EV.divs.find(d => d.c===c) || {}).n || c;
+  const ref = K.ref, nomb = c => (EV.divs.find(d => d.c===c) || {}).n || c;
   const conReg = EV.divs.filter(d => S.fu[d.c]);
-  const R = S.r.filter(e => S.fu[e.d] && (!eDiv || e.d===eDiv));
-  const con = e => e.cl!=='SL';
+  const R = S.r.filter(e => S.fu[e.d]);
   const tramo = (a,b) => R.filter(e => e.f>=a && e.f<=b);
-  const T = {dia: tramo(ref,ref), sem: tramo(lun,ref), mes: tramo(m1,ref), ano: tramo(a1,ref)};
-  const tile = (k, t) => `<div><i>${k}</i><b>${fmt(t.length)}</b><small>Con lesión ${fmt(t.filter(con).length)} · sin lesión ${fmt(t.length - t.filter(con).length)}</small></div>`;
+
+  const tile = (k, t) => { const c = t.filter(e => e.cl!=='SL').length; return `<div><i>${k}</i><b>${fmt(t.length)}</b><small>Con lesión ${fmt(c)} · sin lesión ${fmt(t.length-c)}</small></div>`; };
   $('esSub').textContent = `Según el registro de cada división · ${fmt(conReg.length)} de ${fmt(EV.divs.length)} con registro conectado${conReg.some(d => S.fu[d.c].caida) ? ' · hay registros con su última copia' : ''}`;
-  $('esKpi').innerHTML = tile(`${ref===DATA.hoy?'Hoy':'Día'} · ${DIAS[aF(ref).getUTCDay()]} ${ddmm(ref)}`, T.dia)
-    + tile(`Semana ${sem} · ${rangoTxt(lun,ref)}`, T.sem) + tile(`${Mes} · ${rangoTxt(m1,ref)}`, T.mes) + tile(`Año ${ano} · al ${corto(ref)}`, T.ano);
-
-  /* acumulado por día de la semana de referencia: mes y año parten de lo acumulado antes del lunes;
-     un día de la semana que cae en el mes o el año anterior va con raya */
-  let acS = 0, acM = tramo(m1, mas(lun,-1)).length, acA = tramo(a1, mas(lun,-1)).length, tr = '';
-  for (let x = lun; x <= ref; x = mas(x,1)){
-    const v = tramo(x,x).length; acS += v; if (x >= m1) acM += v; if (x >= a1) acA += v;
-    tr += `<tr${x===ref?' class="hoy"':''}><td>${DIAS[aF(x).getUTCDay()]} ${ddmm(x)}</td><td>${fmt(v)}</td><td>${fmt(acS)}</td><td>${x>=m1?fmt(acM):'—'}</td><td>${x>=a1?fmt(acA):'—'}</td></tr>`;
-  }
-  $('esDiasT').innerHTML = `Acumulado por día<small>semana ${sem}</small>`;
-  $('esDias').innerHTML = `<tr><th>Día</th><th>Del día</th><th>Acumulado semana</th><th>Acumulado mes</th><th>Acumulado año</th></tr>${tr}`;
-
-  /* acumulado por división: las que tienen registro conectado llevan cifras; las demás, su estado, sin rellenar */
-  const z = n => `<td${n?'':' class="z"'}>${fmt(n)}</td>`;
-  const filaU = (t, f, cls) => `<tr${cls?` class="${cls}"`:''}><td>${esc(t)}</td>${z(T.dia.filter(f).length)}${z(T.sem.filter(f).length)}${z(T.mes.filter(f).length)}${z(T.ano.filter(f).length)}${z(T.ano.filter(e => f(e) && con(e)).length)}</tr>`;
-  const sinReg = d => `<tr class="sr"><td>${esc(d.n)}</td><td colspan="5">${esc(d.st==='c' ? 'Registro sin lectura' : (EST[d.st]||EST.s)[1])}</td></tr>`;
-  $('esUniS').textContent = `al ${corto(ref)}`;
-  $('esUni').innerHTML = `<tr><th>División</th><th>Día</th><th>Semana ${sem}</th><th>${Mes}</th><th>Año ${ano}</th><th>Con lesión, año</th></tr>`
-    + EV.divs.filter(d => !eDiv || d.c===eDiv).map(d => S.fu[d.c] ? filaU(d.n, e => e.d===d.c) : sinReg(d)).join('')
-    + (eDiv ? '' : filaU('Total con registro conectado', () => true, 'tot'));
+  $('esKpi').innerHTML = [...K.tr, {t:'Año '+K.ano, s:'al '+corto(ref), a:K.a1, b:ref}].map(k => tile(`${k.t} · ${k.s}`, tramo(k.a,k.b))).join('');
+  $('esKpi').style.setProperty('grid-template-columns', `repeat(${K.tr.length+1},minmax(0,1fr))`, 'important');
 
   /* lista: con Hoy o Ayer se muestra la semana hasta ese día, como en el estatus diario; el día va resaltado */
-  const unDia = p.a===p.b, a = unDia ? lun : p.a;
-  const L = tramo(a, ref).sort((x,y) => y.f.localeCompare(x.f) || y.h.localeCompare(x.h));
-  $('esListaT').innerHTML = `${unDia?`Eventos significativos de la semana ${sem}`:'Eventos significativos del período'}<small>${rangoTxt(a,ref)} · ${fmt(L.length)} ${L.length===1?'evento':'eventos'}${unDia?` · ${fmt(T.dia.length)} del día`:''}</small>`;
+  const unDia = p.a===p.b, a = unDia ? K.lun : p.a;
+  const L = tramo(a, ref).sort((x,y) => y.f.localeCompare(x.f) || (y.h||'').localeCompare(x.h||''));
+  $('esListaT').innerHTML = `${unDia?`Eventos significativos de la semana ${K.sem}`:'Eventos significativos del período'}<small>${rangoTxt(a,ref)} · ${fmt(L.length)} ${L.length===1?'evento':'eventos'}${unDia?` · ${fmt(tramo(ref,ref).length)} del día`:''}</small>`;
   $('esLista').innerHTML = L.length ? L.map(e =>
-    `<div class="esf${unDia && e.f===ref?' dia':''}"><span class="cu">${DIAS[aF(e.f).getUTCDay()]} ${ddmm(e.f)}${e.h?' · '+e.h:''}</span><span class="un">${esc(nomb(e.d))}<small>${esc([e.rf || 'Sin RF', e.g].filter(Boolean).join(' · '))}</small></span><span class="cl ${e.cl}">${esc(e.et || ES_CL[e.cl])}</span><span class="tx">${esc(e.t || 'Sin descripción en el registro')}${e.lug?`<small>${esc(e.lug)}</small>`:''}</span><span class="nu">${esc(e.n||'')}</span></div>`
-  ).join('') : `<div class="vacioev">${conReg.length ? `Las divisiones con registro conectado no informan eventos significativos ${unDia?`en la semana ${sem}`:'en el período'}.` : 'Ninguna división tiene su registro conectado.'}</div>`;
-
-  /* nota: de dónde sale cada cifra, hasta qué fecha llega cada registro y quiénes no suman */
-  const fg = T.ano.filter(e => e.cl==='FG').length;
-  const fuentes = conReg.filter(d => !eDiv || d.c===eDiv).map(d => { const f = S.fu[d.c]; return `${d.n}, ${f.n} (leído el ${ddmm(f.leido)} a las ${f.leido.slice(11,16)}${f.caida?', última copia':''}; último registro del ${f.ult?corto(f.ult):'—'})`; });
-  const faltan = EV.divs.length - conReg.length;
-  $('esNota').textContent = [
-    'Esta sección muestra los eventos que cada división califica como significativos en su propio registro, que cada una mantiene al día.',
-    fuentes.length ? `Registros conectados: ${fuentes.join('; ')}.` : '',
-    !eDiv && faltan ? `Las otras ${fmt(faltan)} divisiones no tienen registro conectado y no suman a los totales.` : '',
-    'Se cuenta por la fecha del evento, con semanas de lunes a domingo; un evento con personas en más de una categoría se cuenta una vez, con la más grave.',
-    fg ? `Con lesión incluye ${fmt(fg)} ${fg===1?'evento con resultado fatal':'eventos con resultado fatal'} en el año.` : ''].filter(Boolean).join(' ');
+    `<div class="esf${unDia && e.f===ref?' dia':''}"><span class="cu">${DIAS[aF(e.f).getUTCDay()]} ${ddmm(e.f)}${e.h?' · '+esc(e.h):''}</span><span class="un">${esc(nomb(e.d))}<small>${esc([e.rf || 'Sin RF', e.g].filter(Boolean).join(' · '))}</small></span><span class="cl ${ES_CL[e.cl]?e.cl:''}">${esc(e.et || ES_CL[e.cl])}</span><span class="tx">${esc(e.t || 'Sin descripción en el registro')}${e.lug?`<small>${esc(e.lug)}</small>`:''}</span><span class="nu">${esc(e.n||'')}</span></div>`
+  ).join('') : `<div class="vacioev">${conReg.length ? `Sin eventos significativos ${unDia?`en la semana ${K.sem}`:'en el período'} en los registros conectados.` : 'Ninguna división tiene su registro conectado.'}</div>`;
 }
 
 /* ---------- navegación ---------- */
