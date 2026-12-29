@@ -503,6 +503,89 @@ body.pdf #vEventos .dcards{gap:10px;margin-bottom:8px}
 body.pdf .dcard .dp{padding-top:6px}
 .dcard.off .dv.sd{font-size:15px}
 #eDivNota:empty{display:none}
+/* ---------- eventos · resumen de lectura rápida ---------- */
+.er1{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:14px}
+.hero{background:var(--ink);color:#fff;border-radius:var(--r);padding:26px 28px;display:grid;gap:16px;align-content:start}
+.hero .k{font-size:12px;font-weight:500;color:#C7C7CC}
+.hero .hv{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.hero .hv b{font-family:var(--dato);font-variant-numeric:tabular-nums;font-size:76px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.hero .hv span{font-size:16px;color:#F2F2F7}
+.hero .hv span i{font-style:normal;font-family:var(--dato);font-weight:600}
+.hero .parcial{font-size:13px;line-height:1.45;color:#F2F2F7;border-left:2px solid var(--naranja);padding-left:12px;max-width:560px}
+.hero .parcial b{font-weight:600}
+.hero .cobt{font-size:11px;color:#C7C7CC;margin-bottom:-8px}
+.cob{display:flex;flex-wrap:wrap;gap:5px}
+.cob div{flex:1 1 0;min-width:max-content;border-radius:10px;padding:8px 8px 7px;text-align:center;background:rgba(255,255,255,.1)}
+.cob i{display:block;font-style:normal;font-family:var(--dato);font-size:11px;font-weight:600;color:#C7C7CC}
+.cob b{display:block;font-family:var(--dato);font-variant-numeric:tabular-nums;font-size:20px;font-weight:600;line-height:1.25}
+.cob small{display:block;font-size:10px;color:#C7C7CC;white-space:nowrap;min-height:14px}
+.cob .hay{background:#fff;color:var(--ink)}
+.cob .hay i,.cob .hay small{color:var(--ink2)}
+.cob .at{background:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.24)}
+.cob .sr{background:none;border:1px dashed rgba(255,255,255,.4)}
+.cmpk{display:grid;gap:6px;margin-top:12px}
+.cmpk div{background:var(--bg2);border-radius:10px;padding:9px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-items:center}
+.cmpk b{grid-column:2;grid-row:1/3}
+.cmpk i{display:block;font-style:normal;font-size:12px;font-weight:500;color:var(--ink)}
+.cmpk b{display:block;font-family:var(--dato);font-size:30px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
+.cmpk small{display:block;font-size:11px;color:var(--muted)}
+.cmpk small i{display:inline;font-family:var(--dato);font-weight:600;color:var(--ink2)}
+.m12t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:12px;font-weight:600;margin-top:18px}
+.m12t span{font-weight:400;color:var(--muted);font-size:11px;white-space:nowrap}
+.lc,.ls{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 5px 0 10px;vertical-align:-1px}
+.lc{background:var(--naranja)}.ls{background:var(--barra)}
+.m12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;margin-top:8px}
+.m12>div{display:grid;grid-template-rows:15px 72px auto;gap:3px;text-align:center}
+.m12 em{font-style:normal;font-family:var(--dato);font-variant-numeric:tabular-nums;font-size:11px;color:var(--ink2)}
+.m12 span{display:flex;flex-direction:column;justify-content:flex-end;gap:1px}
+.m12 span b{display:block;border-radius:2px}
+.m12 b.c{background:var(--naranja)}.m12 b.s{background:var(--barra)}
+.m12 i{font-style:normal;font-size:10px;color:var(--muted)}
+.m12 .act em,.m12 .act i{color:var(--ink);font-weight:600}
+.m12 .fut span{border-bottom:1px dashed var(--borde2)}
+#pES .esl{margin-top:0}
+#pES .esf{grid-template-columns:96px 132px 98px minmax(0,1fr)}
+.edt{width:100%;border-collapse:collapse;margin-top:10px}
+.edt th{font-size:11px;font-weight:500;color:var(--muted);text-align:right;padding:6px 10px;border-bottom:1px solid var(--borde2);white-space:nowrap;vertical-align:bottom}
+.edt th small{display:block;font-weight:400}
+.edt td{padding:9px 10px;border-bottom:1px solid var(--borde);text-align:right;font-family:var(--dato);font-variant-numeric:tabular-nums;font-size:14px}
+.edt th:first-child,.edt td:first-child{text-align:left;padding-left:0}
+.edt td.dn{font-family:var(--voz);font-weight:500;font-size:13px}
+.edt td.dn small{display:block;font-weight:400;font-size:11px;color:var(--muted)}
+.edt td.z,.edt .z{color:var(--muted)}
+.edt .b{width:32%;padding-right:0;text-align:left}
+.edt .tr{display:flex;gap:1px;height:10px}
+.edt .tr b{display:block;height:100%;border-radius:2px}
+.edt .tr b.c{background:var(--naranja)}.edt .tr b.s{background:var(--barra)}
+.edt tr.sr td{color:var(--muted)}
+.edt tr.sr td.vac{text-align:left;font-family:var(--voz);font-size:12px;border-bottom-style:dashed}
+.edt tr.sr td.dn{border-bottom-style:dashed;font-weight:400}
+.edt tr.tot td{font-weight:600;border-top:1px solid var(--ink);border-bottom:0}
+.edt.tfu td,.edt.tfu th{text-align:left;font-family:var(--voz);font-size:13px}
+.edt.tfu td.n{font-family:var(--dato)}
+.edt.tfu td:first-child:not(.dn){padding-left:10px}
+.edt.tfu .pill{margin-left:8px}
+.erep{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;margin-top:12px}
+.erep .rp{display:flex;align-items:center;gap:14px}
+.erep .rp b{font-family:var(--dato);font-variant-numeric:tabular-nums;font-size:44px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.erep .rp span{font-size:14px;font-weight:500}
+.erep .rp small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.erep .tr{display:flex;gap:2px;height:14px}
+.erep .tr b{display:block;height:100%;border-radius:3px;min-width:3px}
+.erep ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:10px;font-size:12px;color:var(--ink2)}
+.erep li i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.erep li b{font-family:var(--dato);font-variant-numeric:tabular-nums;font-weight:600;margin-left:6px;color:var(--ink)}
+.sinamb{background:repeating-linear-gradient(135deg,var(--borde2) 0 3px,var(--bg2) 3px 6px)}
+@media (max-width:980px){.er1,.erep{grid-template-columns:minmax(0,1fr)}.erep{gap:14px}#pES .esf{grid-template-columns:84px minmax(0,1fr) auto}}
+@media (max-width:640px){.hero{padding:20px 18px}.hero .hv b{font-size:60px}.cob div{flex-basis:28%}.edt .b,.edt .cl,.edt.tfu .le{display:none}.edt td,.edt th{padding-left:6px;padding-right:6px}.edt th{white-space:normal}}
+body.pdf #tFu{display:none!important}
+body.pdf .er1{grid-template-columns:minmax(0,7fr) minmax(0,5fr)!important}
+body.pdf .hero{padding:16px 20px;gap:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body.pdf .hero .hv b{font-size:56px}
+body.pdf #pES .esf{grid-template-columns:96px 132px 98px minmax(0,1fr)!important}
+body.pdf .edt td{padding-top:3px;padding-bottom:3px}
+body.pdf .edt td.dn small{display:inline;margin-left:8px}
+body.pdf .erep{margin-top:6px}
 .graf .col .m{background:var(--muted)}
 .ev .amb.M{background:var(--bg2);color:var(--ink2)}
 @media(max-width:900px){.efoco{grid-template-columns:1fr}.efoco .kpi .v{font-size:44px}}
@@ -576,7 +659,7 @@ body.pdf .dcard{cursor:default}
       <div><div class="tit">Seguridad corporativa</div><div class="sub">Gerencia Corporativa de Seguridad</div></div>
       <div class="seg prod" id="prod" role="group" aria-label="Sección del portal" hidden>
         <button type="button" data-prod="rit" aria-pressed="true">RIT</button>
-        <button type="button" data-prod="eventos" aria-pressed="false">Eventos<span class="obra">En construcción</span></button>
+        <button type="button" data-prod="eventos" aria-pressed="false">Eventos</button>
       </div>
       <button class="btn pdfb" id="pdf" type="button" title="Genera un PDF de la vista que estás mirando, con el período elegido"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6V2.5h8V6M4 11.5H2.5v-5h11v5H12M4.5 9.5h7v4h-7z"/></svg><span>Generar PDF</span></button>
       <div class="act">Actualizado<b id="actualizado" class="num"></b></div>
@@ -715,9 +798,8 @@ body.pdf .dcard{cursor:default}
     <!-- eventos reportados por las divisiones -->
     <section id="vEventos" style="display:grid;gap:22px" hidden>
       <div class="cab">
-        <div class="linea"><div class="eyebrow" id="eRango"></div><span class="obra">En construcción</span></div>
+        <div class="linea"><div class="eyebrow" id="eRango"></div></div>
         <h2>Eventos reportados</h2>
-        <p class="intro">Eventos que cada división registra en su propio sistema, reunidos aquí cada 2 horas.</p>
       </div>
       <div class="periodo">
         <div class="seg" id="ePer" role="group" aria-label="Período">
@@ -741,20 +823,33 @@ body.pdf .dcard{cursor:default}
         <button type="button" role="tab" data-t="res" aria-selected="true">Resumen</button>
         <button type="button" role="tab" data-t="div" aria-selected="false">Divisiones</button>
         <button type="button" role="tab" data-t="det" aria-selected="false">Detalle</button>
+        <button type="button" role="tab" data-t="fu" aria-selected="false">Fuentes</button>
       </div>
       <div class="etab" id="tRes">
-        <div class="efoco" id="eFoco"></div>
-        <div class="panel" id="pES">
-          <div class="secc"><h3>Eventos significativos</h3><span id="esSub"></span></div>
-          <div class="es4" id="esKpi"></div>
-          <div class="esl"><h4 id="esListaT"></h4><div id="esLista"></div></div>
+        <div class="er1" id="eR1">
+          <div class="hero" id="eFoco"></div>
+          <div class="panel">
+            <div class="secc"><h3>Comparación</h3><span>Eventos significativos</span></div>
+            <div class="cmpk" id="esKpi"></div>
+            <div id="esMes"></div>
+          </div>
         </div>
-        <p class="nota" id="eNota"></p>
+        <div class="panel" id="pES">
+          <div class="secc"><h3 id="esListaT"></h3><span id="esListaS"></span></div>
+          <div class="esl" id="esLista"></div>
+        </div>
+        <div class="panel" id="pEsDiv">
+          <div class="secc"><h3>Por división</h3><span>Eventos significativos</span></div>
+          <div id="esDiv"></div>
+        </div>
+        <div class="panel" id="pRep">
+          <div class="secc"><h3>Eventos reportados</h3><span id="eRepSub"></span></div>
+          <div class="erep" id="eRep"></div>
+        </div>
       </div>
       <div class="etab" id="tDiv" hidden>
         <div class="secc"><h3>Divisiones</h3><span id="eDivSub"></span></div>
         <div class="dcards" id="eDivs"></div>
-        <p class="nota" id="eDivNota"></p>
       </div>
       <div class="etab" id="tDet" hidden>
         <div class="secc">
@@ -795,6 +890,14 @@ body.pdf .dcard{cursor:default}
           <div class="evs" id="eLista"></div>
           <button class="btn masbtn" id="eMas" type="button" hidden>Ver más</button>
         </div>
+      </div>
+      <div class="etab" id="tFu" hidden>
+        <div class="panel">
+          <div class="secc"><h3>Registros de cada división</h3><span>Se leen cada 2 horas</span></div>
+          <div id="eFu"></div>
+        </div>
+        <p class="nota" id="eNota"></p>
+        <p class="nota" id="eDivNota"></p>
       </div>
     </section>
     <p class="nota" id="notaG">Las cifras dependen de cuándo cada división carga su sistema: un día que aún no se carga aparece vacío y se completa en las actualizaciones siguientes. Si una fuente tiene datos desde después del 1 de enero, el total del año cubre solo desde esa fecha.</p>
@@ -1332,7 +1435,7 @@ function pdfPreparar(){
   if (!DATA || document.body.classList.contains('pdf')) return;
   const enEv = producto==='eventos' && !!EV, enCierre = !enEv && seccion==='cierre' && !vista;
   let filtro, pS = null;
-  if (enEv){ const p = ePeriodos()[ePer], d = eDiv && EV.divs.find(x => x.c===eDiv); pS = `${p.t} · ${rangoTxt(p.a,p.b)}`; filtro = `${eCon().length} de ${EV.divs.length} divisiones con registro conectado${d ? ' · detalle de '+d.n : ''}`; }
+  if (enEv){ const p = ePeriodos()[ePer], d = eDiv && EV.divs.find(x => x.c===eDiv); pS = `${p.t} · ${rangoTxt(p.a,p.b)}`; const sr = EV.divs.filter(x => x.st!=='c').map(x => x.n); filtro = `${sr.length ? 'Sin registro: '+listaY(sr) : 'Todas las divisiones'}${d ? ' · detalle de '+d.n : ''}`; }
   else if (enCierre) filtro = 'Cierre de turno de fin de semana';
   else { const p = periodos()[periodo], d = vista && DATA.divs[idxDiv(vista)]; filtro = `${p.t} · ${rangoTxt(p.a,p.b)} · ${d ? d.n : 'todas las divisiones'}`; }
   const f = DATA.act, sem = semISO(DATA.hoy);
@@ -1445,7 +1548,7 @@ function eventos(){
   document.querySelectorAll('#ePer button').forEach(b => b.setAttribute('aria-pressed', b.dataset.e===ePer));
   document.querySelectorAll('#eAmb button').forEach(b => b.setAttribute('aria-pressed', b.dataset.a===eAmb));
   document.querySelectorAll('#eTabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t===eTab));
-  for (const [t, id] of [['res','tRes'], ['div','tDiv'], ['det','tDet']]) $(id).hidden = eTab!==t;
+  for (const [t, id] of [['res','tRes'], ['div','tDiv'], ['det','tDet'], ['fu','tFu']]) $(id).hidden = eTab!==t;
   $('eFechas').hidden = ePer!=='rango';
   $('eDesde').value = eRango.a; $('eHasta').value = eRango.b;
   $('eRango').textContent = p.t+' · '+rangoTxt(p.a,p.b);
@@ -1462,13 +1565,18 @@ function eventos(){
     porDiv.set(d.c, {fs, inf, c});
     if (inf){ infAmb.push(d.n); nAmb += fs.length; for (const k in c) cA[k] += c[k]; }
   }
-  const kp = (cls, k, v, d, dl) => `<div class="kpi${cls}"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div>${dl?`<div class="dl">${dl}</div>`:''}</div>`;
-  const otros = K.tr.filter(k => !(k.a===p.a && k.b===p.b)).map(k => `${k.t} ${fmt(cuenta(EV.r, null, k.a, k.b, e => conSet.has(e.d)))}`);
-  const resto = ['R','A','M','N'].filter(k => cA[k] || k==='R' || k==='A').map(k => `${k==='N'?'Sin ámbito':AMB[k]} ${fmt(cA[k])}`);
-  $('eFoco').innerHTML = kp(' principal', `Eventos reportados · ${p.t} · ${rangoTxt(p.a,p.b)}`, fmt(todo.length), otros.join(' · ') || '&nbsp;', `${con.length} de ${EV.divs.length} divisiones con registro conectado`)
-    + (infAmb.length
-      ? kp('', 'Relacionados a las personas', `${fmt(cA.P)}<small>de ${fmt(nAmb)} con ámbito informado</small>`, resto.join(' · '), `Ámbito informado por ${esc(listaY(infAmb))}`)
-      : kp('', 'Relacionados a las personas', '—', 'Ningún registro conectado informa ámbito', ''));
+  /* eventos reportados: van segundos; primero los relacionados a las personas y después el resto por ámbito */
+  {
+    const N = todo.length, sinA = N - (cA.P+cA.R+cA.A+cA.M);
+    const segs = [['P','Personas','background:var(--naranja)'], ['R','Procesos','background:var(--teal)'], ['A','Activos','background:var(--borde2)'], ['M','Medio ambiente','background:var(--muted)']].map(([k,t,c]) => [t, cA[k], c, '']).filter((x,i) => x[1] || i<3);
+    if (sinA) segs.push(['Sin ámbito informado', sinA, '', 'sinamb']);
+    const atrE = con.filter(d => { const u = EV.fu.filter(f => f.d===d.c && f.cuenta).map(f => f.ult).filter(Boolean).sort().pop(); return !(u && u >= p.a); }).length;
+    const LET = ['','una división no tiene','dos divisiones no tienen','tres divisiones no tienen','cuatro divisiones no tienen','cinco divisiones no tienen','seis divisiones no tienen','siete divisiones no tienen','ocho divisiones no tienen','nueve divisiones no tienen'];
+    $('eRepSub').textContent = `${p.t} · ${rangoTxt(p.a,p.b)}${atrE ? ` · cifra parcial: ${LET[atrE] || atrE+' divisiones no tienen'} registros ${p.a===p.b?'del':'desde el'} ${ddmm(p.a)}` : ''}`;
+    $('eRep').innerHTML = !N ? '<div class="vacioev" style="grid-column:1/-1">Sin eventos reportados en el período.</div>'
+      : `<div class="rp"><b>${fmt(infAmb.length ? cA.P : N)}</b><span>${infAmb.length ? 'relacionados a las personas' : 'eventos reportados'}<small>${infAmb.length ? `de ${fmt(N)} eventos reportados` : 'Ningún registro informa ámbito'}</small></span></div>`
+      + (infAmb.length ? `<div><div class="tr">${segs.filter(s => s[1]).map(([t,n,c,k]) => `<b class="${k}" style="width:${n*100/N}%;${c}" title="${t}: ${fmt(n)}"></b>`).join('')}</div><ul>${segs.map(([t,n,c,k]) => `<li><i class="${k}" style="${c}"></i>${t}<b>${fmt(n)}</b></li>`).join('')}</ul></div>` : '');
+  }
 
   /* 2 · divisiones: una tarjeta por división con sus eventos, sus significativos, el ámbito y la calificación de su registro */
   const grupo = x => {
@@ -1485,9 +1593,9 @@ function eventos(){
   $('eDivs').innerHTML = EV.divs.map((d,i) => [d,i]).sort((x,y) => orden[x[0].st]-orden[y[0].st] || x[1]-y[1]).map(([d]) => {
     let [cls, txt] = EST[d.st] || EST.s;
     if (d.st==='c'){ const e2 = eEstado(d); cls = e2[0]; txt = e2[1]; }
-    const cab = `<div class="dh"><b>${esc(d.c)}</b><span>${esc(d.n)}</span><span class="pill ${cls}">${txt}</span></div>`;
+    const cab = `<div class="dh"><b>${esc(d.c)}</b><span>${esc(d.n)}</span>${cls==='ok' ? '' : `<span class="pill ${cls}">${txt}</span>`}</div>`;
     if (d.st!=='c'){
-      const pie = d.st==='h' && d.hist ? `Registro histórico: ${fmt(d.hist.n)} registros entre ${mesAno(d.hist.desde)} y ${mesAno(d.hist.hasta)}.` : d.st==='x' ? 'La fuente no respondió en la última actualización.' : (d.txt||'');
+      const pie = d.st==='h' && d.hist ? `Registro histórico: ${fmt(d.hist.n)} registros entre ${mesAno(d.hist.desde)} y ${mesAno(d.hist.hasta)}.` : d.st==='x' ? 'La fuente no respondió en la última actualización.' : '';
       return `<div class="dcard off">${cab}<div class="dv sd">Sin dato</div>${pie?`<div class="dp">${esc(pie)}</div>`:''}</div>`;
     }
     const fus = EV.fu.filter(f => f.d===d.c && f.cuenta);
@@ -1504,10 +1612,10 @@ function eventos(){
       if (sueltas) notasCal.push(`${d.n}: ${fmt(sueltas)} ${sueltas===1?'fila no se pudo agrupar y se cuenta':'filas no se pudieron agrupar y se cuentan'} por separado.`);
     }
     const reg = fus.length ? `${fus.map(f => f.n).join(' · ')}${ult ? ' · último registro '+ddmm(ult) : ''}` : 'Sin lectura de su registro';
-    const regEs = fs && !fus.some(f => f.n===fs.n) ? `<small>${esc(fs.n)}${fs.ult?', al '+ddmm(fs.ult):''}</small>` : '';
-    const sig = fs ? `<div class="dm">${celda(esc(p.t), fmt(cuenta(esR, d.c, p.a, p.b)))}${celda('Año '+K.ano, fmt(cuenta(esR, d.c, K.a1, K.ref)))}${celda('Con lesión, año', fmt(cuenta(esR, d.c, K.a1, K.ref, lesion)))}</div>` : '<div class="sd">Sin registro de significativos</div>';
-    return `<button type="button" class="dcard" data-ed="${esc(d.c)}" aria-pressed="${eDiv===d.c}">${cab2}<div class="dv">${fmt(q.fs.length)}<small>eventos</small></div>`
-      + `<div class="db"><h5>Eventos significativos${regEs}</h5>${sig}</div><div class="db"><h5>Ámbito</h5>${amb}</div><div class="db"><h5>Calificación</h5>${cal}</div><div class="dp">${esc(reg)}</div></button>`;
+    const regEs = fs && fs.ult ? `<small>registro al ${ddmm(fs.ult)}</small>` : '', llegaEv = !!ult && ult >= p.a, llegaEs = !!(fs && fs.ult && fs.ult >= p.a);
+    const sig = fs ? `<div class="dm">${celda(esc(p.t), llegaEs ? fmt(cuenta(esR, d.c, p.a, p.b)) : null)}${celda('Año '+K.ano, fmt(cuenta(esR, d.c, K.a1, K.ref)))}${celda('Con lesión, año', fmt(cuenta(esR, d.c, K.a1, K.ref, lesion)))}</div>` : '<div class="sd">Sin registro de significativos</div>';
+    return `<button type="button" class="dcard" data-ed="${esc(d.c)}" aria-pressed="${eDiv===d.c}">${cab2}<div class="dv">${llegaEv ? fmt(q.fs.length) : '—'}<small>${llegaEv ? (q.fs.length===1 ? 'evento' : 'eventos') : ult ? 'registro al '+ddmm(ult) : 'sin lectura'}</small></div>`
+      + `<div class="db"><h5>Eventos significativos${regEs}</h5>${sig}</div><div class="db"><h5>Ámbito</h5>${amb}</div><div class="db"><h5>Calificación</h5>${cal}</div></button>`;
   }).join('');
   $('eDivNota').textContent = ['Ámbito y calificación son los que anota cada división en su registro.', fatales ? `Significativo con lesión incluye ${fmt(fatales)} con resultado fatal.` : '', ...notasCal].filter(Boolean).join(' ');
 
@@ -1544,6 +1652,13 @@ function eventos(){
     const fila = (color, nombre, v) => `<li><i style="background:${color}"></i>${nombre}<b>${fmt(v)}</b><small>${pct(v,n)}%</small></li>`;
     $('eDona').innerHTML = n ? `<div class="aro" style="background:conic-gradient(var(--borde2) 0 ${gE}%, var(--teal) ${gE}% ${gE+gC}%, var(--bg2) ${gE+gC}% 100%)"><div><span>${fmt(n)}<small>eventos</small></span></div></div><ul>${fila('var(--borde2)','Empresas contratistas',t.E)}${fila('var(--teal)','Codelco',t.C)}${t.S?fila('var(--bg2)','Sin dato',t.S):''}</ul>` : '<div class="mas">Sin eventos en el período</div>';
   }
+
+  /* fuentes: qué registro se lee de cada división y hasta dónde llega */
+  $('eFu').innerHTML = '<table class="edt tfu"><tr><th>División</th><th>Registro</th><th>Último registro</th><th class="le">Leído</th><th class="le">Informa</th></tr>' + EV.divs.map(d => {
+    const fus = EV.fu.filter(f => f.d===d.c);
+    if (!fus.length) return `<tr class="sr"><td class="dn">${esc(d.n)}</td><td class="vac" colspan="4">${esc((EST[d.st] || EST.s)[1])}${d.txt ? ' · '+esc(d.txt) : ''}</td></tr>`;
+    return fus.map((f,i) => `<tr>${i ? '' : `<td class="dn" rowspan="${fus.length}">${esc(d.n)}</td>`}<td>${esc(f.n)}</td><td class="n">${f.ult ? ddmm(f.ult) : '—'}</td><td class="n le">${f.leido ? ddmm(f.leido)+' · '+f.leido.slice(11,16) : '—'}${f.caida || !f.ok ? '<span class="pill viejo">Última copia</span>' : ''}</td>${i ? '' : `<td class="le" rowspan="${fus.length}">${[d.amb ? 'Ámbito' : '', d.calfu ? (d.amb ? 'calificación' : 'Calificación') : ''].filter(Boolean).join(' y ') || '—'}</td>`}</tr>`).join('');
+  }).join('') + '</table>';
 
   /* nota del resumen: cómo se cuenta y por qué un evento reciente puede no figurar todavía como significativo */
   const fg = esR.filter(e => e.cl==='FG' && e.f>=K.a1 && e.f<=K.ref).length;
@@ -1605,26 +1720,65 @@ $('eBajar').onclick = () => {
 /* ---------- eventos significativos: lo que cada división califica así en su propio registro ---------- */
 const ES_CL = {SL:'Sin lesión', CL:'Con lesión', FG:'Fatal'};
 function esPintar(p, K){
-  const S = EV.es, el = $('pES');
-  if (!S || !Array.isArray(S.r) || !S.fu){ el.hidden = true; return; }
-  el.hidden = false;
-  const ref = K.ref, nomb = c => (EV.divs.find(d => d.c===c) || {}).n || c;
-  const conReg = EV.divs.filter(d => S.fu[d.c]);
-  const R = S.r.filter(e => S.fu[e.d]);
-  const tramo = (a,b) => R.filter(e => e.f>=a && e.f<=b);
+  const S = EV.es, ok = !!(S && Array.isArray(S.r) && S.fu);
+  for (const id of ['eR1','pES','pEsDiv']) $(id).hidden = !ok;
+  if (!ok) return;
+  const ref = K.ref, R = S.r.filter(e => S.fu[e.d]);
+  const tramo = (a,b,c) => R.filter(e => e.f>=a && e.f<=b && (!c || e.d===c));
+  const les = t => t.filter(e => e.cl!=='SL').length;
+  const clTxt = t => { const c = les(t); return `Con lesión <i>${fmt(c)}</i> · sin lesión <i>${fmt(t.length-c)}</i>`; };
+  /* el registro de una división «llega» a un tramo si su último registro cae en él o después; si no llega, no se sabe y no se cuenta como cero */
+  const llega = (c, a) => { const f = S.fu[c]; return !!(f && f.ult && f.ult >= a); };
+  const conReg = EV.divs.filter(d => S.fu[d.c]), sinReg = EV.divs.filter(d => !S.fu[d.c]);
+  const LETRAS = ['ninguna','una','dos','tres','cuatro','cinco','seis','siete','ocho','nueve'], may = s => s[0].toUpperCase()+s.slice(1);
 
-  const tile = (k, t) => { const c = t.filter(e => e.cl!=='SL').length; return `<div><i>${k}</i><b>${fmt(t.length)}</b><small>Con lesión ${fmt(c)} · sin lesión ${fmt(t.length-c)}</small></div>`; };
-  $('esSub').textContent = `Según el registro de cada división · ${fmt(conReg.length)} de ${fmt(EV.divs.length)} con registro conectado${conReg.some(d => S.fu[d.c].caida) ? ' · hay registros con su última copia' : ''}`;
-  $('esKpi').innerHTML = [...K.tr, {t:'Año '+K.ano, s:'al '+corto(ref), a:K.a1, b:ref}].map(k => tile(`${k.t} · ${k.s}`, tramo(k.a,k.b))).join('');
-  $('esKpi').style.setProperty('grid-template-columns', `repeat(${K.tr.length+1},minmax(0,1fr))`, 'important');
+  /* 1 · la respuesta: significativos del período, con qué divisiones cubre la cifra */
+  const alDia = conReg.filter(d => llega(d.c, p.a)), atras = conReg.filter(d => !llega(d.c, p.a));
+  const T = tramo(p.a, p.b), partes = [];
+  if (alDia.length && atras.length) partes.push(`${LETRAS[atras.length] || fmt(atras.length)} ${atras.length===1?'división no tiene':'divisiones no tienen'} registros ${p.a===p.b?'del':'desde el'} ${ddmm(p.a)}`);
+  if (!alDia.length && conReg.length) partes.push(`ningún registro llega todavía al ${ddmm(p.a)}`);
+  if (sinReg.length) partes.push(`${listaY(sinReg.map(d => d.n))} no ${sinReg.length===1?'tiene':'tienen'} registro conectado`);
+  const ch = (cls, d, v, s) => `<div class="${cls}" title="${esc(d.n)}"><i>${esc(d.c)}</i><b>${v}</b><small>${s}</small></div>`;
+  const chips = [
+    ...alDia.map(d => { const t = T.filter(e => e.d===d.c), c = les(t); return [t.length, ch(t.length?'hay':'', d, fmt(t.length), !t.length ? '' : c ? `con lesión ${fmt(c)}` : 'sin lesión')]; }).sort((x,y) => y[0]-x[0]).map(x => x[1]),
+    ...atras.slice().sort((x,y) => (S.fu[y.c].ult||'').localeCompare(S.fu[x.c].ult||'')).map(d => ch('at', d, '—', S.fu[d.c].ult ? 'al '+ddmm(S.fu[d.c].ult) : 'sin lectura')),
+    ...sinReg.map(d => ch('sr', d, '—', 'sin registro'))];
+  $('eFoco').innerHTML = `<div class="k">Eventos significativos · ${p.t} · ${rangoTxt(p.a,p.b)}</div>`
+    + `<div class="hv"><b>${alDia.length ? fmt(T.length) : '—'}</b><span>${!alDia.length ? 'Sin registros del período todavía' : T.length ? clTxt(T) : 'Ninguno registrado'}</span></div>`
+    + (partes.length ? `<div class="parcial">${alDia.length ? '<b>Cifra parcial:</b> '+partes.join('; ') : may(partes.join('; '))}.</div>` : '')
+    + `<div class="cobt">Por división, en el período</div><div class="cob">${chips.join('')}</div>`;
 
-  /* lista: con Hoy o Ayer se muestra la semana hasta ese día, como en el estatus diario; el día va resaltado */
-  const unDia = p.a===p.b, a = unDia ? K.lun : p.a;
+  /* 2 · comparación: semana, mes y año hasta el día de referencia, y el año mes a mes */
+  const cmp = [{t:'Semana '+K.sem, s:rangoTxt(K.lun,ref), a:K.lun, b:ref}, {t:K.Mes, s:rangoTxt(K.m1,ref), a:K.m1, b:ref}, {t:'Año '+K.ano, s:'al '+corto(ref), a:K.a1, b:ref}].filter(k => !(k.a===p.a && k.b===p.b));
+  $('esKpi').innerHTML = cmp.map(k => { const t = tramo(k.a,k.b); return `<div><i>${k.t} · ${k.s}</i><small>${t.length ? clTxt(t) : 'Ninguno registrado'}${conReg.some(d => !llega(d.c, k.a)) ? ' · parcial' : ''}</small><b>${fmt(t.length)}</b></div>`; }).join('');
+  const mesN = +ref.slice(5,7), M = [...Array(12)].map((_,i) => { const t = R.filter(e => e.f.slice(0,7)===K.ano+'-'+String(i+1).padStart(2,'0') && e.f<=ref); return {n:t.length, c:les(t)}; });
+  const tope = Math.max(1, ...M.map(m => m.n)), INI = 'EFMAMJJASOND';
+  $('esMes').innerHTML = `<div class="m12t">Año ${K.ano}, mes a mes<span><i class="lc"></i>Con lesión<i class="ls"></i>Sin lesión</span></div><div class="m12">`
+    + M.map((m,i) => i < mesN
+      ? `<div class="${i===mesN-1?'act':''}" title="${MESES_L[i]}: ${fmt(m.n)} · con lesión ${fmt(m.c)}"><em>${fmt(m.n)}</em><span><b class="s" style="height:${(m.n-m.c)*100/tope}%"></b><b class="c" style="height:${m.c*100/tope}%"></b></span><i>${INI[i]}</i></div>`
+      : `<div class="fut"><em></em><span></span><i>${INI[i]}</i></div>`).join('') + '</div>';
+
+  /* 3 · cuáles son: con Hoy o Ayer se muestra la semana hasta ese día, como en el estatus diario; el día va resaltado */
+  const unDia = p.a===p.b, a = unDia ? K.lun : p.a, nomb = c => (EV.divs.find(d => d.c===c) || {}).n || c;
   const L = tramo(a, ref).sort((x,y) => y.f.localeCompare(x.f) || (y.h||'').localeCompare(x.h||''));
-  $('esListaT').innerHTML = `${unDia?`Eventos significativos de la semana ${K.sem}`:'Eventos significativos del período'}<small>${rangoTxt(a,ref)} · ${fmt(L.length)} ${L.length===1?'evento':'eventos'}${unDia?` · ${fmt(tramo(ref,ref).length)} del día`:''}</small>`;
+  $('esListaT').textContent = unDia ? `Eventos significativos de la semana ${K.sem}` : 'Eventos significativos del período';
+  $('esListaS').textContent = `${rangoTxt(a,ref)} · ${fmt(L.length)} ${L.length===1?'evento':'eventos'}${unDia?` · ${fmt(tramo(ref,ref).length)} del día`:''}`;
+  $('pES').hidden = !L.length;
   $('esLista').innerHTML = L.length ? L.map(e =>
-    `<div class="esf${unDia && e.f===ref?' dia':''}"><span class="cu">${DIAS[aF(e.f).getUTCDay()]} ${ddmm(e.f)}${e.h?' · '+esc(e.h):''}</span><span class="un">${esc(nomb(e.d))}<small>${esc([e.rf || 'Sin RF', e.g].filter(Boolean).join(' · '))}</small></span><span class="cl ${ES_CL[e.cl]?e.cl:''}">${esc(e.et || ES_CL[e.cl])}</span><span class="tx">${esc(e.t || 'Sin descripción en el registro')}${e.lug?`<small>${esc(e.lug)}</small>`:''}</span><span class="nu">${esc(e.n||'')}</span></div>`
-  ).join('') : `<div class="vacioev">${conReg.length ? `Sin eventos significativos ${unDia?`en la semana ${K.sem}`:'en el período'} en los registros conectados.` : 'Ninguna división tiene su registro conectado.'}</div>`;
+    `<div class="esf${unDia && e.f===ref?' dia':''}"><span class="cu">${DIAS[aF(e.f).getUTCDay()]} ${ddmm(e.f)}${e.h?' · '+esc(e.h):''}</span><span class="un">${esc(nomb(e.d))}<small>${esc([e.rf || 'Sin RF', e.g].filter(Boolean).join(' · '))}</small></span><span class="cl ${ES_CL[e.cl]?e.cl:''}">${esc(e.et || ES_CL[e.cl])}</span><span class="tx">${esc(e.t || 'Sin descripción en el registro')}${e.lug?`<small>${esc(e.lug)}</small>`:''}</span></div>`
+  ).join('') : `<div class="vacioev">Sin eventos significativos registrados ${unDia?`en la semana ${K.sem}`:'en el período'}.</div>`;
+
+  /* 4 · qué división tuvo qué: período, semana, mes y año; una raya donde el registro no llega */
+  const cols = [{t:p.t, s:rangoTxt(p.a,p.b), a:p.a, b:p.b}, ...cmp].sort((x,y) => y.a.localeCompare(x.a) || x.b.localeCompare(y.b));
+  const anio = conReg.map(d => [d, tramo(K.a1, ref, d.c)]).sort((x,y) => y[1].length-x[1].length), maxA = Math.max(1, ...anio.map(x => x[1].length));
+  const raya = '<td class="z">—</td>';
+  $('esDiv').innerHTML = `<table class="edt"><tr><th>División</th>${cols.map(eTh).join('')}<th class="cl">Con lesión<small>año ${K.ano}</small></th><th class="b">Año ${K.ano}<i class="lc"></i>con lesión<i class="ls"></i>sin lesión</th></tr>`
+    + anio.map(([d, ta]) => { const f = S.fu[d.c], c = les(ta);
+      return `<tr><td class="dn">${esc(d.n)}${llega(d.c, p.a) ? '' : `<small>Registro al ${f.ult ? ddmm(f.ult) : '—'}</small>`}</td>`
+        + cols.map(k => llega(d.c, k.a) ? eZ(tramo(k.a,k.b,d.c).length) : raya).join('')
+        + `<td class="cl${c?'':' z'}">${fmt(c)}</td><td class="b"><div class="tr" title="Con lesión ${fmt(c)} · sin lesión ${fmt(ta.length-c)}"><b class="c" style="width:${c*100/maxA}%"></b><b class="s" style="width:${(ta.length-c)*100/maxA}%"></b></div></td></tr>`; }).join('')
+    + sinReg.map(d => `<tr class="sr"><td class="dn">${esc(d.n)}</td><td class="vac" colspan="${cols.length+2}">Sin registro conectado</td></tr>`).join('')
+    + `<tr class="tot"><td>Total registrado</td>${cols.map(k => conReg.some(d => llega(d.c, k.a)) ? `<td>${fmt(tramo(k.a,k.b).length)}</td>` : raya).join('')}<td class="cl">${fmt(les(tramo(K.a1, ref)))}</td><td class="b"></td></tr></table>`;
 }
 
 /* ---------- navegación ---------- */
