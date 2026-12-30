@@ -1499,7 +1499,8 @@ const sinTilde = s => (s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase
 const mesAno = f => f.slice(5,7)+'-'+f.slice(0,4);
 function eEstado(d){
   const fus = EV.fu.filter(f => f.d===d.c);
-  const viejas = fus.filter(f => f.caida || !f.ok || (f.leido && (Date.parse(DATA.act) - Date.parse(f.leido)) / 36e5 > 6));
+  if (fus.length && fus.every(f => f.man && f.ok)) return ['pend', 'Histórico · carga manual'];
+  const viejas = fus.filter(f => f.caida || !f.ok || (!f.man && f.leido && (Date.parse(DATA.act) - Date.parse(f.leido)) / 36e5 > 6));
   return !viejas.length ? EST.c : ['viejo', viejas.length===fus.length ? 'Última copia leída' : 'Lectura parcial'];
 }
 const eCon = () => EV.divs.filter(d => d.st==='c');
@@ -1601,7 +1602,7 @@ function eventos(){
     const fus = EV.fu.filter(f => f.d===d.c && f.cuenta);
     const cab2 = fus.length ? cab : `<div class="dh"><b>${esc(d.c)}</b><span>${esc(d.n)}</span><span class="pill viejo">Sin lectura</span></div>`;
     const q = porDiv.get(d.c), ult = fus.map(f => f.ult).filter(Boolean).sort().pop(), fs = S && S.fu[d.c];
-    const amb = q.inf ? `<div class="dm">${['P','R','A','M','N'].filter(k => q.c[k] || 'PRA'.includes(k)).map(k => celda(k==='N'?'Sin ámbito':AMB[k], fmt(q.c[k]))).join('')}</div>` : '<div class="sd">Su registro no informa ámbito</div>';
+    const amb = d.alc ? `<div class="sd">${esc(d.alc)}</div>` : q.inf ? `<div class="dm">${['P','R','A','M','N'].filter(k => q.c[k] || 'PRA'.includes(k)).map(k => celda(k==='N'?'Sin ámbito':AMB[k], fmt(q.c[k]))).join('')}</div>` : '<div class="sd">Su registro no informa ámbito</div>';
     let cal = '<div class="sd">Su registro no trae calificación</div>';
     if (d.calfu){
       const cs = EV.cal.filter(x => x.d===d.c && x.f>=p.a && x.f<=p.b), k = {ESCL:0, ESSL:0, CTP:0, STP:0}, otras = [], sueltas = cs.filter(x => x.s).length;
@@ -1621,7 +1622,7 @@ function eventos(){
 
   /* 3 · detalle: todas las conectadas o una división */
   const dSel = eDiv ? EV.divs.find(d => d.c===eDiv) : null;
-  $('eDetTit').textContent = dSel ? 'Detalle · '+dSel.n : 'Detalle · divisiones conectadas';
+  $('eDetTit').textContent = dSel ? 'Detalle · '+dSel.n : 'Detalle · divisiones con registro';
   $('eDivSeg').hidden = con.length < 2;
   $('eDivSeg').innerHTML = [['', 'Todas'], ...con.map(d => [d.c, d.c])].map(([c,t]) => `<button type="button" data-ed="${esc(c)}" aria-pressed="${(eDiv||'')===c}">${esc(t)}</button>`).join('');
   {
@@ -1657,7 +1658,7 @@ function eventos(){
   $('eFu').innerHTML = '<table class="edt tfu"><tr><th>División</th><th>Registro</th><th>Último registro</th><th class="le">Leído</th><th class="le">Informa</th></tr>' + EV.divs.map(d => {
     const fus = EV.fu.filter(f => f.d===d.c);
     if (!fus.length) return `<tr class="sr"><td class="dn">${esc(d.n)}</td><td class="vac" colspan="4">${esc((EST[d.st] || EST.s)[1])}${d.txt ? ' · '+esc(d.txt) : ''}</td></tr>`;
-    return fus.map((f,i) => `<tr>${i ? '' : `<td class="dn" rowspan="${fus.length}">${esc(d.n)}</td>`}<td>${esc(f.n)}</td><td class="n">${f.ult ? ddmm(f.ult) : '—'}</td><td class="n le">${f.leido ? ddmm(f.leido)+' · '+f.leido.slice(11,16) : '—'}${f.caida || !f.ok ? '<span class="pill viejo">Última copia</span>' : ''}</td>${i ? '' : `<td class="le" rowspan="${fus.length}">${[d.amb ? 'Ámbito' : '', d.calfu ? (d.amb ? 'calificación' : 'Calificación') : ''].filter(Boolean).join(' y ') || '—'}</td>`}</tr>`).join('');
+    return fus.map((f,i) => `<tr>${i ? '' : `<td class="dn" rowspan="${fus.length}">${esc(d.n)}</td>`}<td>${esc(f.n)}</td><td class="n">${f.ult ? ddmm(f.ult) : '—'}</td><td class="n le">${f.man && f.ok ? 'Archivo del '+ddmm(f.leido)+'<span class="pill pend">Carga manual</span>' : (f.leido ? ddmm(f.leido)+' · '+f.leido.slice(11,16) : '—')+(f.caida || !f.ok ? '<span class="pill viejo">Última copia</span>' : '')}</td>${i ? '' : `<td class="le" rowspan="${fus.length}">${[d.amb && !d.alc ? 'Ámbito' : '', d.calfu ? (d.amb && !d.alc ? 'calificación' : 'Calificación') : ''].filter(Boolean).join(' y ') || '—'}</td>`}</tr>`).join('');
   }).join('') + '</table>';
 
   /* nota del resumen: cómo se cuenta y por qué un evento reciente puede no figurar todavía como significativo */
@@ -1737,7 +1738,7 @@ function esPintar(p, K){
   const T = tramo(p.a, p.b), partes = [];
   if (alDia.length && atras.length) partes.push(`${LETRAS[atras.length] || fmt(atras.length)} ${atras.length===1?'división no tiene':'divisiones no tienen'} registros ${p.a===p.b?'del':'desde el'} ${ddmm(p.a)}`);
   if (!alDia.length && conReg.length) partes.push(`ningún registro llega todavía al ${ddmm(p.a)}`);
-  if (sinReg.length) partes.push(`${listaY(sinReg.map(d => d.n))} no ${sinReg.length===1?'tiene':'tienen'} registro conectado`);
+  if (sinReg.length) partes.push(`${listaY(sinReg.map(d => d.n))} no ${sinReg.length===1?'tiene':'tienen'} registro de significativos conectado`);
   const ch = (cls, d, v, s) => `<div class="${cls}" title="${esc(d.n)}"><i>${esc(d.c)}</i><b>${v}</b><small>${s}</small></div>`;
   const chips = [
     ...alDia.map(d => { const t = T.filter(e => e.d===d.c), c = les(t); return [t.length, ch(t.length?'hay':'', d, fmt(t.length), !t.length ? '' : c ? `con lesión ${fmt(c)}` : 'sin lesión')]; }).sort((x,y) => y[0]-x[0]).map(x => x[1]),
@@ -1777,7 +1778,7 @@ function esPintar(p, K){
       return `<tr><td class="dn">${esc(d.n)}${llega(d.c, p.a) ? '' : `<small>Registro al ${f.ult ? ddmm(f.ult) : '—'}</small>`}</td>`
         + cols.map(k => llega(d.c, k.a) ? eZ(tramo(k.a,k.b,d.c).length) : raya).join('')
         + `<td class="cl${c?'':' z'}">${fmt(c)}</td><td class="b"><div class="tr" title="Con lesión ${fmt(c)} · sin lesión ${fmt(ta.length-c)}"><b class="c" style="width:${c*100/maxA}%"></b><b class="s" style="width:${(ta.length-c)*100/maxA}%"></b></div></td></tr>`; }).join('')
-    + sinReg.map(d => `<tr class="sr"><td class="dn">${esc(d.n)}</td><td class="vac" colspan="${cols.length+2}">Sin registro conectado</td></tr>`).join('')
+    + sinReg.map(d => `<tr class="sr"><td class="dn">${esc(d.n)}</td><td class="vac" colspan="${cols.length+2}">Sin registro de significativos</td></tr>`).join('')
     + `<tr class="tot"><td>Total registrado</td>${cols.map(k => conReg.some(d => llega(d.c, k.a)) ? `<td>${fmt(tramo(k.a,k.b).length)}</td>` : raya).join('')}<td class="cl">${fmt(les(tramo(K.a1, ref)))}</td><td class="b"></td></tr></table>`;
 }
 
