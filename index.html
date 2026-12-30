@@ -1743,7 +1743,7 @@ function esPintar(p, K){
   const chips = [
     ...alDia.map(d => { const t = T.filter(e => e.d===d.c), c = les(t); return [t.length, ch(t.length?'hay':'', d, fmt(t.length), !t.length ? '' : c ? `con lesión ${fmt(c)}` : 'sin lesión')]; }).sort((x,y) => y[0]-x[0]).map(x => x[1]),
     ...atras.slice().sort((x,y) => (S.fu[y.c].ult||'').localeCompare(S.fu[x.c].ult||'')).map(d => ch('at', d, '—', S.fu[d.c].ult ? 'al '+ddmm(S.fu[d.c].ult) : 'sin lectura')),
-    ...sinReg.map(d => ch('sr', d, '—', 'sin registro'))];
+    ...sinReg.map(d => ch('sr', d, '—', d.st==='c' ? 'no los informa' : 'sin registro'))];
   $('eFoco').innerHTML = `<div class="k">Eventos significativos · ${p.t} · ${rangoTxt(p.a,p.b)}</div>`
     + `<div class="hv"><b>${alDia.length ? fmt(T.length) : '—'}</b><span>${!alDia.length ? 'Sin registros del período todavía' : T.length ? clTxt(T) : 'Ninguno registrado'}</span></div>`
     + (partes.length ? `<div class="parcial">${alDia.length ? '<b>Cifra parcial:</b> '+partes.join('; ') : may(partes.join('; '))}.</div>` : '')
