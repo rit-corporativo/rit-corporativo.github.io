@@ -1744,11 +1744,11 @@ function esPintar(p, K){
   const chips = [
     ...alDia.map(d => { const t = T.filter(e => e.d===d.c), c = les(t); return [t.length, ch(t.length?'hay':'', d, fmt(t.length), !t.length ? '' : c ? `con lesión ${fmt(c)}` : 'sin lesión')]; }).sort((x,y) => y[0]-x[0]).map(x => x[1]),
     ...atras.slice().sort((x,y) => (S.fu[y.c].ult||'').localeCompare(S.fu[x.c].ult||'')).map(d => ch('at', d, '—', S.fu[d.c].ult ? 'al '+ddmm(S.fu[d.c].ult) : 'sin lectura')),
-    ...sinReg.map(d => ch('sr', d, '*', ''))];
+    ...sinReg.map(d => { const u = EV.fu.filter(f => f.d===d.c && f.ok).map(f => f.ult||'').sort().pop(); if (!u) return ch('sr', d, '*', ''); const n = EV.r.filter(e => e.d===d.c && e.f>=p.a && e.f<=p.b).length, x = {...d, c: d.c+'*'}; return u >= p.a ? ch(n?'hay':'', x, fmt(n), n ? (d.alc ? 'accidentes' : 'eventos') : '') : ch('at', x, '—', 'al '+ddmm(u)); })];
   $('eFoco').innerHTML = `<div class="k">Eventos significativos · ${p.t} · ${rangoTxt(p.a,p.b)}</div>`
     + `<div class="hv"><b>${alDia.length ? fmt(T.length) : '—'}</b><span>${!alDia.length ? 'Sin registros del período todavía' : T.length ? clTxt(T) : 'Ninguno registrado'}</span></div>`
     + (partes.length ? `<div class="parcial">${alDia.length ? '<b>Cifra parcial:</b> '+partes.join('; ') : may(partes.join('; '))}.</div>` : '')
-    + `<div class="cobt">Por división, en el período</div><div class="cob">${chips.join('')}</div>${sinReg.length ? '<div class="cobn">* Falta conectar en tiempo real.</div>' : ''}`;
+    + `<div class="cobt">Por división, en el período</div><div class="cob">${chips.join('')}</div>${sinReg.length ? '<div class="cobn">* Accidentes de personas según la lista de la división; no suman a los significativos. Falta conectar en tiempo real.</div>' : ''}`;
 
   /* 2 · comparación: semana, mes y año hasta el día de referencia, y el año mes a mes */
   const cmp = [{t:'Semana '+K.sem, s:rangoTxt(K.lun,ref), a:K.lun, b:ref}, {t:K.Mes, s:rangoTxt(K.m1,ref), a:K.m1, b:ref}, {t:'Año '+K.ano, s:'al '+corto(ref), a:K.a1, b:ref}].filter(k => !(k.a===p.a && k.b===p.b));
