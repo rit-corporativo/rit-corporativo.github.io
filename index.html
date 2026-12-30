@@ -514,6 +514,7 @@ body.pdf .dcard .dp{padding-top:6px}
 .hero .parcial{font-size:13px;line-height:1.45;color:#F2F2F7;border-left:2px solid var(--naranja);padding-left:12px;max-width:560px}
 .hero .parcial b{font-weight:600}
 .hero .cobt{font-size:11px;color:#C7C7CC;margin-bottom:-8px}
+.hero .cobn{font-size:11px;color:#C7C7CC;margin-top:-8px}
 .cob{display:flex;flex-wrap:wrap;gap:5px}
 .cob div{flex:1 1 0;min-width:max-content;border-radius:10px;padding:8px 8px 7px;text-align:center;background:rgba(255,255,255,.1)}
 .cob i{display:block;font-style:normal;font-family:var(--dato);font-size:11px;font-weight:600;color:#C7C7CC}
@@ -1743,11 +1744,11 @@ function esPintar(p, K){
   const chips = [
     ...alDia.map(d => { const t = T.filter(e => e.d===d.c), c = les(t); return [t.length, ch(t.length?'hay':'', d, fmt(t.length), !t.length ? '' : c ? `con lesión ${fmt(c)}` : 'sin lesión')]; }).sort((x,y) => y[0]-x[0]).map(x => x[1]),
     ...atras.slice().sort((x,y) => (S.fu[y.c].ult||'').localeCompare(S.fu[x.c].ult||'')).map(d => ch('at', d, '—', S.fu[d.c].ult ? 'al '+ddmm(S.fu[d.c].ult) : 'sin lectura')),
-    ...sinReg.map(d => ch('sr', d, '—', d.st==='c' ? 'no los informa' : 'sin registro'))];
+    ...sinReg.map(d => ch('sr', d, '*', ''))];
   $('eFoco').innerHTML = `<div class="k">Eventos significativos · ${p.t} · ${rangoTxt(p.a,p.b)}</div>`
     + `<div class="hv"><b>${alDia.length ? fmt(T.length) : '—'}</b><span>${!alDia.length ? 'Sin registros del período todavía' : T.length ? clTxt(T) : 'Ninguno registrado'}</span></div>`
     + (partes.length ? `<div class="parcial">${alDia.length ? '<b>Cifra parcial:</b> '+partes.join('; ') : may(partes.join('; '))}.</div>` : '')
-    + `<div class="cobt">Por división, en el período</div><div class="cob">${chips.join('')}</div>`;
+    + `<div class="cobt">Por división, en el período</div><div class="cob">${chips.join('')}</div>${sinReg.length ? '<div class="cobn">* Falta conectar en tiempo real.</div>' : ''}`;
 
   /* 2 · comparación: semana, mes y año hasta el día de referencia, y el año mes a mes */
   const cmp = [{t:'Semana '+K.sem, s:rangoTxt(K.lun,ref), a:K.lun, b:ref}, {t:K.Mes, s:rangoTxt(K.m1,ref), a:K.m1, b:ref}, {t:'Año '+K.ano, s:'al '+corto(ref), a:K.a1, b:ref}].filter(k => !(k.a===p.a && k.b===p.b));
